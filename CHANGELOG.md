@@ -4,6 +4,10 @@ Co přibylo, po fázích a dnech. Nejnovější nahoře. Podrobnosti v commitech
 
 ## 2026-12-04
 
+### Oprava: E u auta s parťákem
+- Když za tebou chodí parťák (třeba Denny sochař, co se přidá sám), E u auta teď nastoupí, místo aby otevřelo parťákovy kecy. S parťákem se mluví, když u něj žádné auto není.
+- Playtest `mise-p2` zase projde celý (padal na misi Zjebal domů).
+
 ### Přepis dialogů
 - Všechny dialogy, nabídky misí, hlášky skupin, kupci, parťáci, rozhlas a vysílačka přepsané hovorověji a kratší, s pointou na konci.
 - Každá postava si drží svůj hlas (Omyx křičí, Denny „Hm.“, Natala ostravsky, Zjebal „hehe“, Omladina slang).

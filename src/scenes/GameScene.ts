@@ -744,9 +744,10 @@ export class GameScene extends Phaser.Scene {
       else if (this.story.job?.interact()) {
         // Mise si E vzala sama.
       } else if (folk) this.townsfolk.talkTo(folk);
-      else if (this.pals.talkable()) this.story.talk(this.pals.talkDialog());
       else if (this.driving) this.exitVehicle();
-      else this.tryEnterVehicle();
+      // Auto má přednost před parťákem: ten chodí v patách, takže by jinak E u auta otevřelo jeho kecy.
+      else if (this.nearestVehicle()) this.tryEnterVehicle();
+      else if (this.pals.talkable()) this.story.talk(this.pals.talkDialog());
     }
 
     for (const v of this.vehicles) {
@@ -787,7 +788,7 @@ export class GameScene extends Phaser.Scene {
     this.registry.set('zone', zone === 'Morávka' ? this.area.name : placeLabel(this.area.id, zone));
     this.registry.set('tile', this.driving ? -1 : this.world.tiles[ty]?.[tx]);
     this.registry.set('vehicle', this.driving ? this.vehicleHud(this.driving) : null);
-    this.registry.set('prompt', this.driving || this.player.dead || this.story.inputBlocked ? '' : this.story.nearPubDoor() ? 'E: vejít do eRka' : this.townsfolk.nearby() ? 'E: promluvit' : this.enterPrompt());
+    this.registry.set('prompt', this.driving || this.player.dead || this.story.inputBlocked ? '' : this.story.nearPubDoor() ? 'E: vejít do eRka' : this.townsfolk.nearby() ? 'E: promluvit' : this.enterPrompt() || (this.pals.talkable() ? 'E: promluvit' : ''));
     this.combat.update(dt);
     this.police.update(dt);
     this.gangs.update(dt);
