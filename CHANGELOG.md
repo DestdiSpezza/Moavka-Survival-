@@ -8,6 +8,9 @@ Co přibylo, po fázích a dnech. Nejnovější nahoře. Podrobnosti v commitech
 - Upozornění po logu s dovětky, nové titulky prologu, obrazovka hrdiny („Kdo dobrovolně jede…“), příspěvek z Instagramu a první hláška Renaty (dřív Slečna Kobyla): „Hele, další oběť!“
 - Slečna Kobyla se teď jmenuje Renata, v celé hře (ADR-038). Vtip „SLEČNO!“ zůstal, koňské narážky pryč.
 
+### Awe je kluk
+- Awe mluví v mužském rodě (ztratil, měl, nedal) a místo dívčího punku má číro.
+
 ## 2026-11-28
 
 ### Mise Omladiny (ADR-037)

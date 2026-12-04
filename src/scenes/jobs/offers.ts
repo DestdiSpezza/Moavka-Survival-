@@ -268,7 +268,7 @@ export function jobOfferDialog(story: Story, id: JobId, base: string): Dialog {
         nodes: {
           w0: {
             speaker: 'awe',
-            text: 'Hej, {jmeno}… ztratila jsem Karla. Je velkej, černej a gumovej. Byla to láska. Najdeš mi ho? Prosím. Fakt. Tohle není ironie.',
+            text: 'Hej, {jmeno}… ztratil jsem Karla. Je velkej, černej a gumovej. Byla to láska. Najdeš mi ho? Prosím. Fakt. Tohle není ironie.',
             enter: (c) => c.know('awe'),
             options: [take('Najdu Karla.'), { text: 'Kdo je Karel?', next: 'w1' }, chat],
           },
@@ -279,7 +279,7 @@ export function jobOfferDialog(story: Story, id: JobId, base: string): Dialog {
           },
           ok: {
             speaker: 'awe',
-            text: 'Naposled jsem ho měla na výletě. Nevím přesně kde, měla jsem vibe. Když ho uvidíš, poznáš ho. Neuvidíš nic jinýho.',
+            text: 'Naposled jsem ho měl na výletě. Nevím přesně kde, měl jsem vibe. Když ho uvidíš, poznáš ho. Neuvidíš nic jinýho.',
             options: [end('Poznám ho.'), end('Bojím se.'), end('Slay.')],
           },
         },
@@ -355,7 +355,7 @@ export function jobActiveDialog(story: Story, id: JobId, base: string): Dialog {
     'kibi-schovej': 'Psst. Jsou pořád venku? Nejsem tady.',
     'plotkova-flasky': 'Hik. Jedem?',
     'prcka-nafta': 'Bro, kde je nafta? BMW se stydí. Stojí tu jak Škodovka.',
-    'awe-karel': 'Karel? Máš Karla? Neříkej mi, že ho má někdo z eRka. To bych nedala.',
+    'awe-karel': 'Karel? Máš Karla? Neříkej mi, že ho má někdo z eRka. To bych nedal.',
     'natala-pohreb': 'No? Kde je ten nebožtík? Denny už startuje bagr. Teda ještě ne, ale bude.',
     'minivesta-babeta': 'Karburátor? Babeta už má mech. Fr.',
   };

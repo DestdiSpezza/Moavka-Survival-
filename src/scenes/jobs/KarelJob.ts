@@ -14,9 +14,9 @@ const RIVAL_MET = 'karel:rival';
 const end = (text: string): DialogOption => ({ text });
 
 /**
- * Kde je Karel (ADR-037): Awe ztratila Karla. Skrýš a štamgast, který ho chce taky,
+ * Kde je Karel (ADR-037): Awe ztratil Karla. Skrýš a štamgast, který ho chce taky,
  * se losují jednou za hru (semínko v příběhu). Donést Awe = Karel jako zbraň;
- * prodat soupeři = víc peněz, Awe naštvaná.
+ * prodat soupeři = víc peněz, Awe naštvaný.
  */
 export class KarelJob extends Job {
   readonly id = 'awe-karel' as const;
@@ -45,7 +45,7 @@ export class KarelJob extends Job {
   }
 
   objective(): string {
-    if (!this.has) return `Najdi Karla (${this.plan.code}). Awe ho naposled viděla: ${this.plan.spot}`;
+    if (!this.has) return `Najdi Karla (${this.plan.code}). Awe ho naposled viděl: ${this.plan.spot}`;
     return `Dones Karla Awe k hřišti. (${NPCS[this.plan.rival].name} by za něj dal ${KAREL_RIVAL_PRICE} Kč)`;
   }
 

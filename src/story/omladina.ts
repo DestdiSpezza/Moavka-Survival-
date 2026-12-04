@@ -70,7 +70,7 @@ export const OMLADINA_CHATTER = {
     'Přčka chtěl včera platit kartou. V eRku. Prchard se smál do Vánoc.',
     'Ta z Chaty aj z Ostravy vypije víc než Metějka. A Metějka je profík.',
     'Viděl jsem Mini Vestu. Myslel jsem, že už mám dost. Měl jsem dost.',
-    'Awe se mě ptala na nějakýho Karla. Já znám jen Karla Gotta a ten nepije.',
+    'Awe se mě ptal na nějakýho Karla. Já znám jen Karla Gotta a ten nepije.',
   ],
   hasici: [
     'Přčkovo BMW stojí na hřišti. Na trávníku. To je přestupek a navíc ostuda.',
