@@ -12,12 +12,12 @@ interface Shot {
 }
 
 const SHOTS: Shot[] = [
-  { x: 688, y: 300, zoom: 1.7, text: 'Morávka. 450 metrů nad mořem, 600 metrů nad rozumem.' },
-  { x: 190, y: 330, zoom: 1.6, text: 'Hospoda eRko. Plotková dnes nahoře. Pivo dole. Prchard všude.' },
-  { x: 640, y: 590, zoom: 1.7, text: 'Omladina. Po maturitě, před rozumem. Pivo, skejt, selfie.' },
-  { x: 1150, y: 470, zoom: 1.6, text: 'Hasiči Morávka. Menší požáry, větší párty.' },
-  { x: 900, y: 200, zoom: 1.8, text: 'Přehrada. Kdo spadne, koupe se. Kdo skočí, je z Raškovic.' },
-  { x: 688, y: 384, zoom: 1, text: 'A pak na Instagramu vyskočila akce: SUPER FESTIVAL V ERKU.' },
+  { x: 688, y: 300, zoom: 1.7, text: 'Morávka. 450 metrů nad mořem. Signál u kostela, rozum nikde.' },
+  { x: 190, y: 330, zoom: 1.6, text: 'Hospoda eRko. Nejlepší hospoda v obci. A taky nejhorší, jiná tu není.' },
+  { x: 640, y: 590, zoom: 1.7, text: 'Omladina. Budoucnost Beskyd. Beskydy doufají, že se to ještě vyvrbí.' },
+  { x: 1150, y: 470, zoom: 1.6, text: 'Hasiči Morávka. Uhasí cokoli. Kromě žízně.' },
+  { x: 900, y: 200, zoom: 1.8, text: 'Přehrada. Pitná voda pro půl kraje. Hasiči z ní tahají jen ty, co se vynořili.' },
+  { x: 688, y: 384, zoom: 1, text: 'A pak na Instagramu vyskočila akce: SUPER FESTIVAL V ERKU. Co by se mohlo pokazit?' },
 ];
 const SHOT_MS = 3400;
 

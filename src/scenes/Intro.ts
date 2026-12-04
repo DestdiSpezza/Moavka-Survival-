@@ -154,7 +154,7 @@ export class Intro {
     (g.player.body as Phaser.Physics.Arcade.Body).reset(g.player.x, g.player.y);
     if (kobyla) {
       g.player.setRotation(Phaser.Math.Angle.Between(g.player.x, g.player.y, kobyla.x, kobyla.y));
-      g.speech.say(kobyla, 'Hele, další!', 0xd8a0e0, 1400);
+      g.speech.say(kobyla, 'Hele, další oběť!', 0xd8a0e0, 1400);
     }
     g.time.delayedCall(1100, () => {
       this.story.talk('kobyla', 'Game', () => this.finish());

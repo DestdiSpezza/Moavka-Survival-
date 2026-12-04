@@ -22,8 +22,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await sleep(1800); await shot('01-logo');
   // Tři obrazovky s upozorněním (ADR-036).
   await sleep(2900); await shot('01a-postavy');
-  await sleep(3400); await shot('01b-hlasy');
-  await sleep(4300); await shot('01c-neposerte');
+  await sleep(4900); await shot('01b-hlasy');
+  await sleep(6000); await shot('01c-neposerte');
   await page.waitForFunction(() => window.__game.scene.getScene('Title')?.sys.isActive(), null, { timeout: 12000 });
   await sleep(1200); await shot('02-titul');
   await page.keyboard.press('Enter');

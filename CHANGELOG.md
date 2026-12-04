@@ -2,6 +2,11 @@
 
 Co přibylo, po fázích a dnech. Nejnovější nahoře. Podrobnosti v commitech a v [docs/adr/](docs/adr/README.md).
 
+## 2026-12-04
+
+### Sarkastičtější intro
+- Upozornění po logu s dovětky, nové titulky prologu, obrazovka hrdiny („Kdo dobrovolně jede…“), příspěvek z Instagramu a první hláška Kobyly.
+
 ## 2026-11-28
 
 ### Mise Omladiny (ADR-037)

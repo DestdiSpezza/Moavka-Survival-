@@ -30,7 +30,7 @@ export class HeroScene extends Phaser.Scene {
     const { width, height } = this.scale;
     this.add.rectangle(0, 0, width, height, 0x0e0c10).setOrigin(0);
     this.layer = this.add.container(0, 0);
-    const title = this.add.text(width / 2, 60, 'Kdo jede na festival do Morávky?', pixelFont(30, '#ffd23f')).setOrigin(0.5).setStroke('#2a1d12', 6);
+    const title = this.add.text(width / 2, 60, 'Kdo dobrovolně jede na festival do Morávky?', pixelFont(30, '#ffd23f')).setOrigin(0.5).setStroke('#2a1d12', 6);
     this.layer.add(title);
     (['m', 'f'] as Gender[]).forEach((g, i) => {
       const x = width / 2 + (i ? 130 : -130);
@@ -121,11 +121,11 @@ export class HeroScene extends Phaser.Scene {
     this.add.text(x, top + 200, 'v eRku', pixelFont(18, '#f2e9d0')).setOrigin(0.5).setStroke('#000', 3);
     this.add.text(x - 120, top + 260, '♥ 47   💬 12', pixelFont(14, '#1a1a1e'));
     this.add
-      .text(x - 120, top + 282, 'SUPER FESTIVAL V ERKU! 🎸🍺 Dneska od 16:00, Morávka. Kapela, pivo, Metějka s kytarou. Kdo nepřijde, je Raškovák. #morávka #festival #erko', {
+      .text(x - 120, top + 282, 'SUPER FESTIVAL V ERKU! 🎸🍺 Dneska od 16:00, Morávka. Kapela, pivo, Metějka s kytarou. Vstup zdarma, odchod podle stavu. Kdo nepřijde, je Raškovák. #morávka #festival #erko', {
         ...pixelFont(13, '#1a1a1e'),
         wordWrap: { width: 244 },
       });
-    this.add.text(x, height - 46, `Na Instagramu vyskočila akce. ${this.heroName} jede na Morávku.`, pixelFont(18, '#ffd23f')).setOrigin(0.5).setStroke('#000', 4);
+    this.add.text(x, height - 46, `Na Instagramu vyskočila akce. ${this.heroName} jede na Morávku. Dobrovolně.`, pixelFont(18, '#ffd23f')).setOrigin(0.5).setStroke('#000', 4);
     this.add.text(x, height - 20, 'Enter nebo ťukni = jedeme', pixelFont(14, '#c8c0a8')).setOrigin(0.5);
     this.time.delayedCall(300, () => this.input.once('pointerdown', () => this.begin()));
   }
