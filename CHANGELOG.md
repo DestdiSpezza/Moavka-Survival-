@@ -4,6 +4,13 @@ Co přibylo, po fázích a dnech. Nejnovější nahoře. Podrobnosti v commitech
 
 ## 2026-12-04
 
+### Grafika, krok 1: atmosféra (ADR-039)
+- Bližší kamera (postavy větší), za jízdy se oddálí víc.
+- Barvy podle denní doby: ráno, zlatá hodina, západ, soumrak, noc.
+- Občas prší: kapky přes obrazovku, šedší obraz, hláška.
+- Výfuky a prach za auty, měkčí stíny budov a stromů, vinětace.
+- Vzdušnější HUD, ovládání se po chvíli schová.
+
 ### Sarkastičtější intro
 - Upozornění po logu s dovětky, nové titulky prologu, obrazovka hrdiny („Kdo dobrovolně jede…“), příspěvek z Instagramu a první hláška Renaty (dřív Slečna Kobyla): „Hele, další oběť!“
 - Slečna Kobyla se teď jmenuje Renata, v celé hře (ADR-038). Vtip „SLEČNO!“ zůstal, koňské narážky pryč.

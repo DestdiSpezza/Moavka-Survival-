@@ -3,7 +3,7 @@
 > Tenhle soubor je „paměť“ projektu: kde jsme skončili, co je rozdělané, co čeká na autora.
 > Aktualizuj ho na konci každé větší práce (spolu s [CHANGELOG.md](../CHANGELOG.md) a [TODO.md](../TODO.md)).
 
-**Poslední aktualizace:** 2026-11-28
+**Poslední aktualizace:** 2026-12-04
 
 ## Kde jsme
 
@@ -12,6 +12,7 @@
 - Po všech osmi misích se ukáže „Akt 1 pokračuje…“: **konec Aktu 1 a přechod do Aktu 2 čeká na zadání příběhu.**
 - **Omladina** má čtyři vlastní mise (ADR-037): Nafta, Karel, Pohřeb v lese, Babeta; Karel je zbraň.
 - Hra jde hrát na počítači i na mobilu (na šířku).
+- **Grafika:** krok 1 (atmosféra, ADR-039) hotový. Další na řadě krok 2 (přemalovat svět kódem: budovy, terén, postavy) nebo krok 3 (hotové obrázky), podle autora.
 
 ## Fáze
 

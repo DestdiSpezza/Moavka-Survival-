@@ -43,12 +43,16 @@ export function paintGround(map: WorldMap, seed: number): { ground: HTMLCanvasEl
   for (const b of map.buildings) {
     const x = b.x * TILE;
     const y = b.y * TILE;
-    p.rect(x + b.w * TILE, y + 6, 6, b.h * TILE, PAL.shadow, 0.32);
-    p.rect(x + 6, y + b.h * TILE, b.w * TILE, 6, PAL.shadow, 0.32);
+    // Měkký stín doprava dolů (slunce zleva shora): širší světlý pruh, u zdi tmavší.
+    p.rect(x + b.w * TILE, y + 8, 11, b.h * TILE + 3, PAL.shadow, 0.16);
+    p.rect(x + 8, y + b.h * TILE, b.w * TILE + 3, 11, PAL.shadow, 0.16);
+    p.rect(x + b.w * TILE, y + 6, 5, b.h * TILE, PAL.shadow, 0.22);
+    p.rect(x + 6, y + b.h * TILE, b.w * TILE, 5, PAL.shadow, 0.22);
   }
   const trees: Array<[number, number]> = [];
   for (let ty = 0; ty < map.height; ty++) for (let tx = 0; tx < map.width; tx++) if (at(tx, ty) === Tile.Tree) trees.push([tx, ty]);
-  for (const [tx, ty] of trees) p.ellipse(tx * TILE + 11, ty * TILE + 12, 9, 7, PAL.shadow, 0.28);
+  for (const [tx, ty] of trees) p.ellipse(tx * TILE + 13, ty * TILE + 13, 11, 8, PAL.shadow, 0.16);
+  for (const [tx, ty] of trees) p.ellipse(tx * TILE + 11, ty * TILE + 12, 8, 6, PAL.shadow, 0.2);
 
   for (const b of map.buildings) paintBuilding(p, b, seed);
   const lamps = lampPositions(map, fields);

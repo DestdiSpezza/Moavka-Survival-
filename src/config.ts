@@ -5,4 +5,6 @@
 export const TILE = 16;
 export const VIEW_WIDTH = 960;
 export const VIEW_HEIGHT = 540;
-export const WORLD_ZOOM = 2;
+/** Přiblížení světa (ADR-039): postavy větší a čitelnější. Hospoda má svoje (celá místnost na obrazovce). */
+export const WORLD_ZOOM = 2.5;
+export const PUB_ZOOM = 2;

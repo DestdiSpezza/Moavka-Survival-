@@ -37,7 +37,8 @@ import { Incidents } from './Incidents';
 import { Witnesses } from './Witnesses';
 import { EventLog, SYSTEM_NAMES, type SystemTag, validCause } from '../systems/eventLog';
 import { CRASH_SPEED, type Driver, drunkDriver, HARD_BRAKE, reactToObstacle, rollDriver } from '../systems/drivers';
-import { isEvening } from '../systems/clock';
+import { isEvening, minuteOfDay } from '../systems/clock';
+import { rainAt, skyGrade } from '../systems/atmosphere';
 import type { Appearance } from '../systems/witness';
 import { Police } from './Police';
 import { Pals } from './Pals';
@@ -146,6 +147,13 @@ export class GameScene extends Phaser.Scene {
   private water!: Phaser.GameObjects.TileSprite;
   private decals!: Phaser.GameObjects.RenderTexture;
   private nightLights!: Phaser.GameObjects.Image;
+  /** Výfukové obláčky a prach od kol (ADR-039). */
+  private exhaust!: Phaser.GameObjects.Particles.ParticleEmitter;
+  private dust!: Phaser.GameObjects.Particles.ParticleEmitter;
+  private fxTick = 0;
+  private raining = false;
+  /** Ladění a playtesty: vynucená síla deště (null = podle počasí). */
+  rainOverride: number | null = null;
   private chimneySmoke: Phaser.GameObjects.Particles.ParticleEmitter | null = null;
   private skidTick = 0;
   private headlights = new Map<Vehicle, Phaser.GameObjects.Image>();
@@ -307,6 +315,7 @@ export class GameScene extends Phaser.Scene {
     this.night = this.add.rectangle(0, 0, 10, 10, 0x0a1030, 1).setOrigin(0).setDepth(40).setAlpha(0);
     this.cameras.getCamera('minimap')?.ignore(this.night);
     this.headlights = new Map();
+    this.createAtmosphere();
     this.scene.launch('UI');
   }
 
@@ -358,11 +367,52 @@ export class GameScene extends Phaser.Scene {
     }
   }
 
-  /** Noc: tmavý závoj přes svět; auta s řidičem svítí reflektory nad ním. */
+  /** Vinětace kamery (jen WebGL) a emitory pro výfuky a prach. */
+  private createAtmosphere(): void {
+    if (this.renderer.type === Phaser.WEBGL) this.cameras.main.postFX.addVignette(0.5, 0.5, 0.95, 0.28);
+    const mini = this.cameras.getCamera('minimap');
+    this.exhaust = this.add.particles(0, 0, 'puff', {
+      lifespan: 1000, speed: { min: 3, max: 12 }, scale: { start: 0.35, end: 1.2 }, alpha: { start: 0.45, end: 0 }, tint: 0xa8a8a8, emitting: false,
+    }).setDepth(13);
+    this.dust = this.add.particles(0, 0, 'puff', {
+      lifespan: 900, speed: { min: 6, max: 22 }, scale: { start: 0.6, end: 1.8 }, alpha: { start: 0.55, end: 0 }, tint: 0xc8a878, emitting: false,
+    }).setDepth(2);
+    mini?.ignore([this.exhaust, this.dust]);
+  }
+
+  /** Výfuk při rozjezdu, prach na trávě a hlíně. Jen auta na obrazovce, každý třetí snímek. */
+  private paintVehicleFx(): void {
+    if (++this.fxTick % 3) return;
+    const view = this.cameras.main.worldView;
+    for (const v of this.vehicles) {
+      if (v.wrecked || v.driver === 'none' || !view.contains(v.x, v.y)) continue;
+      const kind = v.spec.kind;
+      if (kind === 'kolo') continue;
+      const a = v.rotation;
+      const back = -v.spec.length / 2;
+      const rx = v.x + Math.cos(a) * back;
+      const ry = v.y + Math.sin(a) * back;
+      const speed = Math.abs(v.speed);
+      if (v.throttling && speed < 140) this.exhaust.emitParticleAt(rx, ry, 1);
+      if (speed > 50) {
+        const tile = this.tileAt(v.x, v.y);
+        if (tile === Tile.Grass || tile === Tile.Dirt || tile === Tile.ForestFloor) this.dust.emitParticleAt(rx + (Math.random() - 0.5) * v.spec.width, ry, 1);
+      }
+    }
+  }
+
+  /** Noc a denní doba: barevný závoj přes svět (ADR-039); auta s řidičem v noci svítí reflektory. */
   private updateNight(): void {
     const dark = (this.registry.get('gangs') as { darkness: number } | undefined)?.darkness ?? 0;
     const view = this.cameras.main.worldView;
-    this.night.setPosition(view.x - 20, view.y - 20).setSize(view.width + 40, view.height + 40).setAlpha(dark);
+    const elapsed = this.gangs.elapsed;
+    // Počasí je stejné ve všech oblastech (jedno nebe nad Beskydami).
+    const rain = this.rainOverride ?? rainAt(elapsed, 1);
+    this.registry.set('rain', rain);
+    if (rain > 0.5 && !this.raining) this.toast('Začalo pršet. Morávka se aspoň umyje.');
+    this.raining = rain > 0.5 ? true : rain === 0 ? false : this.raining;
+    const grade = skyGrade(minuteOfDay(elapsed), rain);
+    this.night.setPosition(view.x - 20, view.y - 20).setSize(view.width + 40, view.height + 40).setFillStyle(grade.color).setAlpha(grade.alpha);
     this.nightLights.setAlpha(Math.min(1, dark * 2.2));
     for (const [v, img] of this.headlights) {
       if (!v.active || v.wrecked || v.driver === 'none' || dark < 0.08) {
@@ -726,7 +776,7 @@ export class GameScene extends Phaser.Scene {
     // Za jízdy se kamera trochu oddálí, ať je vidět, kam se řítíš.
     const cam = this.cameras.main;
     const speed = this.driving ? Math.abs(this.driving.speed) : 0;
-    const zoom = (WORLD_ZOOM - 0.5 * Math.min(1, speed / 200)) * this.cinemaZoom;
+    const zoom = (WORLD_ZOOM - 0.8 * Math.min(1, speed / 200)) * this.cinemaZoom;
     cam.setZoom(Phaser.Math.Linear(cam.zoom, zoom, this.cinemaZoom === 1 ? 0.04 : 0.12));
 
     const focus = this.driving ?? this.player;
@@ -756,6 +806,7 @@ export class GameScene extends Phaser.Scene {
     this.updateDebugOverlay(dt);
     this.updateNight();
     this.paintSkids();
+    this.paintVehicleFx();
     // Voda pomalu plyne a třpytí se.
     this.water.tilePositionY += dt * 6;
     this.water.tilePositionX = Math.sin(this.time.now / 1500) * 2;

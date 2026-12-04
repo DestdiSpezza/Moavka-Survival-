@@ -31,6 +31,7 @@ node scripts/playtest/mise-p3.cjs       # kulečník, Kibi, flašky, jeřáb př
 node scripts/playtest/partaci.cjs       # parťáci, Denny sochař a pěsti, těžší start
 node scripts/playtest/mobil.cjs         # telefon na šířku: joystick, tlačítka, ťukání
 node scripts/playtest/logo-prolog.cjs   # logo, titulní obrazovka, prolog
+node scripts/playtest/grafika.cjs       # denní doba, déšť, výfuky a prach, HUD (ADR-039)
 ```
 
 Skripty začínají většinou z připravené uložené hry v `localStorage` (bez úvodu), aby se

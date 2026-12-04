@@ -42,3 +42,4 @@ Architecture Decision Records: proč je hra takhle, jak je. Každé rozhodnutí 
 | [ADR-036](0036-upozorneni-po-logu.md) | Upozornění po logu | přijato |
 | [ADR-037](0037-mise-omladiny.md) | Mise Omladiny (Přčka, Awe, Ta z Chaty, Mini Vesta) | přijato |
 | [ADR-038](0038-kobyla-je-renata.md) | Slečna Kobyla je Renata | přijato |
+| [ADR-039](0039-atmosfera-krok-1.md) | Atmosféra a čitelnost (grafika, krok 1) | přijato |

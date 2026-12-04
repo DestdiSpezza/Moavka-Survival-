@@ -61,6 +61,11 @@ export class UIScene extends Phaser.Scene {
   private lastZone = '';
   private wasExhausted = false;
   private wasInForest = false;
+  /** Déšť přes obrazovku (pod HUDem), ADR-039. */
+  private rain!: Phaser.GameObjects.Particles.ParticleEmitter;
+  /** Řádek s ovládáním je vidět jen chvíli po startu a po nastoupení či vystoupení. */
+  private controlsUntil = 0;
+  private lastControls = '';
 
   constructor() {
     super('UI');
@@ -71,9 +76,19 @@ export class UIScene extends Phaser.Scene {
     const { x, y, w, h } = MINIMAP;
     // Po trávě od Omyxe: zelený závoj přes hru (pod HUDem).
     this.stonedTint = this.add.rectangle(0, 0, width, height, 0x5adf5a, 0).setOrigin(0);
+    if (!this.textures.exists('raindrop')) {
+      const g = this.make.graphics({ x: 0, y: 0 }, false);
+      g.fillStyle(0xdde8ff, 0.8).fillRect(0, 0, 2, 18);
+      g.generateTexture('raindrop', 2, 18);
+      g.destroy();
+    }
+    this.rain = this.add.particles(0, 0, 'raindrop', {
+      x: { min: -40, max: width + 160 }, y: -16, lifespan: 900, speedY: { min: 620, max: 760 }, speedX: { min: -150, max: -110 },
+      rotate: 11, alpha: { start: 0.7, end: 0.4 }, frequency: 16, quantity: 0, emitting: true,
+    });
     // Tmavé panely pod HUDem (čitelnost na pestré mapě).
     const hudPanel = (px: number, py: number, pw: number, ph: number) =>
-      this.add.rectangle(px, py, pw, ph, 0x0a0a10, 0.5).setOrigin(0).setStrokeStyle(1, 0x000000, 0.8);
+      this.add.rectangle(px, py, pw, ph, 0x0a0a10, 0.34).setOrigin(0).setStrokeStyle(1, 0x000000, 0.5);
     hudPanel(x - 6, y + h + 6, 262, 108 + GROUP_IDS.length * 20 + 6);
     hudPanel(width - 232, 8, 224, 172);
     // Noc: tmavý závoj pod HUDem (HUD se kreslí až po něm, takže zůstane čitelný).
@@ -210,7 +225,16 @@ export class UIScene extends Phaser.Scene {
     const car = this.registry.get('vehicle') as VehicleHud | null;
     this.carPanel.setVisible(!!car);
     // Na mobilu jsou ovladače popsané přímo na tlačítkách (a tutoriál mluví o klávesách).
-    this.controlsText.setText(car ? T.controlsCar : T.controls).setVisible(!touch.enabled);
+    const controls = car ? T.controlsCar : T.controls;
+    const now = this.time.now;
+    if (controls !== this.lastControls) {
+      this.controlsUntil = now + (this.lastControls ? 8000 : 30000);
+      this.lastControls = controls;
+    }
+    const left = this.controlsUntil - now;
+    this.controlsText.setText(controls).setVisible(!touch.enabled && left > -1000).setAlpha(0.8 * Math.min(1, Math.max(0, (left + 1000) / 1000)));
+    const rain = (this.registry.get('rain') as number | undefined) ?? 0;
+    this.rain.setQuantity(Math.round(rain * 9));
     if (car) {
       this.carName.setText(car.name);
       this.carSpeed.setText(`${car.kmh} ${T.kmh}`);

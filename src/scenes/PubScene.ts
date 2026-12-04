@@ -1,6 +1,6 @@
 import { took } from '../input/touch';
 import Phaser from 'phaser';
-import { TILE, WORLD_ZOOM } from '../config';
+import { PUB_ZOOM, TILE } from '../config';
 import { Player } from '../entities/Player';
 import { type Color, hash2, Painter, shade } from '../art/painter';
 import { createRng } from '../systems/rng';
@@ -102,7 +102,7 @@ export class PubScene extends Phaser.Scene {
     if (!this.textures.exists(PUB_TEXTURE)) this.textures.addCanvas(PUB_TEXTURE, paintInterior().toCanvas());
     this.add.image(0, 0, PUB_TEXTURE).setOrigin(0).setDepth(0);
     const cam = this.cameras.main;
-    cam.setZoom(WORLD_ZOOM).setBackgroundColor('#0a0806');
+    cam.setZoom(PUB_ZOOM).setBackgroundColor('#0a0806');
     cam.centerOn((W * TILE) / 2, (H * TILE) / 2 + 6);
     this.physics.world.setBounds(TILE, 2 * TILE, (W - 2) * TILE, (H - 2.6) * TILE);
 
