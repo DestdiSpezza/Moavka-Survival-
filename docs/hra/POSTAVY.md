@@ -44,7 +44,7 @@ Hlášky jsou návrhy, doladíme je při implementaci.
 - **Výhoda:** Umí řídit těžké stroje (náklaďák a podobně).
 - **Nevýhoda:** Musí být brzy doma kvůli manželce.
 - **Kde:** U štamgastského stolu (s plakátem), směje se všemu, i když tomu nerozumí.
-- **Mise (Akt 1):** *Zjebal domů.* Odvézt ho autem k Ajině v časovém limitu; u domu výslech: pravda, lež, nebo mlčení (pak honička s pálkou, ADR-021). Po misi dá hráči klíčky od traktoru.
+- **Mise (Akt 1):** *Zjebal domů.* Odvézt ho autem k Ajině v časovém limitu; u domu výslech: pravda, lež, nebo mlčení (pak honička s pálkou, ADR-021). Po misi dá hráči klíčky od traktoru s vlečkou u eRka; do té doby je zamčený (ADR-044).
 - **Plotková:** „Zjebal. Hodnej, dokud nezačne mluvit o politice. Naštěstí v deset musí domů, žena mu jinak zamkne.“
 - **Hlášky:** „Hehe, dobrý, dobrý!“ / „Náklaďák? Dám ti ho zaparkovat i do kurníku.“ / „Ještě jedno a jdu. Ne, fakt. Žena.“
 - **Pozor:** Žádné symboly, pozdravy ani nenávistné hlášky. Vtip je na jeho účet, ne na účet jiných (ADR-007).

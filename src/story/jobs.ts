@@ -157,6 +157,11 @@ export function zjebalClock(minute: number): string {
   return 'Hele… Ajina mě zabije. Řekl jsem, že jdu jen pro rohlíky. Před třema hodinama.';
 }
 
+/** Traktor s vlečkou u eRka je zamčený, dokud hráč neodveze Zjebala (od něj jsou klíčky, ADR-044). */
+export function pubTractorLocked(flags: readonly string[]): boolean {
+  return !flags.includes(doneFlag('zjebal-domu'));
+}
+
 /** Pro Zjebala se nehodí kolo ani skútr (devadesát kilo a osm piv). */
 export function carriesPassenger(kind: string): boolean {
   return kind !== 'kolo' && kind !== 'skutr';

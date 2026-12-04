@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ajinaClock, allJobsDone, zjebalClock, bottlesEnough, carriesPassenger, poolRound, dennyAccepts, doneFlag, jobBy, JOBS, jobStatus, karelPlan, KAREL_RIVALS, KAREL_SPOTS, rideTimeLimit } from './jobs';
+import { ajinaClock, allJobsDone, pubTractorLocked, zjebalClock, bottlesEnough, carriesPassenger, poolRound, dennyAccepts, doneFlag, jobBy, JOBS, jobStatus, karelPlan, KAREL_RIVALS, KAREL_SPOTS, rideTimeLimit } from './jobs';
 
 describe('mise v eRku', () => {
   it('osm misí od štamgastů a čtyři od Omladiny, každou dává někdo jiný', () => {
@@ -80,5 +80,11 @@ describe('mise v eRku', () => {
     expect(zjebalClock(16 * 60)).toContain('od čtyř');
     expect(zjebalClock(10 * 60)).not.toContain('od čtyř');
     expect(zjebalClock(23 * 60)).toContain('DESÁTÝ');
+  });
+
+  it('traktor u eRka je zamčený, dokud hráč neodveze Zjebala', () => {
+    expect(pubTractorLocked([])).toBe(true);
+    expect(pubTractorLocked([doneFlag('omyx-caj')])).toBe(true);
+    expect(pubTractorLocked([doneFlag('zjebal-domu')])).toBe(false);
   });
 });

@@ -16,6 +16,7 @@ Co přibylo, po fázích a dnech. Nejnovější nahoře. Podrobnosti v commitech
 - Kibiho ženské (Zuzka, Monika, Jarka) mají vlastní barvy, nevypadají jako Plotková, Renata a Ajina.
 - Metějka už neposílá festival „ven“, Vesta varuje před Renatou u eRka, banner po vstupu do eRka hlásí, že festival dohořel.
 - Mini Vesta je Vestův syn (ADR-041); Vesta sedí pořád v eRku (ADR-042).
+- Traktor s vlečkou u eRka je zamčený, dokud neodvezeš Zjebala; pak máš klíčky a nekradeš (ADR-044).
 - Omluva štamgastovi po „S nikým se bavit nechci“ má i mužský tvar („{unavenej|unavená}“).
 - POSTAVY.md a PRIBEH.md srovnané s hrou: Renata dřív Kobyla, Ajina „Z eRka“, Omyx v eRku jen při festivalu, Metějkův kulečník mezi nevýhodami, stav P2, počty štamgastů a misí, překlep.
 

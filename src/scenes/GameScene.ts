@@ -44,6 +44,7 @@ import { Police } from './Police';
 import { Pals } from './Pals';
 import { took, touch } from '../input/touch';
 import { carPedals } from '../systems/stick';
+import { pubTractorLocked } from '../story/jobs';
 
 export const MINIMAP = { x: 16, y: 16, w: 200, h: 150, zoom: 0.1 };
 const ENTER_RANGE = 26;
@@ -1005,12 +1006,24 @@ export class GameScene extends Phaser.Scene {
   private enterPrompt(): string {
     const v = this.nearestVehicle();
     if (!v) return '';
+    if (this.pubTractorLocked(v)) return 'Zamčeno. Klíčky má Zjebal.';
     return `${v.driver === 'npc' ? T.carjack : T.steal} (${v.spec.name})`;
+  }
+
+  /** Traktor s vlečkou u eRka bez klíčků od Zjebala (ADR-044). */
+  private pubTractorLocked(v: Vehicle): boolean {
+    return v === this.story.trailer?.tractor && v.driver === 'none' && pubTractorLocked(this.story.state.flags);
   }
 
   private tryEnterVehicle(): void {
     const v = this.nearestVehicle();
     if (!v) return;
+    if (this.pubTractorLocked(v)) {
+      this.toast('Traktor je zamčenej. Klíčky má Zjebal. Odvez ho domů a dá ti je.');
+      return;
+    }
+    // Traktor u eRka po Zjebalovi: hráč má klíčky, takže to není krádež.
+    if (v === this.story.trailer?.tractor) v.stolen = true;
     if (v.driver === 'npc') this.yankDriver(v);
     if (!v.stolen && this.pals.knowsOwner(v.spec.kind)) v.stolen = true;
     else if (!v.stolen) this.events.emit('crime', { x: v.x, y: v.y, kind: v.isPolice ? 'policeTheft' : 'theft', vehicle: v });

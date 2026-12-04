@@ -79,6 +79,13 @@ const want = (k) => ARG === 'all' || ARG.split(',').includes(k);
     await G(() => { const g = window.__game.scene.getScene('Game'); const t = g.story.trailer.tractor; g.player.body.reset(t.x + 10, t.y + 26); });
     await sleep(900);
     await shot('01-traktor-vlecka');
+    // Bez klíčků od Zjebala traktor nenastartuje (ADR-044).
+    await G(() => { const g = window.__game.scene.getScene('Game'); const t = g.story.trailer.tractor; g.player.body.reset(t.x + 4, t.y + 16); });
+    await sleep(300);
+    await press('KeyE', 500);
+    const locked = await G(() => { const g = window.__game.scene.getScene('Game'); return { driving: !!g.driving, prompt: g.enterPrompt() }; });
+    console.log('traktor zamčený', JSON.stringify(locked));
+    if (locked.driving) throw new Error('traktor u eRka jde nastartovat bez klíčků');
 
     // ---------- Omyx: beskydský čaj ----------
     if (want('omyx')) {
