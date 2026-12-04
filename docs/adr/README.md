@@ -48,3 +48,4 @@ Architecture Decision Records: proč je hra takhle, jak je. Každé rozhodnutí 
 | [ADR-042](0042-vesta-sedi-porad-v-erku.md) | Vesta sedí pořád v eRku | přijato |
 | [ADR-043](0043-animace-postav.md) | Animace postav (grafika, krok 3) | přijato |
 | [ADR-044](0044-traktor-u-erka-na-klicky.md) | Traktor u eRka na klíčky od Zjebala | přijato |
+| [ADR-045](0045-fyzika-aut-kapsle-a-smyk.md) | Fyzika aut: kapsle místo kruhu a skutečný smyk | přijato |

@@ -7,7 +7,7 @@ import { type Point, rayCircleHit } from '../systems/combat';
 import { findPath } from '../systems/pathfind';
 import { lineOfSight } from '../systems/sight';
 import { angleDiff, steerToward } from '../systems/trafficAi';
-import type { DriveInput } from '../systems/vehicleModel';
+import { brakeToStop, type DriveInput } from '../systems/vehicleModel';
 import { newRoster, PATROLS_AT_REST, returnOfficers, type Roster, takeOfficers, tickRoster } from '../systems/roster';
 import {
   addCrime, arrestFine, type CrimeKind, LEVEL_HEAT, newWanted, responseFor, swapCar, tickWanted, type Wanted,
@@ -497,7 +497,7 @@ export class Police {
     const dist = Phaser.Math.Distance.Between(v.x, v.y, f.x, f.y);
     if (u.mode === 'pursuit' && !this.game.driving && !player.dead && this.seen && dist < DEPLOY_RANGE) {
       this.deploy(u);
-      return { throttle: -1, steer: 0, handbrake: true };
+      return brakeToStop(v.speed);
     }
 
     // Střelba z okna (od 3. úrovně).
@@ -554,7 +554,7 @@ export class Police {
     const stopped = s.ped ? true : Math.abs(s.vehicle!.speed) < 20;
     if (dist < 55 && stopped) {
       this.deployNpc(u, s);
-      return { throttle: -1, steer: 0, handbrake: true };
+      return brakeToStop(v.speed);
     }
     this.unstick(u, dt, 30);
     const waypoint = this.navigate(u, lead);

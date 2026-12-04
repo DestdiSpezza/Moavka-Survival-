@@ -27,10 +27,16 @@ export interface PushResult {
   b: { dx: number; dy: number; vx: number; vy: number };
 }
 
-export function resolvePush(a0: PushBody, b0: PushBody): PushResult | null {
+/**
+ * `x, y` jsou nejbližší body os obou aut (kapsle), `r` půl šířky.
+ * `rules = false` (srážka dvou aut z provozu): překryv a náraz se jen dělí podle váhy,
+ * bez odtlačování o celý překryv a bez držení na brzdě (ADR-032).
+ */
+export function resolvePush(a0: PushBody, b0: PushBody, rules = true): PushResult | null {
+  const ratio = rules ? PUSH_RATIO : Infinity;
   // Zabrzděné auto se lehčímu nebo stejně těžkému nepohne.
-  const a = a0.braked && !(b0.w >= a0.w * PUSH_RATIO) ? { ...a0, w: Infinity } : a0;
-  const b = b0.braked && !(a0.w >= b0.w * PUSH_RATIO) ? { ...b0, w: Infinity } : b0;
+  const a = rules && a0.braked && !(b0.w >= a0.w * ratio) ? { ...a0, w: Infinity } : a0;
+  const b = rules && b0.braked && !(a0.w >= b0.w * ratio) ? { ...b0, w: Infinity } : b0;
   let nx = b.x - a.x;
   let ny = b.y - a.y;
   let d = Math.hypot(nx, ny);
@@ -47,8 +53,8 @@ export function resolvePush(a0: PushBody, b0: PushBody): PushResult | null {
   // Jakou část překryvu ustoupí A (zbytek B).
   let shareA: number;
   if (a.w === Infinity && b.w === Infinity) shareA = 0.5;
-  else if (a.w === Infinity || a.w >= b.w * PUSH_RATIO) shareA = 0;
-  else if (b.w === Infinity || b.w >= a.w * PUSH_RATIO) shareA = 1;
+  else if (a.w === Infinity || a.w >= b.w * ratio) shareA = 0;
+  else if (b.w === Infinity || b.w >= a.w * ratio) shareA = 1;
   else shareA = b.w / (a.w + b.w);
 
   // Impuls jen když se k sobě přibližují.

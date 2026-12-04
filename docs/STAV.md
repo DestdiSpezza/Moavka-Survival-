@@ -13,6 +13,7 @@
 - **Omladina** má čtyři vlastní mise (ADR-037): Nafta, Karel, Pohřeb v lese, Babeta; Karel je zbraň.
 - Hra jde hrát na počítači i na mobilu (na šířku).
 - **Grafika:** krok 1 (atmosféra, ADR-039) a krok 2 (svět kódem: budovy, stromy, terén, eRko, ADR-040) hotové. Postavy mají obrys (větší jsou díky kameře). Krok 3: animace postav (ADR-043, chůze, běh, rozhlížení, plynulé otočky). Další možnost: hotové obrázky místo kreslení kódem, animace úderu a střelby.
+- **Fyzika aut** opravená (ADR-045): srážky podle celé délky auta, skutečný smyk s ručkou, zaparkovaná auta drží.
 
 ## Fáze
 

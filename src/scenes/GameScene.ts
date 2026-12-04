@@ -6,12 +6,13 @@ import { Sound } from '../audio/Sound';
 import { paintGround } from '../art/ground';
 import { paintWater } from '../art/water';
 import { pushApart, Vehicle } from '../entities/Vehicle';
+import { pushOutOfCapsule } from '../systems/capsule';
 import { WEAPONS } from '../systems/combat';
 import { explosionDamageAt, EXPLOSION_RADIUS } from '../systems/damage';
 import { findPath } from '../systems/pathfind';
 import { createRng } from '../systems/rng';
 import { isAhead, type Point, steerToward } from '../systems/trafficAi';
-import { type DriveInput, lateralSpeed, surfaceFor, toKmh } from '../systems/vehicleModel';
+import { brakeToStop, type DriveInput, lateralSpeed, surfaceFor, toKmh } from '../systems/vehicleModel';
 import { T } from '../texts/cs';
 import { type AreaDef, type AreaId, AREAS, placeLabel } from '../world/areas';
 import { type WorldMap, zoneAt } from '../world/moravka';
@@ -248,23 +249,14 @@ export class GameScene extends Phaser.Scene {
     this.physics.add.collider(this.player, this.layer);
 
     this.spawnVehicles();
-    this.physics.add.collider(this.vehicles, this.layer);
-    this.physics.add.collider(
-      this.vehicles,
-      this.vehicles,
-      (a, b) => this.onVehicleHit(a as Vehicle, b as Vehicle),
-      (a, b) => {
-        // Hráč a policie (ADR-032): těžší auto odsune lehčí, stojící auto drží na brzdě.
-        // Phaser dělil překryv napůl, takže se fízlové o hráče zasekávali. Ostatní provoz beze změny.
-        const va = a as Vehicle;
-        const vb = b as Vehicle;
-        const special = va === this.driving || vb === this.driving || va.isPolice || vb.isPolice;
-        if (!special) return true;
-        if (pushApart(va, vb)) this.onVehicleHit(va, vb);
-        return false;
-      },
-    );
-    this.physics.add.collider(this.player, this.vehicles);
+    this.physics.add.collider(this.vehicles, this.layer, (v) => {
+      (v as Vehicle).bumped = true;
+    });
+    // Srážky aut mezi sebou a čumákem do zdí: vlastní kapsle místo kruhů Phaseru,
+    // v každém kroku fyziky (jako Phaser kolize), ať se auta nepřekrývají.
+    // Posluchač zmizí se světem fyziky při vypnutí scény.
+    const step = () => this.collideVehicles();
+    this.physics.world.on('worldstep', step);
 
     const kb = this.input.keyboard!;
     this.keys = kb.addKeys({ up: 'W', down: 'S', left: 'A', right: 'D', handbrake: 'SPACE', enter: 'E', radio: 'R', pause: 'ESC' }) as DriveKeys;
@@ -710,10 +702,20 @@ export class GameScene extends Phaser.Scene {
 
   /** Překážka v pruhu před autem (vozidla, chodci, hráč) – pro hlídky na obchůzce. */
   obstacleAhead(v: Vehicle, range = 34): boolean {
-    for (const o of this.vehicles) if (o !== v && isAhead(v, v.drive.angle, o, range, 9)) return true;
+    for (const o of this.vehicles) if (o !== v && this.carAhead(v, o, range)) return true;
     if (!this.driving && !this.player.dead && isAhead(v, v.drive.angle, this.player, range, 9)) return true;
     for (const p of this.combat.peds) if (p.alive && Math.abs(p.x - v.x) < 40 && Math.abs(p.y - v.y) < 40 && isAhead(v, v.drive.angle, p, range, 9)) return true;
     return false;
+  }
+
+  /**
+   * Je auto `o` v cestě autu `v`? Kontroluje celou délku `o` (střed, čumák i kufr),
+   * protože auta se srážejí celou délkou (ADR-045): auto, které křižuje pruh, má
+   * střed mimo, ale kufr ještě v pruhu.
+   */
+  carAhead(v: Vehicle, o: Vehicle, range: number): boolean {
+    const c = o.capsule();
+    return isAhead(v, v.drive.angle, o, range, 9) || isAhead(v, v.drive.angle, { x: c.ax, y: c.ay }, range, 9) || isAhead(v, v.drive.angle, { x: c.bx, y: c.by }, range, 9);
   }
 
   /** Dojelo auto zakázky na konec trasy? */
@@ -953,6 +955,41 @@ export class GameScene extends Phaser.Scene {
     return this.world.tiles[Math.floor(y / TILE)]?.[Math.floor(x / TILE)] ?? 0;
   }
 
+  /**
+   * Krok srážek aut (ADR-045): auta jsou kapsle. Hráč a policie podle pravidel odtlačování
+   * (ADR-032), ostatní provoz jen dělí překryv podle váhy. Pak čumák a kufr ven ze zdí.
+   */
+  private collideVehicles(): void {
+    const vs = this.vehicles;
+    for (let i = 0; i < vs.length; i++) {
+      const a = vs[i];
+      if (!a.active || a.scripted || !a.body) continue;
+      for (let j = i + 1; j < vs.length; j++) {
+        const b = vs[j];
+        if (!b.active || b.scripted || !b.body || (a.wrecked && b.wrecked)) continue;
+        const rules = a === this.driving || b === this.driving || a.isPolice || b.isPolice;
+        if (pushApart(a, b, rules)) this.onVehicleHit(a, b);
+      }
+    }
+    const solidAt = (tx: number, ty: number) => {
+      const t = this.world.tiles[ty]?.[tx];
+      return t === undefined || isSolid(t);
+    };
+    for (const v of vs) if (v.active && v.body) v.pushOutOfWalls(TILE, solidAt);
+    // Pěšák do auta nevejde ani čumákem, ani kufrem; auto (těžké) se od něj nehne.
+    const pb = this.player.body as Phaser.Physics.Arcade.Body;
+    if (!this.driving && pb.enable) {
+      for (const v of vs) {
+        if (!v.active || !v.body || v.scripted) continue;
+        const push = pushOutOfCapsule(pb.center.x, pb.center.y, pb.halfWidth, v.capsule());
+        if (!push) continue;
+        pb.position.x += push.dx;
+        pb.position.y += push.dy;
+        pb.updateCenter();
+      }
+    }
+  }
+
   /** Náraz dvou aut: útok na policii, nehody a hádky řidičů. */
   private onVehicleHit(va: Vehicle, vb: Vehicle): void {
     // Naražení do policejního auta je útok na policii.
@@ -1107,7 +1144,7 @@ export class GameScene extends Phaser.Scene {
     const t = this.traffic.get(v);
     if (!t) return { throttle: 0, steer: 0, handbrake: true };
     // Stojí kvůli nehodě nebo hádce.
-    if (this.elapsed < t.hold) return { throttle: Math.abs(v.speed) > 5 ? -1 : 0, steer: 0, handbrake: true };
+    if (this.elapsed < t.hold) return brakeToStop(v.speed);
 
     let target = t.path[t.idx];
     if (target && Phaser.Math.Distance.Between(v.x, v.y, target.x, target.y) < 14) {
@@ -1117,7 +1154,7 @@ export class GameScene extends Phaser.Scene {
     if (!target) {
       if (t.noRespawn) {
         t.arrived = true;
-        return { throttle: -1, steer: 0, handbrake: true };
+        return brakeToStop(v.speed);
       }
       // Konec trasy: auto „odjede“ z vesnice a objeví se jinde (na očích hráče se rozplyne).
       if (!this.inView(v.x, v.y)) this.respawnTraffic(v, t);
@@ -1129,7 +1166,7 @@ export class GameScene extends Phaser.Scene {
           v.setAlpha(1);
         } });
       }
-      return { throttle: -1, steer: 0, handbrake: false };
+      return brakeToStop(v.speed);
     }
 
     let blocked = false;
@@ -1141,7 +1178,7 @@ export class GameScene extends Phaser.Scene {
       if (!this.driving && !this.player.dead) obstacles.push(this.player);
       for (const p of this.combat.peds) if (p.alive && Math.abs(p.x - v.x) < look + 6 && Math.abs(p.y - v.y) < look + 6) obstacles.push(p);
       // Chodce řidič hlídá v širším pruhu (vkročí z chodníku) a víc dopředu.
-      const ahead = obstacles.find((o) => (o instanceof Pedestrian ? isAhead(v, v.drive.angle, o, look + 14, 15) : isAhead(v, v.drive.angle, o, look, 9))) ?? null;
+      const ahead = obstacles.find((o) => (o instanceof Pedestrian ? isAhead(v, v.drive.angle, o, look + 14, 15) : o instanceof Vehicle ? this.carAhead(v, o, look) : isAhead(v, v.drive.angle, o, look, 9))) ?? null;
       // Chodec u silnice před autem, nebo auto, které křižuje cestu: řidič zpomalí.
       t.caution =
         this.combat.peds.some((p) => p.alive && p.visible && isAhead(v, v.drive.angle, p, 70, 26)) ||

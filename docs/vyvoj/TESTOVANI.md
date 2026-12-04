@@ -30,6 +30,7 @@ node scripts/playtest/mise-p2.cjs       # Omyx (čaj), Zjebal (autopilot + Ajina
 node scripts/playtest/mise-p3.cjs       # kulečník, Kibi, flašky, jeřáb přes Raškovice
 node scripts/playtest/partaci.cjs       # parťáci, Denny sochař a pěsti, těžší start
 node scripts/playtest/mobil.cjs         # telefon na šířku: joystick, tlačítka, ťukání
+node scripts/playtest/auta.cjs          # fyzika aut: čumák do zdi, pěšák u auta (ADR-045)
 node scripts/playtest/logo-prolog.cjs   # logo, titulní obrazovka, prolog
 node scripts/playtest/grafika.cjs       # denní doba, déšť, výfuky a prach, HUD (ADR-039)
 node scripts/playtest/galerie.cjs po    # budovy a les bez HUDu do playtest-out/galerie-po (ADR-040)

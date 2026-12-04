@@ -56,16 +56,26 @@ export function surfaceFor(tile: number, offroad: boolean): Surface {
 
 const ROLL_DRAG = 60;
 const STOP_EPS = 5;
+/** Přepočet `grip` z parametrů na tlumení smyku za sekundu (osobák: smyk v plné zatáčce zhruba 7°). */
+const GRIP_SCALE = 3;
+/** Pod touhle rychlostí ruční brzda auto drží (nesmýká se), nad ní povolí zadní kola a auto driftuje. */
+const HANDBRAKE_DRIFT_SPEED = 40;
 
 /**
  * Jeden krok jízdního modelu shora.
- * Rychlost se rozloží na podélnou (plyn, brzda) a boční složku (smyk).
- * Boční složku tlumí přilnavost pneumatik; ruční brzda ji skoro vypne, takže auto driftuje.
+ * Nejdřív se auto natočí, pak se jeho rychlost (která má setrvačnost) rozloží
+ * na podélnou (plyn, brzda) a boční složku (smyk) vůči novému natočení.
+ * Boční složku tlumí přilnavost pneumatik; ruční brzda ji v jízdě skoro vypne,
+ * takže auto driftuje. Stojící auto na ruční brzdě naopak drží.
  * Zatáčet jde jen za jízdy; při couvání se řízení otočí samo.
  */
 export function stepDrive(state: DriveState, input: DriveInput, p: VehicleParams, surface: Surface, dt: number): DriveState {
-  const fx = Math.cos(state.angle);
-  const fy = Math.sin(state.angle);
+  const vf0 = state.vx * Math.cos(state.angle) + state.vy * Math.sin(state.angle);
+  const steerFactor = clamp(vf0 / 60, -1, 1);
+  const angle = state.angle + clamp(input.steer, -1, 1) * p.turnRate * steerFactor * dt * (input.handbrake ? 1.4 : 1);
+
+  const fx = Math.cos(angle);
+  const fy = Math.sin(angle);
   let vf = state.vx * fx + state.vy * fy;
   let vl = state.vx * -fy + state.vy * fx;
 
@@ -89,15 +99,11 @@ export function stepDrive(state: DriveState, input: DriveInput, p: VehicleParams
   if (vf > top) vf -= (vf - top) * Math.min(1, 3 * dt);
   if (vf < -rev) vf -= (vf + rev) * Math.min(1, 3 * dt);
 
-  const gripRate = p.grip * surface.grip * (input.handbrake ? 0.12 : 1);
+  const drifting = input.handbrake && Math.abs(vf) > HANDBRAKE_DRIFT_SPEED;
+  const gripRate = p.grip * GRIP_SCALE * surface.grip * (drifting ? 0.12 : 1);
   vl *= Math.exp(-gripRate * dt);
 
-  const steerFactor = clamp(vf / 60, -1, 1);
-  const angle = state.angle + clamp(input.steer, -1, 1) * p.turnRate * steerFactor * dt * (input.handbrake ? 1.4 : 1);
-
-  const nx = Math.cos(angle);
-  const ny = Math.sin(angle);
-  return { angle, vx: nx * vf - ny * vl, vy: ny * vf + nx * vl };
+  return { angle, vx: fx * vf - fy * vl, vy: fy * vf + fx * vl };
 }
 
 /** Podélná rychlost (kladná = dopředu). */
@@ -113,4 +119,12 @@ export function lateralSpeed(s: DriveState): number {
 /** Převod px/s na km/h pro tachometr (1 px ≈ 14 cm). */
 export function toKmh(pxPerSecond: number): number {
   return Math.round(Math.abs(pxPerSecond) * 0.5);
+}
+
+/**
+ * Zastavit a stát: brzdí proti směru jízdy a ve stoji drží ruční brzdu.
+ * (Prosté „plyn -1“ by stojící auto rozcouvalo a couvající ještě zrychlilo.)
+ */
+export function brakeToStop(speed: number): DriveInput {
+  return { throttle: speed > STOP_EPS ? -1 : speed < -STOP_EPS ? 1 : 0, steer: 0, handbrake: true };
 }

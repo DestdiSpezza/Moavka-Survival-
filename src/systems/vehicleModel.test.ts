@@ -43,7 +43,23 @@ describe('jízdní model', () => {
     const fast = drive(still, { ...idle, throttle: 1 }, 3);
     const normal = drive(fast, { throttle: 1, steer: 1, handbrake: false }, 0.4);
     const drift = drive(fast, { throttle: 1, steer: 1, handbrake: true }, 0.4);
+    // Skutečný smyk (dřív auto jelo jako po kolejích a boční rychlost byla nula).
+    expect(Math.abs(lateralSpeed(drift))).toBeGreaterThan(40);
     expect(Math.abs(lateralSpeed(drift))).toBeGreaterThan(Math.abs(lateralSpeed(normal)) * 2);
+  });
+
+  it('bez ručky auto v zatáčce drží stopu (smyk do 10°)', () => {
+    const fast = drive(still, { ...idle, throttle: 1 }, 3);
+    const turn = drive(fast, { throttle: 1, steer: 1, handbrake: false }, 1);
+    const slip = Math.atan2(Math.abs(lateralSpeed(turn)), Math.abs(forwardSpeed(turn)));
+    expect(slip).toBeGreaterThan(0.02);
+    expect(slip).toBeLessThan((10 * Math.PI) / 180);
+  });
+
+  it('stojící auto na ručce po ťuknutí do boku neklouže', () => {
+    const pushed: DriveState = { angle: 0, vx: 0, vy: 60 };
+    const s = drive(pushed, { throttle: 0, steer: 0, handbrake: true }, 0.5);
+    expect(Math.abs(s.vy)).toBeLessThan(5);
   });
 
   it('v trávě je auto pomalejší než na silnici', () => {

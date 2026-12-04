@@ -1,4 +1,5 @@
 import { resolvePush } from '../systems/push';
+import { type Capsule, capsuleOf, closestPoints, pushOutOfTiles } from '../systems/capsule';
 import Phaser from 'phaser';
 import { damageState, type DamageState, FIRE_BURN_FRACTION, impactDamage } from '../systems/damage';
 import { type DriveInput, type DriveState, forwardSpeed, stepDrive, type Surface } from '../systems/vehicleModel';
@@ -37,6 +38,8 @@ export class Vehicle extends Phaser.Physics.Arcade.Sprite {
   /** Nastaví se, když stav přejde do nového (pro hlášky a efekty). */
   onStateChange?: (v: Vehicle, from: DamageState, to: DamageState) => void;
 
+  /** Narazilo v posledním kroku fyziky do zdi nebo auta (Phaser příznaky dotyku smaže další krok). */
+  bumped = false;
   private lastVx = 0;
   private lastVy = 0;
   private smoke?: Phaser.GameObjects.Particles.ParticleEmitter;
@@ -106,7 +109,8 @@ export class Vehicle extends Phaser.Physics.Arcade.Sprite {
     const body = this.body as Phaser.Physics.Arcade.Body;
     if (this.wrecked) return;
 
-    const touching = !body.blocked.none || !body.touching.none;
+    const touching = this.bumped || !body.blocked.none || !body.touching.none;
+    this.bumped = false;
     if (touching) {
       const dv = Math.hypot(body.velocity.x - this.lastVx, body.velocity.y - this.lastVy);
       this.damage(impactDamage(dv));
@@ -124,6 +128,40 @@ export class Vehicle extends Phaser.Physics.Arcade.Sprite {
     if (this.isPolice && (this.driver === 'player' || this.driver === 'police')) {
       this.sirenTimer += dt;
       this.setTexture(`${this.spec.kind}-${Math.floor(this.sirenTimer * 4) % 2}`);
+    }
+  }
+
+  /** Tvar auta pro srážky: kapsle podél celé délky (tělo Phaseru je jen kruh přes střed). */
+  capsule(): Capsule {
+    const body = this.body as Phaser.Physics.Arcade.Body;
+    return capsuleOf(body.center.x, body.center.y, this.rotation, this.spec.length, this.spec.width);
+  }
+
+  /**
+   * Čumák a kufr ven ze zdí: Phaser hlídá jen střed auta, takže tady se vytlačí
+   * konce kapsle z pevných dlaždic a rychlost do zdi se zastaví (to pak bolí jako náraz).
+   */
+  pushOutOfWalls(tile: number, solidAt: (tx: number, ty: number) => boolean): void {
+    if (this.wrecked || this.scripted) return;
+    const body = this.body as Phaser.Physics.Arcade.Body;
+    const c = this.capsule();
+    for (const [x, y] of [[c.bx, c.by], [c.ax, c.ay]]) {
+      const push = pushOutOfTiles(x, y, c.r, tile, solidAt);
+      if (!push.dx && !push.dy) continue;
+      body.position.x += push.dx;
+      body.position.y += push.dy;
+      body.updateCenter();
+      c.ax += push.dx;
+      c.ay += push.dy;
+      c.bx += push.dx;
+      c.by += push.dy;
+      const len = Math.hypot(push.dx, push.dy);
+      const nx = push.dx / len;
+      const ny = push.dy / len;
+      const vn = body.velocity.x * nx + body.velocity.y * ny;
+      if (vn < 0) body.velocity.set(body.velocity.x - nx * vn, body.velocity.y - ny * vn);
+      body.touching.none = false;
+      this.bumped = true;
     }
   }
 
@@ -226,18 +264,30 @@ export class Vehicle extends Phaser.Physics.Arcade.Sprite {
 
 /**
  * Srážka dvou aut podle váhy (ADR-032): posune těla a změní rychlosti.
+ * Auta jsou kapsle, takže se nepřekrývají čumákem ani kufrem.
+ * `rules = false` pro srážky dvou aut z provozu (kruhy, jen dělení podle váhy).
  * Vrací false, když se nepřekrývají. Vrak se nehne.
  */
-export function pushApart(a: Vehicle, b: Vehicle): boolean {
+export function pushApart(a: Vehicle, b: Vehicle, rules = true): boolean {
   const ba = a.body as Phaser.Physics.Arcade.Body;
   const bb = b.body as Phaser.Physics.Arcade.Body;
+  const ca = a.capsule();
+  const cb = b.capsule();
+  // Rychlé odmítnutí: středy daleko od sebe.
+  const reach = a.spec.length / 2 + b.spec.length / 2;
+  if (Math.abs(ba.center.x - bb.center.x) > reach || Math.abs(ba.center.y - bb.center.y) > reach) return false;
+  // Dvě auta z provozu: jako dřív jen kruhy přes střed. Trasy provozu mají ostré vracáky,
+  // kde se protijedoucí auta míjí těsněji než na délku auta (soak: s kapslí 4× víc nehod).
+  const near = rules ? closestPoints(ca, cb) : { px: ba.center.x, py: ba.center.y, qx: bb.center.x, qy: bb.center.y };
   const res = resolvePush(
-    { x: ba.center.x, y: ba.center.y, r: ba.halfWidth, vx: ba.velocity.x, vy: ba.velocity.y, w: a.wrecked ? Infinity : a.spec.weight, braked: a.braked },
-    { x: bb.center.x, y: bb.center.y, r: bb.halfWidth, vx: bb.velocity.x, vy: bb.velocity.y, w: b.wrecked ? Infinity : b.spec.weight, braked: b.braked },
+    { x: near.px, y: near.py, r: ca.r, vx: ba.velocity.x, vy: ba.velocity.y, w: a.wrecked ? Infinity : a.spec.weight, braked: a.braked },
+    { x: near.qx, y: near.qy, r: cb.r, vx: bb.velocity.x, vy: bb.velocity.y, w: b.wrecked ? Infinity : b.spec.weight, braked: b.braked },
+    rules,
   );
   if (!res) return false;
-  for (const [body, r, wrecked] of [[ba, res.a, a.wrecked], [bb, res.b, b.wrecked]] as const) {
-    if (wrecked) continue;
+  for (const [v, body, r] of [[a, ba, res.a], [b, bb, res.b]] as const) {
+    if (v.wrecked) continue;
+    v.bumped = true;
     body.position.x += r.dx;
     body.position.y += r.dy;
     body.updateCenter();

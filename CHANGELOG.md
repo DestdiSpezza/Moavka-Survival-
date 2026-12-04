@@ -4,6 +4,15 @@ Co přibylo, po fázích a dnech. Nejnovější nahoře. Podrobnosti v commitech
 
 ## 2026-12-04
 
+### Fyzika aut a herní bugy (ADR-045)
+- Auta už nezajíždějí čumákem ani kufrem do domů, stromů a do sebe (srážky podle celé délky auta).
+- Ruční brzda konečně dělá smyk; bez ručky auto v zatáčce drží stopu, jen trochu podklouzne.
+- Zaparkované auto po ťuknutí do boku neklouže jako po ledu a pěšák ho neodstrčí.
+- Pěšák nevejde do auta zepředu ani zezadu.
+- Auta, která mají stát (nehoda, konec trasy, policie vystupuje), už necouvají.
+- Náraz se vždycky započítá do poškození.
+- Nový playtest `scripts/playtest/auta.cjs`.
+
 ### Animace postav (ADR-043)
 - Plynulejší chůze: deset snímků místo tří, plný krok s viditelnou nohou a botou.
 - Sprint a útěk mají vlastní běh: delší krok, předklon, pokrčené ruce.
