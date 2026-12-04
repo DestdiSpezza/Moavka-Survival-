@@ -41,7 +41,7 @@ export const JOBS: JobDef[] = [
 // ---------- Awe: Karel ----------
 
 /** Kde může Karel ležet (jména budov a míst v Morávce). */
-export const KAREL_SPOTS = ['Kostel', 'Pila', 'Hasiči', 'Chata', 'Přehrada'] as const;
+export const KAREL_SPOTS = ['Hřiště', 'Pila', 'Hasiči', 'Chata', 'Přehrada'] as const;
 export type KarelSpot = (typeof KAREL_SPOTS)[number];
 
 /** Kdo ze štamgastů chce Karla taky (Denny sochař ne, ten má umění). */

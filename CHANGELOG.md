@@ -4,6 +4,13 @@ Co přibylo, po fázích a dnech. Nejnovější nahoře. Podrobnosti v commitech
 
 ## 2026-12-04
 
+### Mapa Morávky podle mapy.cz (ADR-046)
+- Silnice, řeka Morávka a Vlaský potok podle mapy.cz: křižovatka u eRka, škola s oválem u silnice na jih, silnice podél řeky k hrázi, pravý břeh. Přehrada dole, mapa je vyšší (120 × 110).
+- Výjezd na Raškovice je severně od eRka (vlevo nahoře). Nahoře se silnice spojují, auta z mapy nemizí.
+- Na Morávce není kostel: na jeho místě je Foop obchod. Zrušená tělocvična.
+- Autoúpravy Dan hned u eRka. Nově Hospůdka u Hráze, sběrný dvůr s kontejnery (stojí tam Omyx), Dům u Petra.
+- Lešení se nakládá u obecního úřadu, Karel se schovává u hřiště, hrob z mise Pohřeb v lese je v lese u Vlaského potoka. Hlášky o kostele a faráři přepsané.
+
 ### Fyzika aut a herní bugy (ADR-045)
 - Auta už nezajíždějí čumákem ani kufrem do domů, stromů a do sebe (srážky podle celé délky auta).
 - Ruční brzda konečně dělá smyk; bez ručky auto v zatáčce drží stopu, jen trochu podklouzne.

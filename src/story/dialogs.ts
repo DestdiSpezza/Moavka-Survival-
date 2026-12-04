@@ -65,8 +65,8 @@ export const DIALOGS: Record<string, Dialog> = {
       },
       k22: {
         speaker: 'kobyla',
-        text: 'Jinýho? Kostel, ten má zavřeno. A Omyx u řeky, ten má otevřeno furt. Vyber si.',
-        options: [end('Kostel.'), end('Omyx.'), end('eRko.')],
+        text: 'Jinýho? Úřad, ten má zavřeno. A Omyx u sběrnýho dvora, ten má otevřeno furt. Vyber si.',
+        options: [end('Úřad.'), end('Omyx.'), end('eRko.')],
       },
     },
   },

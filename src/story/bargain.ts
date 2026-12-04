@@ -31,14 +31,14 @@ export const ARG_LINES: Record<ArgId, string[]> = {
     'Raškovští za to nabízeli traktor. Bez kol, ale traktor.',
   ],
   efekt: [
-    'Po tomhle uslyšíš kostelní zvony i v úterý.',
+    'Po tomhle uslyšíš obecní rozhlas i tam, kde žádnej není.',
     'Divočák na tebe mrkne. A ty mu to oplatíš.',
     'Jeden šluk a pochopíš, proč Zjebal pořád říká „hehe“.',
     'Bude ti chutnat i jídlo z Foopu. I to prošlý.',
   ],
   diskretnost: [
     'Zabalím ti to do obalu od Kofoly. Fízl uvidí Kofolu.',
-    'Předávka za kostelem. Farář tam nic neviděl od osmdesátýho devátýho.',
+    'Předávka u kontejnerů. Tam se nikdo nedívá, tam se jen vyhazuje.',
     'Nikomu nic neřeknu. Ani Renatě. A to je výkon.',
   ],
   status: [

@@ -24,7 +24,7 @@ Po dokončení každé fáze se zastavíme, probereme ji a teprve pak jde dalš�
 Co se zruší: zadavatelé „!“ u skupin, nabídky a katalog 22 zakázek (Morávka i Raškovice),
 krok tutoriálu o zakázkách. Respekt skupin zůstává (mění ho boj a příběh).
 Výjezd do Raškovic otevře až příběh (ADR-011). Dealer Veseta je od teď Vesta ze Štamgastů (ADR-009),
-Omyx je přes den u řeky a večer v eRku (ADR-010).
+Omyx je přes den u sběrného dvora u řeky a večer v eRku (ADR-010, ADR-046).
 
 ---
 

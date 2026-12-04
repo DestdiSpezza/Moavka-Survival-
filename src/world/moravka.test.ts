@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { AREAS } from './areas';
 import { distToPolyline, pointAlong, polylineLength } from './geom';
 import { buildArea, MAP_H, MAP_W, zoneAt, type WorldMap } from './moravka';
-import { buildMoravka } from './realMoravka';
+import { buildMoravka, MORAVKA_H } from './realMoravka';
 import { isSolid, Tile } from './tiles';
 import { TILE } from '../config';
 
@@ -32,7 +32,7 @@ describe.each([
   ['Raškovice', buildArea(AREAS.raskovice.seed, AREAS.raskovice.phase)],
 ])('mapa %s', (name, map) => {
   it('má správné rozměry a je pokaždé stejná', () => {
-    expect(map.tiles).toHaveLength(MAP_H);
+    expect(map.tiles).toHaveLength(name === 'Morávka' ? MORAVKA_H : MAP_H);
     expect(map.tiles[0]).toHaveLength(MAP_W);
     expect(build(name).tiles).toEqual(map.tiles);
   });
@@ -54,7 +54,7 @@ describe.each([
       }
       return false;
     };
-    for (const b of ['Hospoda', 'Hasiči', 'Škola', 'Obchod', 'Kostel', 'Obecní úřad', 'Zdravotní středisko', 'Garáž', 'Chata']) {
+    for (const b of ['Hospoda', 'Hasiči', 'Škola', 'Obchod', name === 'Morávka' ? 'Vesta' : 'Kostel', 'Obecní úřad', 'Zdravotní středisko', 'Garáž', 'Chata']) {
       expect(nextTo(b), b).toBe(true);
     }
     expect(map.tiles.some((row, y) => row.some((t, x) => t === Tile.Dam && r[y][x])), 'hráz').toBe(true);
@@ -75,7 +75,7 @@ describe.each([
       const len = polylineLength(s.pts);
       for (let d = 0; d <= len; d += 0.5) {
         const p = pointAlong(s.pts, d);
-        const tile = map.tiles[Math.min(MAP_H - 1, Math.floor(p.y))][Math.min(MAP_W - 1, Math.floor(p.x))];
+        const tile = map.tiles[Math.min(map.height - 1, Math.floor(p.y))][Math.min(map.width - 1, Math.floor(p.x))];
         expect([Tile.Water, Tile.Bridge, Tile.Rock], `${p.x.toFixed(1)},${p.y.toFixed(1)}`).toContain(tile);
       }
     }
@@ -115,8 +115,8 @@ describe('Morávka podle skutečné vesnice', () => {
 
   it('škola je jihovýchodně od křižovatky u silnice na jih, vedle ní hřiště s oválem', () => {
     const s = b('Škola');
-    expect(s.x - cross.x).toBeGreaterThan(20);
-    expect(s.y - cross.y).toBeGreaterThan(30);
+    expect(s.x - cross.x).toBeGreaterThan(10);
+    expect(s.y - cross.y).toBeGreaterThan(15);
     expect(map.decor.some((d) => d.kind === 'oval' && Math.hypot(d.x - s.x, d.y - s.y) < 20)).toBe(true);
   });
 
@@ -131,9 +131,9 @@ describe('Morávka podle skutečné vesnice', () => {
     expect(map.buildings.some((q) => q.name === 'Omyx')).toBe(false);
   });
 
-  it('výjezd na Raškovice je v levém horním rohu a provoz od Raškovic začíná u něj', () => {
+  it('výjezd na Raškovice je severně od eRka v levém horním rohu a provoz od Raškovic začíná u něj', () => {
     const exit = map.exits.next.at;
-    expect(exit.x / TILE).toBeLessThan(25);
+    expect(exit.x / TILE).toBeLessThan(35);
     expect(exit.y / TILE).toBeLessThan(6);
     expect(zoneAt(map, Math.floor(exit.x / TILE), Math.floor(exit.y / TILE))).toBe('Cesta na Raškovice');
     const first = map.traffic[0][0];
@@ -142,6 +142,16 @@ describe('Morávka podle skutečné vesnice', () => {
 
   it('Vlaský potok teče na západě, řeka Morávka na východě', () => {
     expect(Math.max(...map.streams[0].pts.map((p) => p[0]))).toBeLessThan(cross.x);
-    expect(Math.min(...map.streams[1].pts.map((p) => p[0]))).toBeGreaterThan(cross.x + 30);
+    expect(Math.min(...map.streams[1].pts.map((p) => p[0]))).toBeGreaterThan(cross.x + 10);
+  });
+
+  it('kostel na Morávce není; místa z připomínek autora jsou na mapě', () => {
+    expect(map.buildings.some((q) => q.name === 'Kostel' || q.name === 'Tělocvična')).toBe(false);
+    for (const name of ['Hospůdka u Hráze', 'Dům u Petra', 'Kontejner', 'Garáž']) expect(map.buildings.some((q) => q.name === name), name).toBe(true);
+    // Autoúpravy Dan hned vedle eRka.
+    expect(Math.hypot(b('Garáž').x - b('Hospoda').x, b('Garáž').y - b('Hospoda').y)).toBeLessThan(8);
+    // Omyx u sběrného dvora.
+    const omyx = map.spots.dealer!;
+    expect(map.buildings.some((q) => q.name === 'Kontejner' && Math.hypot(q.x - omyx.x, q.y - omyx.y) < 6)).toBe(true);
   });
 });

@@ -539,6 +539,14 @@ export function paintBuilding(p: Painter, b: Building, seed: number): void {
       skylights(p, x + 8, y + 8, w - 16, 4);
       facade(p, x, y + h - face, w, face, 0xd6b878, 'office', v);
       return;
+    case 'Kontejner':
+      container(p, x, y, w, h, v);
+      return;
+    case 'Hospůdka u Hráze':
+      pitched(p, x, y, w, h - tall, roof, v, true);
+      facade(p, x, y + h - tall, w, tall, 0xd8c098, 'pub', v);
+      p.rect(x + 4, y + h + 3, 10, 2, 0x7a5636);
+      return;
     case 'Hospoda':
       pitched(p, x, y, w, h - tall, roof, v, false);
       facade(p, x, y + h - tall, w, tall, 0xe8d8b0, 'pub', v);
@@ -717,6 +725,18 @@ function skylights(p: Painter, x: number, y: number, w: number, n: number): void
 }
 
 /** Vlnitý plech: střídavé světlé a tmavé pruhy, rez. */
+/** Velkoobjemový kontejner na sběrném dvoře (ADR-046): plechová vana s žebry, nahoře otevřená, uvnitř odpad. */
+function container(p: Painter, x: number, y: number, w: number, h: number, v: number): void {
+  const body = v < 0.33 ? 0x3e6a3a : v < 0.66 ? 0x2e5a8a : 0x8a5a2a;
+  p.rect(x + 2, y + 3, w - 2, h - 1, 0x000000, 0.3);
+  p.rect(x, y + 1, w - 1, h - 2, body);
+  p.outline(x, y + 1, w - 1, h - 2);
+  p.rect(x + 2, y + 3, w - 5, h - 7, 0x2a2a26);
+  p.noise(x + 2, y + 3, w - 5, h - 7, [0x6a5a48, 0x8a8a80, 0x4a6a3a, 0xa89a70], 0.45);
+  for (let i = x + 3; i < x + w - 3; i += 5) p.rect(i, y + h - 4, 1, 2, 0x000000, 0.25);
+  p.rect(x, y + 1, w - 1, 1, 0xffffff, 0.18);
+}
+
 function corrugated(p: Painter, x: number, y: number, w: number, h: number, base: Color, rusty: boolean): void {
   for (let i = 0; i < w; i++) p.rect(x + i, y, 1, h, i % 3 === 0 ? shade(base, 1.25) : i % 3 === 1 ? base : shade(base, 0.72));
   if (rusty) p.noise(x, y, w, h, [0x8a4a22, 0x6a3a1a, 0x9a5a2a], 0.08);

@@ -44,7 +44,7 @@ export const ROZHLAS_FILLER = [
   'Upozorňujeme občany, že tráva na hřišti se seká v sobotu. Mrtvoly prosíme odklidit předem.',
   'Pan starosta děkuje neznámému dobrodinci za opravu zastávky. A prosí, ať vrátí lavičku.',
   'eRko hledá brigádníka na mytí sklenic. Podmínka: nemít řidičák. Prchard to vysvětlovat nebude.',
-  'Žádáme majitele traktoru, aby neprodleně odstranil vozidlo z kostela.',
+  'Žádáme majitele traktoru, aby neprodleně odstranil vozidlo ze sběrného dvora. Traktor není velkoobjemový odpad.',
   'Hasiči zvou na soutěž v pití piva na čas. Vítěz dostane hasicí přístroj. Bude ho potřebovat.',
   'Připomínáme, že střelba na návsi je po desáté večer zakázána. Před desátou se doporučuje.',
 ];

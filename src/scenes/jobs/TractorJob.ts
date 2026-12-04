@@ -4,12 +4,12 @@ import type { Point } from '../../systems/combat';
 import { Job, type JobResult } from './Job';
 import { doorOf } from './route';
 
-type Phase = 'board' | 'toChurch' | 'loading' | 'toPila' | 'unloading' | 'end';
+type Phase = 'board' | 'toUrad' | 'loading' | 'toPila' | 'unloading' | 'end';
 
 const PIECES = 8;
 
 /**
- * Lešení pro Dennyho sochaře (ADR-023): traktorem s vlečkou od eRka ke kostelu,
+ * Lešení pro Dennyho sochaře (ADR-023, ADR-046): traktorem s vlečkou od eRka k obecnímu úřadu,
  * naložit lešení (kusy létají do vlečky), odvézt na starou pilu do „ateliéru“ a vyložit.
  * Jde až po misi se Zjebalem (od něj jsou klíčky).
  */
@@ -27,9 +27,9 @@ export class TractorJob extends Job {
 
   start(): void {
     const g = this.g;
-    const kostel = g.world.buildings.find((b) => b.name === 'Kostel');
+    const urad = g.world.buildings.find((b) => b.name === 'Obecní úřad');
     const pila = g.world.buildings.find((b) => b.name === 'Pila');
-    if (kostel) this.load = doorOf(kostel, 2);
+    if (urad) this.load = doorOf(urad, 2);
     if (pila) this.unload = doorOf(pila, 2.2);
     this.pile = g.add.image(this.load.x + 22, this.load.y - 4, 'leseni-hromada').setDepth(4);
     g.cameras.getCamera('minimap')?.ignore(this.pile);
@@ -51,18 +51,18 @@ export class TractorJob extends Job {
     switch (this.phase) {
       case 'board':
         return 'Nasedni do traktoru s vlečkou před eRkem';
-      case 'toChurch':
-        return this.inTractor() ? 'Dojeď traktorem ke kostelu pro lešení' : 'Lešení se veze traktorem. Vrať se do traktoru.';
+      case 'toUrad':
+        return this.inTractor() ? 'Dojeď traktorem k obecnímu úřadu pro lešení' : 'Lešení se veze traktorem. Vrať se do traktoru.';
       case 'toPila':
         return this.inTractor() ? 'Odvez lešení Dennymu sochaři na starou pilu' : 'Lešení je ve vlečce. Vrať se do traktoru.';
       default:
-        return 'Nakládá se. Pomalu, jak na faře.';
+        return 'Nakládá se. Pomalu, jak na úřadě.';
     }
   }
 
   target(): Point | null {
     if (this.phase === 'board') return this.tractor;
-    if (this.phase === 'toChurch') return this.inTractor() ? this.load : this.tractor;
+    if (this.phase === 'toUrad') return this.inTractor() ? this.load : this.tractor;
     if (this.phase === 'toPila') return this.inTractor() ? this.unload : this.tractor;
     return null;
   }
@@ -71,7 +71,7 @@ export class TractorJob extends Job {
     const g = this.g;
     const t = this.tractor;
     if (!t || !t.active || t.wrecked) {
-      this.failReason = 'Traktor je na šrot. Farář se bude modlit. Za tebe ne.';
+      this.failReason = 'Traktor je na šrot. Starosta to dá do zápisu. Tebe taky.';
       return 'fail';
     }
     if (this.sochar && !this.greeted && Phaser.Math.Distance.Between(t.x, t.y, this.sochar.x, this.sochar.y) < 90 && this.phase === 'toPila') {
@@ -80,9 +80,9 @@ export class TractorJob extends Job {
     }
     switch (this.phase) {
       case 'board':
-        if (this.inTractor()) this.phase = 'toChurch';
+        if (this.inTractor()) this.phase = 'toUrad';
         return 'run';
-      case 'toChurch':
+      case 'toUrad':
         if (this.arrived(this.load)) this.startMoving('loading');
         return 'run';
       case 'toPila':
@@ -142,11 +142,11 @@ export class TractorJob extends Job {
       if (loading) {
         this.pile?.destroy();
         this.pile = null;
-        g.toast('Naloženo. Farář žehnal. Nebo mával, ať už jedeš.');
+        g.toast('Naloženo. Starosta mával z okna. Nebo ukazoval, ať už jedeš.');
         this.phase = 'toPila';
       } else {
         if (this.sochar) g.speech.say(this.sochar, 'Lešení jako metafora. Nebo ho prodám. Uvidíme, co dřív.', 0x5a4a3a, 3200);
-        this.doneText = 'Denny sochař: „Půlka z farářových pěti stovek je tvoje. Druhou jsem… investoval.“';
+        this.doneText = 'Denny sochař: „Půlka ze starostových pěti stovek je tvoje. Druhou jsem… investoval.“';
         this.phase = 'end';
       }
     }

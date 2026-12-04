@@ -281,7 +281,7 @@ export class Pals {
     }
   }
 
-  /** Plotková ukáže směr k cíli mise („Na sever, za kostel!“). */
+  /** Plotková ukáže směr k cíli mise („Na sever, za úřad!“). */
   private navigate(): void {
     const g = this.game;
     const m = g.registry.get('mission') as { target: { x: number; y: number } | null } | null;

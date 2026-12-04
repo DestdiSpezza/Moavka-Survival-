@@ -19,7 +19,7 @@ interface PedHurt {
 
 /**
  * Pohřeb v lese (ADR-037) pro Tu z Chaty aj z Ostravy: zabít chodce, naložit ho do dodávky
- * nebo na traktor, odvézt do lesa za Chatou. Tam přijede Vysoký Denny s bagrem
+ * nebo na traktor, odvézt do lesa u Vlaského potoka (mýtina u silnice na jihozápad, ADR-046). Tam přijede Vysoký Denny s bagrem
  * a kope. Bez fízlů. Jde až po misi „Auto pro Dennyho“.
  */
 export class BurialJob extends Job {
@@ -43,9 +43,8 @@ export class BurialJob extends Job {
   };
 
   private get grave(): Point {
-    // Les za Chatou, kde Ta z Chaty bydlí (u kraje mapy by scénu schovalo HUD).
-    const ch = this.g.world.buildings.find((b) => b.name === 'Chata');
-    const c = ch ? { x: ch.x + 2, y: ch.y - 3 } : this.g.world.spots.camp;
+    // Mýtina v lese u Vlaského potoka (místo na mapě určil autor).
+    const c = this.g.world.spots.camp;
     return { x: (c.x + 0.5) * TILE, y: (c.y + 0.5) * TILE };
   }
 
@@ -59,7 +58,7 @@ export class BurialJob extends Job {
     if (this.phase === 'load') return 'Přistav dodávku nebo traktor k mrtvole a nalož ho (E)';
     if (this.phase === 'drive') {
       if (g.driving !== this.carrier) return 'Nasedni zpátky do auta s mrtvolou';
-      return g.police.wanted.level > 0 ? `Setřes fízly (hvězdy ${g.police.wanted.level}), pak do lesa` : 'Odvez mrtvolu do lesa za Chatou';
+      return g.police.wanted.level > 0 ? `Setřes fízly (hvězdy ${g.police.wanted.level}), pak do lesa` : 'Odvez mrtvolu do lesa u Vlaského potoka';
     }
     return 'Denny kope. Hm.';
   }

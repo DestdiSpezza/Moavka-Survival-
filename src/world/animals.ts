@@ -22,7 +22,7 @@ function walkable(t: number | undefined): boolean {
 export function findBoarCrossing(map: WorldMap, rnd: () => number, ok: (x: number, y: number) => boolean): Crossing | null {
   const mains = map.roads.filter((r) => r.kind === 'main');
   if (!mains.length) return null;
-  for (let tries = 0; tries < 60; tries++) {
+  for (let tries = 0; tries < 200; tries++) {
     const road = mains[Math.floor(rnd() * mains.length)];
     const p = pointAlong(road.pts, 2 + rnd() * Math.max(0, polylineLength(road.pts) - 4));
     const side = rnd() < 0.5 ? 1 : -1;

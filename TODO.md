@@ -97,3 +97,9 @@ U každé položky je důvod, proč teď ne, a co ji podmiňuje.
 - [ ] Tutoriál pro dotykové ovládání (teď se na mobilu tutoriál s klávesami schová).
 - [ ] Rádio (R) a nápověda „R = přepnout“ nemají na mobilu tlačítko.
 - [ ] Hra je 16:9; na širokých telefonech jsou po stranách černé pruhy.
+
+## Mapa Morávky (ADR-046)
+
+- [ ] Mise v Hospůdce u Hráze (autor je chce v budoucnu).
+- [ ] Dům u Petra: kdo je Petr a co tam bude.
+- [ ] Přehrada je zkrácená; víc podle skutečnosti, až bude podklad z mapy.cz i pro jih obce.

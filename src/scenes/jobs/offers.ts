@@ -112,7 +112,7 @@ export function jobOfferDialog(story: Story, id: JobId, base: string): Dialog {
         nodes: {
           s0: {
             speaker: 'dennySochar',
-            text: 'Hele… nemáš… ne, počkej, tentokrát nechci prachy. Teda chci, ale jinak. U kostela zůstalo lešení po opravě věže. Farář říkal, že si ho můžu vzít, když si ho odvezu. Do ateliéru na starý pile.',
+            text: 'Hele… nemáš… ne, počkej, tentokrát nechci prachy. Teda chci, ale jinak. U úřadu zůstalo lešení po opravě střechy. Starosta říkal, že si ho můžu vzít, když si ho odvezu. Do ateliéru na starý pile.',
             enter: (c) => c.know('dennySochar'),
             options: [{ text: 'A čím to mám vozit?', next: 's1' }, take('Odvezu.'), chat],
           },
@@ -123,7 +123,7 @@ export function jobOfferDialog(story: Story, id: JobId, base: string): Dialog {
           },
           s2: {
             speaker: 'dennySochar',
-            text: 'Farář mi dal na odvoz pět stovek. Půlka je tvoje. Druhou půlku jsem už… investoval. Do umění. V eRku.',
+            text: 'Starosta mi dal na odvoz pět stovek. Půlka je tvoje. Druhou půlku jsem už… investoval. Do umění. V eRku.',
             options: [take('Tak jo.'), end('Teď ne.'), chat],
           },
           ok: {
@@ -299,7 +299,7 @@ export function jobOfferDialog(story: Story, id: JobId, base: string): Dialog {
           },
           n1: {
             speaker: 'natala',
-            text: 'Šak mě to baví, no. Ty někoho sejmeš, naložíš do dodávky abo na traktor a odvezeš do lesa za Chatu. Denny přijede s bagrem. Osm stovek.',
+            text: 'Šak mě to baví, no. Ty někoho sejmeš, naložíš do dodávky abo na traktor a odvezeš do lesa u Vlaskýho potoka. Denny přijede s bagrem. Osm stovek.',
             options: [take('Tak jo.'), { text: 'A fízlové?', next: 'n2' }, end('Na to nemám žaludek.')],
           },
           n2: {
@@ -309,7 +309,7 @@ export function jobOfferDialog(story: Story, id: JobId, base: string): Dialog {
           },
           ok: {
             speaker: 'natala',
-            text: 'Les hned za Chatou. Budu tam. Vem si rukavice. Ne kvůli stopám, je to fuj.',
+            text: 'Les u Vlaskýho potoka, kousek od silnice. Budu tam. Vem si rukavice. Ne kvůli stopám, je to fuj.',
             options: [end('Rukavice. Jasně.'), end('Fuj. Jasně.'), end('Hm.')],
           },
         },

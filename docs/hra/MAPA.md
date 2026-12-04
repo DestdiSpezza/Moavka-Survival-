@@ -1,8 +1,9 @@
 # Mapa Morávky
 
-Morávka je postavená podle skutečné vesnice (ne na 100 %): hospoda eRko a škola jsou tam, kde
-mají být, ostatní je přizpůsobené hře. Mapa je v `src/world/realMoravka.ts`, Raškovice jsou
-generované údolí (`src/world/moravka.ts`).
+Morávka je postavená podle mapy.cz (ADR-046): silnice, řeka Morávka a Vlaský potok jsou odečtené
+ze screenshotu centra obce, místa pro mise jsou doplněná podle autora. Přehrada pod vesnicí je přidaná
+zkráceně. Mapa je v `src/world/realMoravka.ts` (120 × 110 dlaždic), Raškovice jsou generované údolí
+(`src/world/moravka.ts`, 120 × 90).
 
 ![Náhled mapy](img/mapa-moravka.jpg)
 
@@ -10,23 +11,27 @@ generované údolí (`src/world/moravka.ts`).
 
 | Místo | Co tam je |
 |---|---|
-| Hospoda eRko | Křižovatka uprostřed; dveře dole. Vlevo parkoviště se stáními a traktorem s vlečkou (ADR-029). Zastávka se Renatou. |
-| Hasičská zbrojnice | U návsi, území Hasičů. |
-| Náves, obecní úřad | Úřad s parkovištěm a policejním autem. |
-| Vesta | Vestův barák s obchodem pod pultem u úřadu (a cíl mise s jeřábem). Vesta sám sedí v eRku. |
-| Autoúpravy Dan | Garáž Vysokého Dennyho (vlevo dole od eRka). |
-| Škola, hřiště s oválem | Na jihu; Omladina se drží u hřiště. |
-| Školka | U školy. |
-| Kostel | Východně od návsi; lešení pro Dennyho sochaře. |
-| Stará pila | Vlevo nahoře za potokem; ateliér Dennyho sochaře. |
-| Omyx | U řeky na severu (přes den). |
-| Přehrada a hráz | Na jihu, silnice po koruně hráze. |
-| Chata (safe house) | Jihovýchod u řeky. |
-| Dům Zjebala a Ajiny | Jihovýchod u řeky. |
-| Výjezd na Raškovice | Levý horní roh. |
+| Hospoda eRko | Západně od křižovatky; dveře dole. Vlevo parkoviště s traktorem a vlečkou (ADR-029). Zastávka s Renatou. |
+| Autoúpravy Dan | Garáž Vysokého Dennyho hned pod eRkem. |
+| Foop obchod | U úřadu (lékárničky). Na Morávce není kostel. |
+| Obecní úřad | U zastávky Morávka-střed; tady se nakládá lešení (mise Lešení). |
+| Vesta | Obchod pod pultem pod úřadem (a cíl mise s jeřábem). |
+| Dům u Petra | Ulice u úřadu. |
+| Hasičská zbrojnice | Severně od křižovatky, u silnice k mostu. |
+| Zdravotní středisko | Naproti Hasičům, kousek od zastávky. |
+| Škola, Školka, hřiště s oválem | U silnice na jih; Omladina se drží u hřiště. |
+| Sběrný dvůr | Kontejnery u řeky nahoře; přes den tam stojí Omyx. |
+| Stará pila | Za Vlaským potokem na západě; ateliér Dennyho sochaře. |
+| Les u Vlaského potoka | Mýtina u silnice na jihozápad, hrob pro misi Pohřeb v lese. |
+| Chata (safe house) | Pravý břeh u hráze. |
+| Hospůdka u Hráze | U hráze, pro budoucí mise. |
+| Přehrada a hráz | Dole, silnice po koruně hráze spojuje oba břehy. |
+| Výjezd na Raškovice | Silnice na sever od eRka, levý horní roh. |
 
 ## Silnice a voda
 
-Silnice a potoky jsou osy (lomené čáry), mřížka dlaždic se z nich promítne. Hlavní smyčka:
-jih, hráz, silnice podél řeky Morávky, silnice na Raškovice. Vlaský potok teče na západě,
-řeka Morávka na východě.
+Silnice a potoky jsou osy (lomené čáry), mřížka dlaždic se z nich promítne. Body jsou v pixelech
+screenshotu mapy.cz (funkce `p()` je převede na dlaždice). Hlavní smyčka pro provoz: od Raškovic na
+křižovatku, na jih kolem školy, po hrázi, pravým břehem nahoru, přes horní spojku a most zpátky.
+Silnice po levém břehu (cyklotrasa 6113) je normální silnice. Řeka Morávka teče od hráze na sever,
+Vlaský potok na západě podél silnice na jihozápad.

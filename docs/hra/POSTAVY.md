@@ -65,7 +65,7 @@ Hlášky jsou návrhy, doladíme je při implementaci.
 - **Kde:** U konce baru, nad prázdnou sklenicí.
 - **Plotková:** „Denny sochař. Sochá hlavně dluhy. Nepůjčuj mu, nebo mu půjč a zapomeň na to.“
 - **Hlášky:** „Nemáš stovku? Vrátím. Fakt. Asi.“ / „Umění se v Beskydech nenosí.“ / „Mám rozdělanou sochu Lysé hory. Zatím je to kámen.“
-- **Mise (Akt 1):** *Lešení.* Traktorem s vlečkou od eRka ke kostelu, naložit lešení, odvézt na starou pilu (jeho „ateliér“). Jde až po misi se Zjebalem. 250 Kč z farářových peněz (ADR-023).
+- **Mise (Akt 1):** *Lešení.* Traktorem s vlečkou od eRka k obecnímu úřadu, naložit lešení, odvézt na starou pilu (jeho „ateliér“). Jde až po misi se Zjebalem. 250 Kč ze starostových peněz (ADR-023, ADR-046).
 
 ### Prchard
 - **Kdo:** Hospodský, majitel eRka.
@@ -101,7 +101,7 @@ Hlášky jsou návrhy, doladíme je při implementaci.
 ### Renata (dřív slečna Kobyla, ADR-038)
 - **Kdo:** Místní na zastávce před eRkem, s dlouhým ohonem. Vidí všechno, komentuje všechno. Na „paní“ je háklivá.
 - **Role:** První postava, kterou hráč potká po vystoupení z autobusu. Sarkasticky ho pošle do hospody.
-- **Hlášky:** „Vypadáš žíznivě. Nejbližší hospoda je eRko. Nejvzdálenější taky, jiná tu není.“ / „S takovým čírem tě do kostela nepustí. Do eRka jo, tam pustí i prase.“
+- **Hlášky:** „Vypadáš žíznivě. Nejbližší hospoda je eRko. Nejvzdálenější taky, jiná tu není.“ / „S takovým čírem tě na úřad nepustí. Do eRka jo, tam pustí i prase.“
 
 ### Ajina
 - **Kdo:** Zjebalova žena. Růžový župan, natáčky, u dveří baseballka „na zloděje a na Zjebala“.

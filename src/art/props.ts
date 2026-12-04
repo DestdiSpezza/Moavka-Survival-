@@ -55,7 +55,7 @@ export function generateStoryProps(scene: Phaser.Scene): void {
     g.fillStyle(0xc89a5a).fillRect(0, 0, 12, 3);
     g.fillStyle(0x9a6a3a).fillRect(0, 2, 12, 1);
   });
-  // Hromada lešení u kostela.
+  // Hromada lešení u obecního úřadu.
   make('leseni-hromada', 20, 14, (g) => {
     g.fillStyle(0x000000, 0.3).fillRect(1, 2, 19, 12);
     g.fillStyle(0xb8b8c0);

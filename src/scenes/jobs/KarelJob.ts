@@ -33,6 +33,7 @@ export class KarelJob extends Job {
     const g = this.g;
     if (g.area.id !== 'moravka') return null;
     if (this.plan.spot === 'Přehrada') return { x: g.world.spots.damParking.x * TILE, y: (g.world.spots.damParking.y - 1) * TILE };
+    if (this.plan.spot === 'Hřiště') return { x: g.world.spots.hriste.x * TILE, y: (g.world.spots.hriste.y + 6) * TILE };
     const b = g.world.buildings.find((x) => x.name === this.plan.spot);
     return b ? doorOf(b, 1.5) : null;
   }
