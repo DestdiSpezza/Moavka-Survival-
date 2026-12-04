@@ -100,6 +100,7 @@ U každé položky je důvod, proč teď ne, a co ji podmiňuje.
 
 ## Mapa Morávky (ADR-046)
 
-- [ ] Mise v Hospůdce u Hráze (autor je chce v budoucnu).
+- [ ] Mise v Hospůdce u Hráze. **Nejdřív probrat s autorem**, pak navrhnout.
+- [ ] Pořádné kontejnery na sběrném dvoře (teď jsou jednoduché, kreslené kódem). **Nejdřív probrat s autorem**, jak mají vypadat.
 - [ ] Dům u Petra: kdo je Petr a co tam bude.
 - [ ] Přehrada je zkrácená; víc podle skutečnosti, až bude podklad z mapy.cz i pro jih obce.
