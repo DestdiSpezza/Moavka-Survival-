@@ -4,6 +4,13 @@ Co přibylo, po fázích a dnech. Nejnovější nahoře. Podrobnosti v commitech
 
 ## 2026-12-04
 
+### Grafika, krok 2: přemalovaný svět (ADR-040)
+- Střechy s taškami, valby, komíny, solární panely a satelity; průčelí s okny, okenicemi a truhlíky.
+- Hasičárna s věží a majákem, hospoda s lucernami.
+- Objemnější smrky a listnáče, pestřejší tráva a les.
+- V noci svítí okna na zem, lucerny u eRka a maják hasičů.
+- eRko uvnitř: teplé lampy, jukebox, kouř a prach ve světle.
+
 ### Grafika, krok 1: atmosféra (ADR-039)
 - Bližší kamera (postavy větší), za jízdy se oddálí víc.
 - Barvy podle denní doby: ráno, zlatá hodina, západ, soumrak, noc.

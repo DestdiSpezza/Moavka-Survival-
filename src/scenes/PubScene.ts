@@ -138,6 +138,51 @@ export class PubScene extends Phaser.Scene {
     this.hud = this.add.text(1.2 * TILE, 0.3 * TILE, '', pixelFont(14, '#f2e9d0')).setScale(0.5).setStroke('#000', 3).setDepth(30);
     this.eKey = this.input.keyboard!.addKey('E');
     this.time.delayedCall(450, () => this.story.onPubOpened());
+    this.createMood();
+  }
+
+  /**
+   * Nálada hospody (ADR-040): přítmí s vinětací, teplé světlo lamp nad stoly, kulečníkem
+   * a barem (lehce bliká), barevný jukebox, prach ve světle a cigaretový kouř.
+   */
+  private createMood(): void {
+    if (!this.textures.exists('glow')) {
+      const c = document.createElement('canvas');
+      c.width = c.height = 64;
+      const ctx = c.getContext('2d')!;
+      const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      g.addColorStop(0, 'rgba(255,255,255,1)');
+      g.addColorStop(0.4, 'rgba(255,255,255,0.45)');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 64, 64);
+      this.textures.addCanvas('glow', c);
+    }
+    // Přítmí přes celou místnost, světla ho pak prosvítí.
+    this.add.rectangle(0, 0, W * TILE, H * TILE, 0x1a0c04, 0.32).setOrigin(0).setDepth(15);
+    const lamp = (bx: number, by: number, scale: number, tint: number, alpha: number) => {
+      const img = this.add.image(bx * TILE, by * TILE, 'glow').setScale(scale).setTint(tint).setAlpha(alpha).setBlendMode(Phaser.BlendModes.ADD).setDepth(16);
+      this.tweens.add({ targets: img, alpha: alpha * 0.85, duration: 140 + Math.random() * 200, yoyo: true, repeat: -1, repeatDelay: 1500 + Math.random() * 4000 });
+      return img;
+    };
+    for (const [x, y, w, h] of TABLES) lamp(x + w / 2, y + h / 2, 1.5, 0xffb050, 0.32);
+    const [px, py, pw, ph] = POOL;
+    lamp(px + pw / 2, py + ph / 2, 2.6, 0xfff0b0, 0.3);
+    for (let bx = 18; bx < 28; bx += 3.5) lamp(bx, 4.4, 1.6, 0xffc060, 0.26);
+    const [jx, jy, jw, jh] = JUKEBOX;
+    const juke = this.add.image((jx + jw / 2) * TILE, (jy + jh / 2) * TILE, 'glow').setScale(1.3).setBlendMode(Phaser.BlendModes.ADD).setDepth(16).setAlpha(0.4);
+    const colors = [0xff4080, 0x40c0ff, 0xffd040, 0x80ff60];
+    let ci = 0;
+    this.time.addEvent({ delay: 600, loop: true, callback: () => juke.setTint(colors[ci++ % colors.length]) });
+    // Prach ve světle a kouř od stolů.
+    this.add.particles(0, 0, 'puff', {
+      x: { min: 2 * TILE, max: (W - 2) * TILE }, y: { min: 3 * TILE, max: (H - 2) * TILE }, lifespan: 5000, speed: { min: 1, max: 4 },
+      scale: { start: 0.08, end: 0.08 }, alpha: { start: 0, end: 0.6, ease: 'Sine.easeInOut' }, tint: 0xffe0a0, frequency: 220, blendMode: 'ADD',
+    }).setDepth(17);
+    this.add.particles(0, 0, 'puff', {
+      emitZone: { type: 'random', source: new Phaser.Geom.Rectangle(9 * TILE, 8 * TILE, 17 * TILE, 6 * TILE) as unknown as Phaser.Types.GameObjects.Particles.RandomZoneSource },
+      lifespan: 6000, speedX: { min: -3, max: 3 }, speedY: { min: -5, max: -2 }, scale: { start: 0.6, end: 2.6 }, alpha: { start: 0.08, end: 0 }, tint: 0xd8d0c0, frequency: 400,
+    }).setDepth(14);
   }
 
   update(_time: number, deltaMs: number): void {

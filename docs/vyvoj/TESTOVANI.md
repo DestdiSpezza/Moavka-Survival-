@@ -32,6 +32,7 @@ node scripts/playtest/partaci.cjs       # parťáci, Denny sochař a pěsti, tě
 node scripts/playtest/mobil.cjs         # telefon na šířku: joystick, tlačítka, ťukání
 node scripts/playtest/logo-prolog.cjs   # logo, titulní obrazovka, prolog
 node scripts/playtest/grafika.cjs       # denní doba, déšť, výfuky a prach, HUD (ADR-039)
+node scripts/playtest/galerie.cjs po    # budovy a les bez HUDu do playtest-out/galerie-po (ADR-040)
 ```
 
 Skripty začínají většinou z připravené uložené hry v `localStorage` (bez úvodu), aby se

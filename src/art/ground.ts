@@ -19,6 +19,8 @@ export function paintGround(map: WorldMap, seed: number): { ground: HTMLCanvasEl
   const at = (x: number, y: number) => t[y]?.[x] ?? Tile.Rock;
   windows = [];
   chimneys = [];
+  sirens = [];
+  lanterns = [];
 
   // Voda potoků se kreslí hladce podle osy; jezero zůstává po dlaždicích.
   const stream: boolean[][] = t.map((row, ty) => row.map((tile, tx) => tile === Tile.Water && streamTile(map, tx, ty)));
@@ -68,6 +70,10 @@ export function paintGround(map: WorldMap, seed: number): { ground: HTMLCanvasEl
 let windows: Array<{ x: number; y: number; w: number; h: number }> = [];
 /** Komíny (odtud stoupá kouř). */
 let chimneys: Array<{ x: number; y: number }> = [];
+/** Majáky na hasičské věži (v noci modře blikají ve vrstvě světel). */
+let sirens: Array<{ x: number; y: number }> = [];
+/** Lucerny u hospody (v noci teple svítí). */
+let lanterns: Array<{ x: number; y: number }> = [];
 
 function paintLamp(p: Painter, l: Lamp): void {
   p.ellipse(l.x + 1, l.y + 1, 2, 2, PAL.shadow, 0.35);
@@ -88,7 +94,11 @@ function paintNightLights(W: number, H: number, lamps: Lamp[]): HTMLCanvasElemen
     if (hash2(w.x, w.y, 3) < 0.35) continue; // někde už spí
     p.rect(w.x - 2, w.y - 2, w.w + 4, w.h + 4, 0xffb850, 0.18);
     p.rect(w.x, w.y, w.w, w.h, 0xffd070, 0.85);
+    // Světlo z okna padá na zem před domem.
+    p.ellipse(w.x + w.w / 2, w.y + w.h + 7, w.w + 3, 4, 0xffc060, 0.07);
   }
+  for (const l of lanterns) for (const [r, a] of [[14, 0.06], [8, 0.1], [3, 0.3]] as const) p.ellipse(l.x, l.y + 2, r, r * 0.8, 0xffb040, a);
+  for (const s of sirens) for (const [r, a] of [[16, 0.06], [8, 0.12], [3, 0.4]] as const) p.ellipse(s.x, s.y, r, r, 0x4a8aff, a);
   return p.toCanvas();
 }
 
@@ -117,7 +127,8 @@ function paintTile(p: Painter, tile: number, tx: number, ty: number, at: (x: num
     case Tile.ForestFloor:
     case Tile.Tree:
       p.rect(x, y, TILE, TILE, PAL.forest[0]);
-      p.noise(x, y, TILE, TILE, PAL.forest, 0.6);
+      macro(p, x, y, seed + 40, 0x142a12, 0x56702e, 0x6a5a30);
+      p.noise(x, y, TILE, TILE, PAL.forest, 0.5);
       // Jehličí a listí
       for (let i = 0; i < 4; i++) {
         const lx = x + Math.floor(p.rnd() * 14);
@@ -170,6 +181,36 @@ function paintTile(p: Painter, tile: number, tx: number, ty: number, at: (x: num
   }
 }
 
+/** Hladký šum 0–1 (hodnoty v mřížce, mezi nimi smoothstep). */
+function vnoise(fx: number, fy: number, seed: number): number {
+  const ix = Math.floor(fx);
+  const iy = Math.floor(fy);
+  const sx = fx - ix;
+  const sy = fy - iy;
+  const u = sx * sx * (3 - 2 * sx);
+  const w = sy * sy * (3 - 2 * sy);
+  const a = hash2(ix, iy, seed);
+  const b = hash2(ix + 1, iy, seed);
+  const c = hash2(ix, iy + 1, seed);
+  const d = hash2(ix + 1, iy + 1, seed);
+  return a + (b - a) * u + (c - a) * w + (a - b - c + d) * u * w;
+}
+
+/** Velké plochy světlejší a tmavší (louka, vyšlapaná, suchá místa) po blocích 2×2 px (ADR-040). */
+function macro(p: Painter, x: number, y: number, seed: number, dark: Color, light: Color, dry: Color | null): void {
+  for (let j = 0; j < TILE; j += 2) {
+    for (let i = 0; i < TILE; i += 2) {
+      const n = vnoise((x + i) / 44, (y + j) / 44, seed) * 0.7 + vnoise((x + i) / 13, (y + j) / 13, seed + 1) * 0.3;
+      if (n < 0.38) p.rect(x + i, y + j, 2, 2, dark, (0.38 - n) * 0.9);
+      else if (n > 0.62) p.rect(x + i, y + j, 2, 2, light, (n - 0.62) * 0.7);
+      if (dry) {
+        const m = vnoise((x + i) / 70, (y + j) / 70, seed + 5);
+        if (m > 0.7) p.rect(x + i, y + j, 2, 2, dry, (m - 0.7) * 0.8);
+      }
+    }
+  }
+}
+
 /** Skvrny 4×4 px s nízkou frekvencí: rozbijí opakování dlaždic. */
 function mottle(p: Painter, tx: number, ty: number, seed: number, dark: Color, light: Color): void {
   for (let j = 0; j < 4; j++) {
@@ -183,6 +224,7 @@ function mottle(p: Painter, tx: number, ty: number, seed: number, dark: Color, l
 
 function grass(p: Painter, x: number, y: number, h: number, seed: number): void {
   p.rect(x, y, TILE, TILE, PAL.grass[0]);
+  macro(p, x, y, seed + 20, 0x2a4a1e, 0x7aa852, 0x9a9a4a);
   mottle(p, x / TILE, y / TILE, seed + 1, 0x355a26, 0x6a9c48);
   p.noise(x, y, TILE, TILE, PAL.grass, 0.42);
   // Trsy trávy: tmavá stopka a světlá špička.
@@ -367,26 +409,52 @@ function paintTree(p: Painter, tx: number, ty: number, seed: number): void {
   const cx = tx * TILE + 8 + Math.round((h - 0.5) * 4);
   const cy = ty * TILE + 8 + Math.round((hash2(ty, tx, seed) - 0.5) * 4);
   if (h < 0.62) {
-    // Smrk (Beskydy): tmavý, zubatý, s paprsky větví od středu.
-    const r = 8 + Math.floor(h * 6) % 3;
-    p.blob(cx, cy, r + 1, 0x12281c, h * 40);
-    p.blob(cx, cy, r, 0x1d3d2a, h * 40);
-    for (let a = 0; a < 8; a++) {
-      const ang = (a / 8) * Math.PI * 2 + h;
-      p.line(cx, cy, cx + Math.cos(ang) * (r - 1), cy + Math.sin(ang) * (r - 1), 0x2a5238);
+    // Smrk (ADR-040): patra zubatých větví od okraje ke špičce, osvětlené zleva shora.
+    const r = 9 + Math.floor(h * 13) % 3;
+    const teeth = 8 + Math.floor(h * 7) % 3;
+    const phase = h * 20;
+    const tiers: Array<[number, Color, Color]> = [
+      [1, 0x10241a, 0x10241a],
+      [0.94, 0x1a3a28, 0x245034],
+      [0.7, 0x22492f, 0x2f6040],
+      [0.45, 0x2c5a3a, 0x3d7650],
+      [0.22, 0x3a7048, 0x5a9a64],
+    ];
+    for (let j = -r - 1; j <= r + 1; j++) {
+      for (let i = -r - 1; i <= r + 1; i++) {
+        const d = Math.hypot(i, j);
+        const ang = Math.atan2(j, i);
+        const jag = 0.74 + 0.26 * Math.abs(Math.cos((teeth * ang) / 2 + phase));
+        let c: Color | null = null;
+        for (const [k, dark, light] of tiers) {
+          const tierPhase = phase + k * 3;
+          const jg = 0.74 + 0.26 * Math.abs(Math.cos((teeth * ang) / 2 + tierPhase));
+          if (d <= r * k * (k === 1 ? jag : jg)) c = i + j < -1 ? light : i + j > 2 ? dark : mix(dark, light, 0.5);
+        }
+        if (c !== null) p.px(cx + i, cy + j, c);
+      }
     }
-    p.blob(cx - 1, cy - 1, r * 0.55, 0x2f5c3e, h * 20);
-    p.noise(cx - r, cy - r, r, r, [0x3f7450, 0x356645], 0.15);
-    p.px(cx, cy, 0x4a8a5e);
+    p.px(cx, cy, 0x7ab884);
+    p.px(cx - 1, cy - 1, 0x5a9a64);
   } else {
-    // Listnáč (buk, javor): kulatý, světlejší, osvětlený zleva shora.
-    const r = 8 + Math.floor(h * 10) % 3;
-    p.blob(cx, cy, r + 1, 0x1b3216, h * 30);
-    p.blob(cx, cy, r, 0x2e5a26, h * 30);
-    p.blob(cx - 1, cy - 1, r - 2, 0x3d7030, h * 30);
-    p.blob(cx - 2, cy - 2, r - 5, 0x5a8f3e, h * 30);
-    p.noise(cx - r + 1, cy - r + 1, r, r, [0x7aac52, 0x5a8f3e], 0.12);
-    p.noise(cx, cy, r - 1, r - 1, [0x24461c], 0.2);
+    // Listnáč (buk, javor): shluk kulatých chomáčů, každý s vlastním světlem a stínem.
+    const r = 9 + Math.floor(h * 10) % 3;
+    const lobes: Array<[number, number, number]> = [[0, 0, r * 0.62]];
+    const n = 5;
+    for (let k = 0; k < n; k++) {
+      const a = (k / n) * Math.PI * 2 + h * 9;
+      lobes.push([Math.cos(a) * r * 0.45, Math.sin(a) * r * 0.45, r * (0.5 + hash2(k, tx, ty) * 0.12)]);
+    }
+    for (const [ox, oy, lr] of lobes) p.blob(cx + ox, cy + oy, lr + 1, 0x16301a, h * 30);
+    // Spodní chomáče nejdřív (tmavší), horní a levé poslední (světlejší).
+    const order = [...lobes].sort((a, b) => b[0] + b[1] - (a[0] + a[1]));
+    for (const [ox, oy, lr] of order) {
+      const lit = ox + oy < 0;
+      p.blob(cx + ox, cy + oy, lr, lit ? 0x3a6e2e : 0x2c5824, h * 30);
+      p.blob(cx + ox - 1, cy + oy - 1, lr * 0.62, lit ? 0x4e8a3a : 0x3a6e2e, h * 30);
+      p.blob(cx + ox - 2, cy + oy - 2, lr * 0.28, lit ? 0x78b052 : 0x4e8a3a, h * 30);
+    }
+    p.noise(cx - r + 2, cy - r + 2, r, r, [0x8ac060, 0x6aa048], 0.06);
   }
 }
 
@@ -407,7 +475,8 @@ export function paintBuilding(p: Painter, b: Building, seed: number): void {
   const v = hash2(b.x, b.y, seed + 5);
   const wall = WALLS[Math.floor(v * WALLS.length)];
   const roof = ROOF_COLORS[b.roof] ?? 0x7a5236;
-  const face = 6;
+  const face = 8;
+  const tall = Math.min(10, h - 16);
 
   switch (b.name) {
     case 'Kostel':
@@ -445,15 +514,11 @@ export function paintBuilding(p: Painter, b: Building, seed: number): void {
       p.ellipse(x + w / 2, y + h + 6, 6, 3, 0x1a1a1e, 0.45);
       return;
     case 'Chata':
-      pitched(p, x, y, w, h - face, 0x4e3624, v, true);
-      facade(p, x, y + h - face, w, face, 0x7a5632, 'house', v);
+      pitched(p, x, y, w, h - tall, 0x4e3624, v, true);
+      facade(p, x, y + h - tall, w, tall, 0x7a5632, 'house', v);
       return;
     case 'Hasiči':
-      // Hasičská zbrojnice: rovná střecha s majákem, červená vrata.
-      flat(p, x, y, w, h - face, 0x8e8e94, v);
-      p.rect(x + w - 12, y + 6, 6, 4, 0xd02020);
-      p.px(x + w - 10, y + 7, 0xff8a8a);
-      facade(p, x, y + h - face, w, face, 0xc8402e, 'garage', v);
+      firehouse(p, x, y, w, h, 8, v);
       return;
     case 'Vesta':
       pitched(p, x, y, w, h - face, roof, v, false);
@@ -475,8 +540,8 @@ export function paintBuilding(p: Painter, b: Building, seed: number): void {
       facade(p, x, y + h - face, w, face, 0xd6b878, 'office', v);
       return;
     case 'Hospoda':
-      pitched(p, x, y, w, h - face, roof, v, false);
-      facade(p, x, y + h - face, w, face, 0xe8d8b0, 'pub', v);
+      pitched(p, x, y, w, h - tall, roof, v, false);
+      facade(p, x, y + h - tall, w, tall, 0xe8d8b0, 'pub', v);
       // Sudy a lavice před hospodou.
       for (let i = 0; i < 2; i++) {
         p.ellipse(x + 5 + i * 6, y + h + 5, 2, 2, 0x6a4424);
@@ -485,56 +550,135 @@ export function paintBuilding(p: Painter, b: Building, seed: number): void {
       p.rect(x + w - 18, y + h + 3, 12, 2, 0x7a5636);
       return;
     default:
-      pitched(p, x, y, w, h - face, roof, v, true);
-      facade(p, x, y + h - face, w, face, wall, 'house', v);
+      pitched(p, x, y, w, h - tall, roof, v, true);
+      facade(p, x, y + h - tall, w, tall, wall, 'house', v);
   }
 }
 
-/** Sedlová střecha: dvě poloviny (osvětlená a ve stínu), řady tašek, hřeben, komín. */
+/**
+ * Šikmá střecha (ADR-040): sedlová, nebo valbová u skoro čtvercových domů. Každá plocha má
+ * přechod od hřebene k okapu, řady tašek s polodrážkou, opotřebení a mech, okap, komín se stínem;
+ * některé domy mají solární panely, satelit nebo střešní okno. Světlo zleva shora.
+ */
 function pitched(p: Painter, x: number, y: number, w: number, h: number, base: Color, v: number, chimney: boolean): void {
   const horizontal = w >= h;
-  const light = shade(base, 1.18);
-  const dark = shade(base, 0.78);
-  p.rect(x, y, w, h, dark);
-  if (horizontal) {
-    const mid = Math.floor(h / 2);
-    p.rect(x, y, w, mid, light);
-    for (let row = 0; row < h; row += 3) {
-      const c = row < mid ? shade(light, 0.86) : shade(dark, 0.82);
-      p.rect(x, y + row + 2, w, 1, c);
-      for (let i = (row / 3) % 2 ? 1 : 3; i < w; i += 4) p.px(x + i, y + row + 1, c);
+  const hip = Math.max(w, h) / Math.min(w, h) < 1.6 && v < 0.7;
+  const half = Math.min(w, h) / 2;
+  const old = v > 0.55;
+  for (let j = 0; j < h; j++) {
+    for (let i = 0; i < w; i++) {
+      // Vzdálenost k okapu na každé straně; plocha = nejbližší okap (valba), jinak jen dvě plochy.
+      const top = j;
+      const bottom = h - 1 - j;
+      const left = i;
+      const right = w - 1 - i;
+      let face: 'n' | 's' | 'w' | 'e';
+      let d: number;
+      if (hip) {
+        d = Math.min(top, bottom, left, right);
+        face = d === top ? 'n' : d === left ? 'w' : d === bottom ? 's' : 'e';
+      } else if (horizontal) {
+        face = top <= bottom ? 'n' : 's';
+        d = Math.min(top, bottom);
+      } else {
+        face = left <= right ? 'w' : 'e';
+        d = Math.min(left, right);
+      }
+      const t = 1 - Math.min(1, d / half); // 0 u okapu, 1 u hřebene
+      const lit = { n: 1.12, w: 1.0, s: 0.8, e: 0.68 }[face];
+      let f = lit + 0.16 * t;
+      // Tašky: řady po 3 px ve směru spádu, spáry po 4 px s posunem o půl tašky.
+      const along = face === 'n' || face === 's' ? i : j;
+      const course = Math.floor(d / 3);
+      const k = d % 3;
+      const col = (along + (course % 2) * 2) % 4;
+      if (k === 0) f *= 0.86;
+      else if (k === 2) f *= 1.05;
+      if (col === 0 && k !== 0) f *= 0.93;
+      const tileNo = Math.floor((along + (course % 2) * 2) / 4);
+      const n = hash2(tileNo, course * 7 + (face === 'n' || face === 'w' ? 0 : 3), Math.floor(v * 1000));
+      f *= 0.95 + n * 0.1;
+      let c = shade(base, f);
+      if (old && n > 0.9 && (face === 's' || face === 'e')) c = mix(c, 0x5a6a2a, 0.35);
+      // Nároží valby a hřeben: světlá hrana na osvětlené straně.
+      const ridge = hip ? Math.abs(d - Math.min(...[top, bottom, left, right].filter((q) => q !== d))) < 1 : false;
+      if (ridge || (!hip && Math.abs((horizontal ? top - bottom : left - right)) <= 1)) c = shade(base, face === 'n' || face === 'w' ? 1.45 : 0.62);
+      p.px(x + i, y + j, c);
     }
-    p.rect(x, y + mid - 1, w, 2, shade(base, 0.6));
-    p.rect(x, y + mid - 1, w, 1, shade(base, 1.35));
-  } else {
-    const mid = Math.floor(w / 2);
-    p.rect(x, y, mid, h, light);
-    for (let col = 0; col < w; col += 3) {
-      const c = col < mid ? shade(light, 0.86) : shade(dark, 0.82);
-      p.rect(x + col + 2, y, 1, h, c);
-      for (let j = (col / 3) % 2 ? 1 : 3; j < h; j += 4) p.px(x + col + 1, y + j, c);
-    }
-    p.rect(x + mid - 1, y, 2, h, shade(base, 0.6));
-    p.rect(x + mid - 1, y, 1, h, shade(base, 1.35));
   }
-  p.frame(x, y, w, h, shade(base, 0.45));
+  // Okap: tmavý obrys a světlý žlab dole.
+  p.frame(x, y, w, h, shade(base, 0.42));
+  p.rect(x + 1, y + h - 1, w - 2, 1, 0xa8acb0);
+  p.rect(x + 1, y + h - 1, w - 2, 1, 0x6e7276, 0.3);
   if (chimney) {
     const cx = x + 4 + Math.floor(v * (w - 12));
     const cy = y + 3 + Math.floor(v * 7) % Math.max(1, Math.floor(h / 2) - 4);
-    p.rect(cx + 1, cy + 1, 5, 5, PAL.shadow, 0.35);
-    p.rect(cx, cy, 5, 5, 0x8a4a34);
-    p.rect(cx, cy, 5, 1, 0xa86a50);
-    p.rect(cx + 1, cy + 1, 3, 3, 0x1a1412);
-    chimneys.push({ x: cx + 2, y: cy + 2 });
+    p.rect(cx + 2, cy + 2, 6, 6, PAL.shadow, 0.3);
+    p.rect(cx, cy, 6, 6, 0x8a4a34);
+    p.rect(cx, cy, 6, 1, 0xb87a5a);
+    p.rect(cx, cy, 1, 6, 0xa86a50);
+    p.rect(cx + 1, cy + 3, 5, 1, 0x6a3424);
+    p.rect(cx + 1, cy + 1, 4, 2, 0x1a1412);
+    chimneys.push({ x: cx + 3, y: cy + 2 });
   }
-  if (v > 0.55 && w > 40) {
+  const sx = x + Math.floor(w * 0.62);
+  if (v > 0.3 && v < 0.5 && w >= 40) {
+    // Solární panely na jižní ploše.
+    const py = y + Math.floor(h / 2) + 2;
+    const pw = Math.min(18, w - (sx - x) - 4);
+    const ph = Math.max(4, Math.min(8, Math.floor(h / 2) - 4));
+    p.rect(sx + 1, py + 1, pw, ph, PAL.shadow, 0.3);
+    p.rect(sx, py, pw, ph, 0x1e2a4a);
+    for (let q = 3; q < pw; q += 4) p.rect(sx + q, py, 1, ph, 0x3a5080);
+    p.rect(sx, py + Math.floor(ph / 2), pw, 1, 0x3a5080);
+    p.frame(sx, py, pw, ph, 0xb8c0c8);
+    p.px(sx + 1, py + 1, 0x8ab0e0);
+  } else if (v > 0.55 && w > 40) {
     // Střešní okno
-    const sx = x + Math.floor(w * 0.65);
     const sy = y + 3;
-    p.rect(sx, sy, 6, 4, 0x2a3a4a);
-    p.rect(sx, sy, 6, 1, 0x8ab0c8);
-    p.px(sx + 1, sy + 1, 0xc8e0f0);
+    p.rect(sx + 1, sy + 1, 7, 5, PAL.shadow, 0.3);
+    p.rect(sx, sy, 7, 5, 0x2a3a4a);
+    p.frame(sx, sy, 7, 5, 0xe8e4d8);
+    p.px(sx + 2, sy + 2, 0xc8e0f0);
   }
+  if (v > 0.8) {
+    // Satelit
+    const dx = x + w - 7;
+    const dy = y + h - 7;
+    p.ellipse(dx + 1, dy + 1, 3, 2, PAL.shadow, 0.35);
+    p.ellipse(dx, dy, 3, 2, 0xe8e8e4);
+    p.px(dx - 1, dy - 1, 0xffffff);
+    p.px(dx, dy, 0x8a8a8a);
+  }
+}
+
+/** Hasičská zbrojnice: červená střecha, sušicí věž s majákem, dvoje vrata. */
+function firehouse(p: Painter, x: number, y: number, w: number, h: number, face: number, v: number): void {
+  const s = Math.min(18, h - face);
+  pitched(p, x, y, w, h - face, 0xa83a2a, 0.2, false);
+  facade(p, x, y + h - face, w, face, 0xe8e0d0, 'firehouse', v);
+  // Věž: čtvercový jehlan, světlá severní a západní plocha.
+  const tx = x + w - s;
+  const ty = y;
+  p.rect(tx + 3, ty + 3, s, s, PAL.shadow, 0.3);
+  for (let j = 0; j < s; j++) {
+    for (let i = 0; i < s; i++) {
+      const dx = i - s / 2 + 0.5;
+      const dy = j - s / 2 + 0.5;
+      const c = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 0xb04a36 : 0x7a2a1e) : dy < 0 ? 0xc85a42 : 0x8e3424;
+      p.px(tx + i, ty + j, c);
+    }
+  }
+  p.frame(tx, ty, s, s, 0x4a1a12);
+  p.line(tx, ty, tx + s - 1, ty + s - 1, 0x5a2016);
+  p.line(tx + s - 1, ty, tx, ty + s - 1, 0x5a2016);
+  // Maják a siréna na špičce.
+  const cx = tx + Math.floor(s / 2);
+  const cy = ty + Math.floor(s / 2);
+  p.rect(cx - 2, cy - 2, 4, 4, 0x3a3a40);
+  p.rect(cx - 1, cy - 1, 2, 2, 0x4a9aff);
+  p.px(cx - 1, cy - 1, 0xd0e8ff);
+  sirens.push({ x: cx, y: cy });
 }
 
 /** Plochá střecha: atika, štěrk, klimatizace, větrání, skvrny. */
@@ -583,8 +727,8 @@ function corrugated(p: Painter, x: number, y: number, w: number, h: number, base
 /** Kostel: loď se sedlovou střechou a věž s jehlanem a křížem. */
 function church(p: Painter, x: number, y: number, w: number, h: number): void {
   const slate = 0x52565e;
-  pitched(p, x, y + w, w, h - w - 6, slate, 0.2, false);
-  facade(p, x, y + h - 6, w, 6, 0xe8e0cc, 'church', 0.5);
+  pitched(p, x, y + w, w, h - w - 8, slate, 0.52, false);
+  facade(p, x, y + h - 8, w, 8, 0xe8e0cc, 'church', 0.5);
   // Věž: jehlan ze čtyř trojúhelníků (sever a západ osvětlené).
   const s = w;
   const cx = x + s / 2;
@@ -605,50 +749,111 @@ function church(p: Painter, x: number, y: number, w: number, h: number): void {
   p.rect(cx - 3, cy - 2, 6, 2, 0xe8c040);
 }
 
-type FacadeKind = 'house' | 'shop' | 'office' | 'pub' | 'barn' | 'garage' | 'church';
+type FacadeKind = 'house' | 'shop' | 'office' | 'pub' | 'barn' | 'garage' | 'church' | 'firehouse';
 
-/** Průčelí (jižní stěna) pod střechou: okna, dveře, výloha, vrata. */
+/**
+ * Průčelí (jižní stěna) pod střechou (ADR-040): stín pod okapem, sokl, okna s rámy,
+ * u domů okenice a truhlíky s kytkami, dveře se schodkem; výloha, vrata, zbrojnice.
+ */
 function facade(p: Painter, x: number, y: number, w: number, h: number, wall: Color, kind: FacadeKind, v: number): void {
   p.rect(x, y, w, h, wall);
-  p.noise(x, y, w, h, [shade(wall, 0.92), shade(wall, 1.04)], 0.25);
-  p.rect(x, y, w, 1, shade(wall, 0.6));
-  p.rect(x, y + h - 1, w, 1, shade(wall, 0.55));
-  const glass = 0x3a5068;
+  p.noise(x, y, w, h, [shade(wall, 0.92), shade(wall, 1.05)], 0.25);
+  // Stín přesahu střechy a sokl.
+  p.rect(x, y, w, 1, shade(wall, 0.5));
+  p.rect(x, y + 1, w, 1, shade(wall, 0.75));
+  const plinth = h >= 9 ? 2 : 1;
+  p.rect(x, y + h - plinth, w, plinth, shade(wall, 0.68));
+  p.noise(x, y + h - plinth, w, plinth, [shade(wall, 0.6), shade(wall, 0.76)], 0.4);
+  p.rect(x, y, 1, h, shade(wall, 1.12));
+  p.rect(x + w - 1, y, 1, h, shade(wall, 0.72));
+  const glass = 0x34485e;
   const glassHi = 0x9ac0d8;
-  const door = Math.floor(w / 2) - 2 + (v > 0.5 ? 6 : -6);
+  const frameC = 0xf2efe6;
+  const top = y + 2;
+  const bottom = y + h - plinth;
+  const door = Math.floor(w / 2) - 2 + (v > 0.5 ? 7 : -7);
   if (kind === 'shop') {
-    windows.push({ x: x + 3, y: y + 1, w: w - 6, h: h - 2 });
-    p.rect(x + 3, y + 1, w - 6, h - 2, glass);
-    p.rect(x + 3, y + 1, w - 6, 1, glassHi);
-    for (let i = x + 8; i < x + w - 4; i += 10) p.rect(i, y + 1, 1, h - 2, 0x6e6a62);
+    // Výloha s rámy a barevný pás s nápisem nahoře.
+    p.rect(x + 2, top, w - 4, 2, v > 0.5 ? 0xd83a2a : 0x2a7ad8);
+    for (let i = x + 4; i < x + w - 6; i += 5) p.rect(i, top, 3, 1, 0xf2efe6, 0.8);
+    const gy = top + 3;
+    const gh = bottom - gy;
+    windows.push({ x: x + 3, y: gy, w: w - 6, h: gh });
+    p.rect(x + 3, gy, w - 6, gh, glass);
+    p.rect(x + 3, gy, w - 6, 1, glassHi);
+    for (let i = x + 3; i < x + w - 3; i += 9) p.rect(i, gy, 1, gh, 0x8a8680);
+    p.line(x + 6, gy + gh - 1, x + 6 + gh, gy, 0xc8e0f0, 0.35);
     return;
   }
-  if (kind === 'garage') {
-    for (const gx of [x + 4, x + w / 2 + 2]) {
-      p.rect(gx, y + 1, w / 2 - 6, h - 1, 0x9a9e9e);
-      for (let j = 2; j < h; j += 2) p.rect(gx, y + j, w / 2 - 6, 1, 0x6a6e70);
+  if (kind === 'garage' || kind === 'firehouse') {
+    const n = kind === 'firehouse' ? Math.max(2, Math.floor(w / 26)) : 2;
+    const dw = Math.floor((w - 6) / n) - 4;
+    for (let k = 0; k < n; k++) {
+      const gx = x + 4 + k * (dw + 4);
+      const col = kind === 'firehouse' ? 0xc8302a : 0x9a9e9e;
+      p.rect(gx - 1, top - 1, dw + 2, bottom - top + 1, kind === 'firehouse' ? frameC : shade(wall, 0.6));
+      p.rect(gx, top, dw, bottom - top, col);
+      for (let j = top + 1; j < bottom; j += 2) p.rect(gx, j, dw, 1, shade(col, 0.78));
+      if (kind === 'firehouse') {
+        // Prosklený pás ve vratech.
+        p.rect(gx + 2, top + 1, dw - 4, 1, glass);
+        p.px(gx + 2, top + 1, glassHi);
+        windows.push({ x: gx + 2, y: top + 1, w: dw - 4, h: 1 });
+      }
     }
     return;
   }
   if (kind === 'barn') {
-    p.rect(x + w / 2 - 8, y + 1, 16, h - 1, 0x3e2a18);
-    p.line(x + w / 2 - 8, y + 1, x + w / 2 + 7, y + h - 1, 0x5e4026);
-    p.line(x + w / 2 + 7, y + 1, x + w / 2 - 8, y + h - 1, 0x5e4026);
+    p.rect(x + w / 2 - 8, top, 16, bottom - top, 0x3e2a18);
+    p.line(x + w / 2 - 8, top, x + w / 2 + 7, bottom - 1, 0x5e4026);
+    p.line(x + w / 2 + 7, top, x + w / 2 - 8, bottom - 1, 0x5e4026);
     return;
   }
-  const step = kind === 'church' ? 8 : 7;
-  for (let i = x + 3; i < x + w - 4; i += step) {
-    if (Math.abs(i - (x + door)) < 5) continue;
-    p.rect(i, y + 1, kind === 'church' ? 2 : 3, h - 3, glass);
-    p.px(i, y + 1, glassHi);
-    windows.push({ x: i, y: y + 1, w: kind === 'church' ? 2 : 3, h: h - 3 });
+  const church = kind === 'church';
+  const ww = church ? 3 : kind === 'office' ? 6 : 5;
+  const step = church ? 8 : kind === 'office' ? 9 : 10;
+  const flowers = kind === 'house' && v > 0.25;
+  const shutters = kind === 'house' && v > 0.6;
+  const flowerC = [0xe8405a, 0xf0c040, 0xd860c0][Math.floor(v * 30) % 3];
+  for (let i = x + 4; i < x + w - ww - 2; i += step) {
+    if (Math.abs(i - (x + door)) < ww + 2) continue;
+    const gh = bottom - top - 1;
+    if (church) {
+      p.rect(i, top, ww, gh, glass);
+      p.px(i + 1, top, glassHi);
+      windows.push({ x: i, y: top, w: ww, h: gh });
+      continue;
+    }
+    p.rect(i, top, ww, gh, frameC);
+    p.rect(i + 1, top + 1, ww - 2, gh - 2, glass);
+    p.px(i + 1, top + 1, glassHi);
+    if (ww >= 6) p.rect(i + Math.floor(ww / 2), top + 1, 1, gh - 2, frameC);
+    windows.push({ x: i + 1, y: top + 1, w: ww - 2, h: gh - 2 });
+    if (shutters) {
+      p.rect(i - 1, top, 1, gh, 0x2e5a3a);
+      p.rect(i + ww, top, 1, gh, 0x2e5a3a);
+    }
+    if (flowers && hash2(i, y, 9) > 0.3) {
+      p.rect(i, bottom - 1, ww, 1, 0x6a4424);
+      for (let q = 0; q < ww; q += 2) p.px(i + q, bottom - 2, q % 4 ? flowerC : 0x4a8a3a);
+    }
   }
-  p.rect(x + door, y + 1, 4, h - 1, kind === 'pub' ? 0x5a3418 : 0x6a4424);
-  p.px(x + door + 3, y + 3, 0xd8b040);
+  // Dveře se schodkem (hospoda dvoukřídlé).
+  const dw = kind === 'pub' ? 7 : 5;
+  p.rect(x + door - 1, top - 1, dw + 2, bottom - top + 1, shade(wall, 0.6));
+  p.rect(x + door, top, dw, bottom - top, kind === 'pub' ? 0x5a3418 : 0x6a4424);
+  p.rect(x + door + 1, top + 1, dw - 2, 2, kind === 'pub' ? 0x7a4a24 : 0x8a5a34);
+  if (kind === 'pub') p.rect(x + door + 3, top, 1, bottom - top, 0x3a2010);
+  p.px(x + door + dw - 2, top + 3, 0xd8b040);
+  p.rect(x + door - 1, y + h, dw + 2, 1, 0xb8b4ac);
   if (kind === 'pub') {
-    // Vývěsní štít s pivem
-    p.rect(x + door - 6, y + 1, 4, 3, 0xd8a020);
-    p.px(x + door - 5, y + 1, 0xffffff);
+    // Vývěsní štít s pivem a lucerny u dveří.
+    p.rect(x + door - 8, top, 5, 4, 0xd8a020);
+    p.rect(x + door - 7, top + 1, 3, 2, 0xf0e0a0);
+    p.px(x + door - 6, top, 0xffffff);
+    lanterns.push({ x: x + door - 2, y: top + 1 }, { x: x + door + dw + 1, y: top + 1 });
+    p.px(x + door - 2, top + 1, 0xf0d070);
+    p.px(x + door + dw + 1, top + 1, 0xf0d070);
   }
 }
 
