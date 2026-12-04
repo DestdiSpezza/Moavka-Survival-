@@ -11,7 +11,7 @@ Co přibylo, po fázích a dnech. Nejnovější nahoře. Podrobnosti v commitech
 - Pěšák nevejde do auta zepředu ani zezadu.
 - Auta, která mají stát (nehoda, konec trasy, policie vystupuje), už necouvají.
 - Náraz se vždycky započítá do poškození.
-- Nový playtest `scripts/playtest/auta.cjs`.
+- Nový playtest `scripts/playtest/auta.cjs`; zastaralý playtest `partaci` zase prochází (Metějka nabídne parťáka až po kulečníku).
 
 ### Animace postav (ADR-043)
 - Plynulejší chůze: deset snímků místo tří, plný krok s viditelnou nohou a botou.

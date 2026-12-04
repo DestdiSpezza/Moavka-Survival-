@@ -37,8 +37,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   try {
     await page.goto('http://localhost:4187/');
     await page.waitForFunction(() => window.__game?.scene.getScene('Title')?.sys.isActive());
-    // Metějka jako parťák.
-    await load(['enteredPub', 'pubEntryDone', 'job:omyx-caj', 'job:zjebal-domu', 'job:denny-auto', 'job:sochar-leseni']);
+    // Metějka jako parťák (kulečník už je odehraný, jinak nabízí misi).
+    await load(['enteredPub', 'pubEntryDone', 'job:omyx-caj', 'job:zjebal-domu', 'job:denny-auto', 'job:sochar-leseni', 'job:metejka-kulecnik']);
     await toPub();
     await pubTalk('metejka');
     console.log('pal offer', JSON.stringify(await dlg()));
