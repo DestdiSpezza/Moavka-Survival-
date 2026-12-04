@@ -1,7 +1,12 @@
 # Pravidla animací
 
 ## Chůze
-- `animateWalk` (`src/entities/walk.ts`): cyklus snímků [1, 0, 2, 0] podle ujeté vzdálenosti (krok každých 5 px), pod 6 px/s stoj (snímek 0). Nové postavy potřebují 3 snímky.
+- `animateWalk` / `walkFrame` (`src/entities/walk.ts`, ADR-043): snímky podle rychlosti a ujeté vzdálenosti.
+  - Pod 6 px/s stoj (0), po 1,5–4,5 s rozhlédnutí (8 nebo 9) na 0,5–1,1 s.
+  - Chůze [1, 2, 1, 0, 3, 4, 3, 0] po 3,5 px; běh nad 95 px/s [5, 7, 6, 7] po 8 px.
+  - Postavy z `sheet()` mají 10 snímků samy; jiný list se 3 snímky (divočák) dostane náhradní.
+- Otočky chodců plynule (`TURN_RATE` 15 rad/s) přes `Pedestrian.setRotation`; hráč s myší okamžitě.
+- Zásah chodce: `setTintFill` bílá 70 ms (hráč červená 80 ms). Smrt: scale 1,2 → 1 a pootočení 0,6 rad, 260 ms.
 
 ## Vozidla
 - Bez snímkových animací; pohyb, natočení a stín řeší `Vehicle`. Policie střídá textury majáku (`-0` / `-1`).

@@ -2,6 +2,7 @@ import { took } from '../input/touch';
 import Phaser from 'phaser';
 import { PUB_ZOOM, TILE } from '../config';
 import { Player } from '../entities/Player';
+import { newWalkState, walkFrame, type WalkState } from '../entities/walk';
 import { type Color, hash2, Painter, shade } from '../art/painter';
 import { createRng } from '../systems/rng';
 import { NPCS, type NpcId, STAMGASTI } from '../story/npcs';
@@ -74,6 +75,8 @@ interface Npc {
   id: NpcId;
   sprite: Phaser.Physics.Arcade.Sprite;
   label: Phaser.GameObjects.Text;
+  walk: WalkState;
+  lastX: number;
 }
 
 /**
@@ -125,7 +128,7 @@ export class PubScene extends Phaser.Scene {
       (sprite.body as Phaser.Physics.Arcade.StaticBody).setCircle(6, 2, 2);
       sprite.refreshBody();
       const label = this.add.text(sprite.x, sprite.y - 13, '', pixelFont(14, NPCS[id].css)).setOrigin(0.5).setScale(0.5).setStroke('#000', 3).setDepth(20);
-      this.npcs.push({ id, sprite, label });
+      this.npcs.push({ id, sprite, label, walk: newWalkState(), lastX: sprite.x });
       this.physics.add.collider(this.player, sprite);
     }
 
@@ -202,6 +205,11 @@ export class PubScene extends Phaser.Scene {
         n.label.setVisible(here);
       }
       if (!here) continue;
+      // Animace jako venku: Plotková s tácem kráčí, ostatní se u stolů rozhlížejí.
+      const speed = dt > 0 ? Math.abs(n.sprite.x - n.lastX) / dt : 0;
+      n.lastX = n.sprite.x;
+      const frame = walkFrame(n.walk, speed, dt);
+      if (n.sprite.texture.has(String(frame)) && n.sprite.frame.name !== String(frame)) n.sprite.setFrame(frame);
       n.label.setText(this.story.knows(n.id) ? NPCS[n.id].name : '???').setPosition(Math.round(n.sprite.x), Math.round(n.sprite.y - 13));
       const d = Phaser.Math.Distance.Between(this.player.x, this.player.y, n.sprite.x, n.sprite.y);
       if (d < 60) n.sprite.setRotation(Phaser.Math.Angle.Between(n.sprite.x, n.sprite.y, this.player.x, this.player.y));

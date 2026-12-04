@@ -46,3 +46,4 @@ Architecture Decision Records: proč je hra takhle, jak je. Každé rozhodnutí 
 | [ADR-040](0040-svet-kodem-krok-2.md) | Přemalovaný svět (grafika, krok 2) | přijato |
 | [ADR-041](0041-mini-vesta-je-vestuv-syn.md) | Mini Vesta je Vestův syn | přijato |
 | [ADR-042](0042-vesta-sedi-porad-v-erku.md) | Vesta sedí pořád v eRku | přijato |
+| [ADR-043](0043-animace-postav.md) | Animace postav (grafika, krok 3) | přijato |

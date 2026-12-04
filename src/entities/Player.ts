@@ -3,7 +3,7 @@ import { type Arsenal, newArsenal, WEAPONS } from '../systems/combat';
 import { computeMove, type MoveState, STAMINA_MAX } from '../systems/movement';
 import { touch } from '../input/touch';
 import { stickWalk } from '../systems/stick';
-import { animateWalk } from './walk';
+import { animateWalk, newWalkState, TURN_RATE } from './walk';
 
 type Keys = Record<'up' | 'down' | 'left' | 'right' | 'sprint', Phaser.Input.Keyboard.Key>;
 
@@ -43,11 +43,11 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     this.arrows = kb.createCursorKeys(); // šipky jako alternativa k WASD
   }
 
-  private walkPhase = 0;
+  private walk = newWalkState();
 
   preUpdate(time: number, delta: number): void {
     super.preUpdate(time, delta);
-    if (!this.dead) this.walkPhase = animateWalk(this, this.walkPhase, delta / 1000);
+    if (!this.dead) animateWalk(this, this.walk, delta / 1000);
   }
 
   /** Textura podle zbraně v ruce. Střed rotace zůstává na ramenou (8 px zleva). */
@@ -83,7 +83,8 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     if (touch.enabled) {
       // Prstem: čelem po směru chůze, po útoku chvíli k cíli.
       if (this.scene.time.now < this.aimUntil) this.setRotation(this.aimAngle);
-      else if (Math.hypot(r.vx, r.vy) > 1) this.setRotation(Math.atan2(r.vy, r.vx));
+      // Otočka po směru chůze plynule (prst na páčce cuká), ne skokem.
+      else if (Math.hypot(r.vx, r.vy) > 1) this.setRotation(Phaser.Math.Angle.RotateTo(this.rotation, Math.atan2(r.vy, r.vx), TURN_RATE * dt));
       return;
     }
     const cam = this.scene.cameras.main;

@@ -297,20 +297,52 @@ export interface HumanLook {
 const FW = 24;
 const FH = 16;
 
+/**
+ * Póza jednoho snímku: stride = posun nohou (+ levá vpředu), arm = houpání rukou,
+ * lean = trup a hlava o pixel dopředu (běh), look = hlava natočená (-1 doleva, +1 doprava).
+ */
+interface Pose {
+  stride: number;
+  arm: number;
+  lean: number;
+  look: number;
+}
+
+/**
+ * Snímky postavy (pořadí platí pro `entities/walk.ts`):
+ * 0 stoj, 1–4 chůze (půlkrok a krok levou, půlkrok a krok pravou),
+ * 5–7 běh (levá, pravá, přenos), 8–9 rozhlížení (doleva, doprava).
+ */
+const POSES: Pose[] = [
+  { stride: 0, arm: 0, lean: 0, look: 0 },
+  { stride: 2, arm: 1, lean: 0, look: 0 },
+  { stride: 4, arm: 2, lean: 0, look: 0 },
+  { stride: -2, arm: -1, lean: 0, look: 0 },
+  { stride: -4, arm: -2, lean: 0, look: 0 },
+  { stride: 5, arm: 3, lean: 1, look: 0 },
+  { stride: -5, arm: -3, lean: 1, look: 0 },
+  { stride: 0, arm: 0, lean: 1, look: 0 },
+  { stride: 0, arm: 0, lean: 0, look: -1 },
+  { stride: 0, arm: 0, lean: 0, look: 1 },
+];
+export const HUMAN_FRAMES = POSES.length;
+
 /** Jeden snímek postavy shora (střed ramen v 8,8; čelem doprava). */
-function human(p: Painter, ox: number, look: HumanLook, frame: number): void {
-  const cx = ox + 8;
+function human(p: Painter, ox: number, look: HumanLook, pose: Pose): void {
   const cy = 8;
   const belly = look.pattern === 'belly';
-  p.ellipse(cx + 1, cy + 2, 4, 6, 0x000000, 0.28);
-  // Nohy: při chůzi jedna noha vpředu a druhá vzadu (boty vykouknou zpod ramen).
-  const step = frame === 1 ? 1 : frame === 2 ? -1 : 0;
+  // Stín zůstává pod nohama, trup se při běhu nakloní dopředu.
+  p.ellipse(ox + 9, cy + 2, 4, 6, 0x000000, 0.28);
+  // Nohy: jedna vpředu, druhá vzadu (boty vykouknou zpod ramen); při běhu delší krok.
   const shoe = 0x1a1410;
-  for (const [side, dir] of [[-2, step], [2, -step]] as const) {
-    const fx = cx - 1 + dir * 4;
-    p.rect(fx, cy + side - 1, 3, 2, look.pants);
-    if (dir !== 0) p.rect(fx + (dir > 0 ? 2 : 0), cy + side - 1, 1, 2, shoe);
+  for (const [side, dir] of [[-2, pose.stride], [2, -pose.stride]] as const) {
+    const fx = ox + 7 + dir;
+    const len = dir === 0 ? 3 : 3 + (Math.abs(dir) >= 4 ? 1 : 0);
+    const lx = dir < 0 ? fx - (len - 3) : fx;
+    p.rect(lx, cy + side - 1, len, 2, shade(look.pants, dir < 0 ? 0.8 : 1));
+    if (dir !== 0) p.rect(dir > 0 ? lx + len - 1 : lx, cy + side - 1, 1, 2, shoe);
   }
+  const cx = ox + 8 + pose.lean;
   // Trup: úzký zepředu dozadu, široký přes ramena.
   const rx = belly ? 4 : 3;
   p.ellipse(cx, cy, rx + 1, 6, shade(look.jacket, 0.45));
@@ -335,28 +367,34 @@ function human(p: Painter, ox: number, look: HumanLook, frame: number): void {
   } else if (belly) {
     p.ellipse(cx + 2, cy, 2, 3, shade(look.jacket, 1.08));
   }
-  // Ruce na koncích ramen: houpou se proti nohám; s nástrojem je přední ruka natažená.
-  const swing = -step * 2;
+  // Ruce na koncích ramen: houpou se proti nohám; s nástrojem je přední ruka natažená
+  // a při chůzi se jen lehce pohupuje, zadní ruka houpe dál.
+  const swing = -pose.arm;
   const sleeve = shade(look.jacket, 0.85);
+  const pump = Math.abs(pose.arm) >= 3;
   if (look.tool === 'none') {
+    // Při běhu jsou ruce pokrčené: kratší rukáv, pěst blíž u těla.
+    const w = pump ? 2 : 3;
+    p.rect(cx - 1 + swing, cy - 7, w, 2, sleeve);
+    p.px(cx - 1 + swing + w, cy - 7, look.skin);
+    p.rect(cx - 1 - swing, cy + 5, w, 2, sleeve);
+    p.px(cx - 1 - swing + w, cy + 6, look.skin);
+  } else {
+    const bob = pose.arm === 0 ? 0 : pose.arm > 0 ? 1 : 0;
     p.rect(cx - 1 + swing, cy - 7, 3, 2, sleeve);
     p.px(cx + 2 + swing, cy - 7, look.skin);
-    p.rect(cx - 1 - swing, cy + 5, 3, 2, sleeve);
-    p.px(cx + 2 - swing, cy + 6, look.skin);
-  } else {
-    p.rect(cx - 1, cy - 7, 3, 2, sleeve);
-    p.px(cx + 2, cy - 7, look.skin);
-    p.rect(cx + 1, cy + 2, 4, 2, sleeve);
-    p.rect(cx + 5, cy + 2, 2, 2, look.skin);
-    tool(p, cx + 6, cy + 2, look.tool);
+    p.rect(cx + 1 - bob, cy + 2, 4, 2, sleeve);
+    p.rect(cx + 5 - bob, cy + 2, 2, 2, look.skin);
+    tool(p, cx + 6 - bob, cy + 2, look.tool);
   }
-  // Hlava (menší než ramena) a vlasy
-  p.ellipse(cx, cy, 2, 2, shade(look.skin, 0.7));
-  p.rect(cx - 1, cy - 2, 3, 5, look.skin);
-  p.rect(cx - 2, cy - 1, 5, 3, look.skin);
-  p.px(cx - 1, cy - 1, shade(look.skin, 1.15));
-  p.px(cx + 2, cy, shade(look.skin, 0.8));
-  hair(p, cx, cy, look);
+  // Hlava (menší než ramena) a vlasy; při rozhlížení posunutá k rameni.
+  const hy = cy + pose.look;
+  p.ellipse(cx, hy, 2, 2, shade(look.skin, 0.7));
+  p.rect(cx - 1, hy - 2, 3, 5, look.skin);
+  p.rect(cx - 2, hy - 1, 5, 3, look.skin);
+  p.px(cx - 1, hy - 1, shade(look.skin, 1.15));
+  p.px(cx + 2, hy + pose.look, shade(look.skin, 0.8));
+  hair(p, cx, hy, look);
 }
 
 function hair(p: Painter, cx: number, cy: number, look: HumanLook): void {
@@ -461,9 +499,9 @@ function tool(p: Painter, x: number, y: number, t: Tool): void {
 }
 
 function sheet(look: HumanLook): Painter {
-  const p = new Painter(FW * 3, FH, createRng(9));
-  for (let f = 0; f < 3; f++) {
-    human(p, f * FW, look, f);
+  const p = new Painter(FW * HUMAN_FRAMES, FH, createRng(9));
+  for (let f = 0; f < HUMAN_FRAMES; f++) {
+    human(p, f * FW, look, POSES[f]);
     p.outline(f * FW, 0, FW, FH);
   }
   return p;
@@ -517,7 +555,7 @@ const GANG_LOOKS: Record<string, HumanLook> = {
 };
 
 export function generateHumanSprites(scene: Phaser.Scene): void {
-  const sh = (key: string, look: HumanLook) => add(scene, key, sheet(look), { w: FW, n: 3 });
+  const sh = (key: string, look: HumanLook) => add(scene, key, sheet(look), { w: FW, n: HUMAN_FRAMES });
   sh('player', PLAYER_LOOK);
   sh('player-bat', { ...PLAYER_LOOK, tool: 'bat' });
   sh('player-pistol', { ...PLAYER_LOOK, tool: 'pistol' });

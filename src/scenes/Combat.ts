@@ -480,6 +480,11 @@ export class Combat {
     if (byPlayer) this.game.pals?.onHit(p);
     p.hp -= damage;
     this.blood.explode(4, p.x, p.y);
+    // Zásah: krátké bílé bliknutí.
+    if (p.hp > 0) {
+      p.setTintFill(0xffffff);
+      this.game.time.delayedCall(70, () => p.active && p.clearTint());
+    }
     if (damage >= 8) this.game.stampDecal(`blood-${Math.floor(this.game.random() * 3)}`, p.x + (this.game.random() - 0.5) * 6, p.y + (this.game.random() - 0.5) * 6, this.game.random() * 360, 0.8);
     const cop = p.role === 'cop';
     const animal = p.role === 'animal';
@@ -540,7 +545,10 @@ export class Combat {
 
   private killPed(p: Pedestrian): void {
     p.mood = 'dead';
-    p.setTexture(p.role === 'animal' ? 'boar-dead' : 'corpse').setDepth(3);
+    p.setTexture(p.role === 'animal' ? 'boar-dead' : 'corpse').setDepth(3).clearTint();
+    // Pád: tělo se dopotácí a dosedne (pootočí a zmenší z „ve stoje“ na zem).
+    p.setScale(1.2);
+    this.game.tweens.add({ targets: p, scale: 1, rotation: p.rotation + (this.game.random() < 0.5 ? -0.6 : 0.6), duration: 260, ease: 'Quad.out' });
     const body = p.body as Phaser.Physics.Arcade.Body;
     body.setVelocity(0, 0);
     body.enable = false;

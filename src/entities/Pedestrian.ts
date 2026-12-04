@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { PED_HP, TOUGH_PED_HP } from '../systems/crowd';
-import { animateWalk } from './walk';
+import { animateWalk, newWalkState, TURN_RATE } from './walk';
 import type { GroupId } from '../systems/respect';
 
 export type PedState = 'idle' | 'wander' | 'flee' | 'fight' | 'dead';
@@ -68,11 +68,25 @@ export class Pedestrian extends Phaser.Physics.Arcade.Sprite {
     this.setDepth(9);
   }
 
-  private walkPhase = 0;
+  private walk = newWalkState();
+  /** Kam se postava chce natočit; skutečné natočení ho plynule dohání (viz preUpdate). */
+  facing = 0;
+  private spawned = false;
+
+  /** Natočení se nastaví jako cíl, otočka proběhne plynule. Před prvním snímkem hned. */
+  setRotation(radians = 0): this {
+    this.facing = Phaser.Math.Angle.Wrap(radians);
+    if (!this.spawned || !this.alive) super.setRotation(radians);
+    return this;
+  }
 
   preUpdate(time: number, delta: number): void {
     super.preUpdate(time, delta);
-    if (this.alive) this.walkPhase = animateWalk(this, this.walkPhase, delta / 1000);
+    this.spawned = true;
+    if (!this.alive) return;
+    const dt = delta / 1000;
+    if (this.rotation !== this.facing) super.setRotation(Phaser.Math.Angle.RotateTo(this.rotation, this.facing, TURN_RATE * dt));
+    animateWalk(this, this.walk, dt);
   }
 
   get alive(): boolean {

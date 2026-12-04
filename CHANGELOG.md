@@ -4,6 +4,13 @@ Co přibylo, po fázích a dnech. Nejnovější nahoře. Podrobnosti v commitech
 
 ## 2026-12-04
 
+### Animace postav (ADR-043)
+- Plynulejší chůze: deset snímků místo tří, plný krok s viditelnou nohou a botou.
+- Sprint a útěk mají vlastní běh: delší krok, předklon, pokrčené ruce.
+- Kdo stojí, občas se rozhlédne. I štamgasti v eRku, Plotková s tácem kráčí.
+- Chodci se otáčejí plynule, ne skokem. Na mobilu i hráč.
+- Zásah chodce blikne bíle, mrtvý se dopotácí na zem.
+
 ### Logické rozpory (kontrola)
 - Zjebal a Ajina mluví o čase podle hodin ve hře (ráno, odpoledne, večer, po desáté).
 - Kibiho ženské (Zuzka, Monika, Jarka) mají vlastní barvy, nevypadají jako Plotková, Renata a Ajina.
