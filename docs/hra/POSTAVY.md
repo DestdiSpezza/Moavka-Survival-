@@ -26,15 +26,15 @@ Hlášky jsou návrhy, doladíme je při implementaci.
 - **Kdo:** Střelený zhulený dealer trávy, hlasitý, občas se popere.
 - **Výhoda:** Prodává trávu (když za ním dojdeš) a poradí, jak na koho jít.
 - **Nevýhoda:** Po rozhovoru s ním hráčova postava pořád mele, že chce hulit a chce za Omyxem.
-- **Kde:** Přes den u řeky (prodává trávu), večer v eRku u stolu nejblíž dveřím (ADR-010). V Aktu 1 sedí v hospodě.
+- **Kde:** Přes den u řeky (prodává trávu), večer v eRku u stolu nejblíž dveřím (ADR-010). Na začátku Aktu 1 (festival, dokud hráč nepromluví s Prchardem) sedí v eRku i přes den.
 - **Mise (Akt 1):** *Beskydský čaj.* Tři gramy se slevou za 450 Kč, prodat Omladině aspoň za 200 Kč za gram. Čaj v ruce (6 nebo Q), „útok“ na člena Omladiny otevře handlování (ADR-019).
 - **Plotková:** „Omyx. Neptej se, co prodává. Teda… ptej se, on ti to stejně řekne. Nahlas.“
 - **Hlášky:** „Zelený? Domácí, z Beskyd.“ / „Na Metějku jdi zezadu, zepředu má ústa.“ / „Kdo říkal, že se peru? Já se jen hlasitě objímám.“
 
 ### Metějka
 - **Kdo:** Strašný čurák, namyšlený, egoistický, pořád má blbé kecy.
-- **Výhoda:** Když jsi poblíž něj, policie se vyhýbá. Nikdo nechce mít s Metějkou nic společného. Neumí hrát kulečník.
-- **Nevýhoda:** Bude řešit, kde má pivo, bez ohledu na cokoli, a chce se hádat.
+- **Výhoda:** Když jsi poblíž něj, policie se vyhýbá. Nikdo nechce mít s Metějkou nic společného.
+- **Nevýhoda:** Bude řešit, kde má pivo, bez ohledu na cokoli, a chce se hádat. Neumí hrát kulečník.
 - **Kde:** U kulečníku, prohrává a tvrdí, že vyhrává.
 - **Plotková:** „Metějka. Když přijde, policajti přejdou na druhou stranu silnice. Já taky.“
 - **Hlášky:** „Kde je moje pivo? Kdo mi vypil pivo? TY?“ / „Kulečník je o hlavě. Já mám hlavu.“ / „Hádat se nechci. Ale máš blbě.“
@@ -98,7 +98,7 @@ Hlášky jsou návrhy, doladíme je při implementaci.
 
 ## Venku
 
-### Renata (dřív Renata)
+### Renata (dřív slečna Kobyla, ADR-038)
 - **Kdo:** Místní na zastávce před eRkem, s dlouhým ohonem. Vidí všechno, komentuje všechno. Na „paní“ je háklivá.
 - **Role:** První postava, kterou hráč potká po vystoupení z autobusu. Sarkasticky ho pošle do hospody.
 - **Hlášky:** „Vypadáš žíznivě. Nejbližší hospoda je eRko. Nejvzdálenější taky, jiná tu není.“ / „S takovým čírem tě do kostela nepustí. Do eRka jo, tam pustí i prase.“
@@ -107,7 +107,7 @@ Hlášky jsou návrhy, doladíme je při implementaci.
 - **Kdo:** Zjebalova žena. Růžový župan, natáčky, u dveří baseballka „na zloděje a na Zjebala“.
 - **Kde:** Doma na jihovýchodě u řeky. Vyletí ze dveří, když hráč přiveze Zjebala.
 - **Role:** Výslech po misi *Zjebal domů*: pravdu ocení stovkou na benzín, lež odmění bačkorou, a kdo mlčí, toho minutu honí s pálkou po vesnici (ADR-021).
-- **Hlášky:** „Z práce od Vesty je to domů pět minut. Pěšky. Po čtyřech deset.“ / „Mlčíš? TAK MLČÍŠ?!“ / „Domů se chodí v deset, ne v jedenáct!“
+- **Hlášky:** „Z eRka je to domů pět minut. Pěšky. Po čtyřech deset.“ / „Mlčíš? TAK MLČÍŠ?!“ / „Domů se chodí v deset, ne v jedenáct!“
 
 ### Kupci z Omladiny (mise Omyxe)
 Všichni plnoletí (ADR-018). Pět typů, každý má slabinu (argument, který zabere) a co ho naštve:

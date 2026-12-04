@@ -33,7 +33,7 @@ Omyx je přes den u řeky a večer v eRku (ADR-010).
 | Fáze | Obsah | Stav |
 |---|---|---|
 | P1 | Akt 1: Příjezd – zrušení zakázek, příběhový systém, autobus a úvodní scéna, NPC na zastávce, mise „Do hospody“, interiér eRka, dialogy se 3 volbami, Plotková a Štamgasti | hotovo (v main) |
-| **P2** | **Akt 1: Mise v eRku** – Dřevaři → Hasiči, bez Biomatek; mise Omyxe (beskydský čaj, handlování), Zjebala (odvoz, Ajina), Vysokého Dennyho (auto do dílny), Dennyho sochaře (lešení traktorem s vlečkou) | **hotovo, čeká na schválení** |
+| **P2** | **Akt 1: Mise v eRku** – Dřevaři → Hasiči, bez Biomatek; mise Omyxe (beskydský čaj, handlování), Zjebala (odvoz, Ajina), Vysokého Dennyho (auto do dílny), Dennyho sochaře (lešení traktorem s vlečkou) | **hotovo** |
 | **P3** | **Štamgasti v praxi**: parťáci s výhodami a nevýhodami (ADR-025), těžší start (ADR-006), Denny sochař a pár ran (ADR-015) – hotovo; mise od Metějky (kulečník), Vesty (jeřáb z Raškovic), Kibiho (schovej mě) a Plotkové (flašky pro Omladinu, ADR-026) | **hotovo** |
 | P4 | Akt 1 končí: konec aktu, přechod do Aktu 2 | čeká na příběh |
 | P5+ | Další akty (Raškovice, Krásná, Lysá hora), každý jako samostatná fáze | čeká na příběh |
@@ -115,10 +115,10 @@ Omyx je přes den u řeky a večer v eRku (ADR-010).
 Plotková se představí („Plotková. Neříkej mi Plotičko, to smí jen Kibi.“) a nabídne tři cesty:
 1. **Pozvat ji na panáka** (stojí peníze) → vztah +, rozpovídá se, chce další (její nevýhoda).
 2. **Lichotky a flirt** („Máš krásný oči.“, „Co tady dělá taková princezna?“, „Ty tady obsluhuješ, nebo vládneš?“) → reaguje podle toho, kolik vypila.
-3. **„Kdo jsou ti chlapi u stolu?“** → popíše Štamgasty jednoho po druhém (obsah podle POSTAVC.md). Po tomhle u každého Štamgasta svítí jméno.
+3. **„Kdo jsou ti chlapi u stolu?“** → popíše Štamgasty jednoho po druhém (obsah podle POSTAVY.md). Po tomhle u každého Štamgasta svítí jméno.
 
 ### 10. Štamgasti
-- Náhodný Štamgast z osmi (Vesta, Omyx, Metějka, Zjebal, Vysoký Denny, Denny sochař, Kibi; Prchard je za barem) má vlastní krátký dialog podle povahy, vždy 3 volby.
+- Náhodný Štamgast ze sedmi (Vesta, Omyx, Metějka, Zjebal, Vysoký Denny, Denny sochař, Kibi; Prchard je za barem) má vlastní krátký dialog podle povahy, vždy 3 volby.
 - V P1 jde jen o seznámení a vztah (+/−). Výhody a nevýhody postav se zapnou ve fázi P2.
 
 ### 11. Po dialogu
@@ -154,7 +154,7 @@ Zadání: Dřevaři → Hasiči, Biomatky zrušit úplně; čtyři mise od štam
 ### Jak mise fungují
 - Mise dává štamgast v rozhovoru (nabídka má tři volby, „Radši pokecáme“ vede na jeho běžný dialog). Hráč má najednou jen jednu. U zadavatele jde misi vzdát.
 - Nahoře v HUDu je název a úkol, šipka a značka ukazují cíl.
-- Po splnění: banner, hláška, peníze a vztah s postavou. Po všech čtyřech: „Akt 1 pokračuje…“.
+- Po splnění: banner, hláška, peníze a vztah s postavou. Po všech čtyřech: „Akt 1 pokračuje…“ (od P3 po všech osmi misích od štamgastů a Plotkové).
 
 ### Omyx: Beskydský čaj
 - Omyx (v eRku večer) prodá tři gramy se slevou za 450 Kč. Čaj je v ruce (6 nebo Q).

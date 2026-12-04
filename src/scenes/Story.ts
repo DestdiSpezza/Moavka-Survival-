@@ -227,7 +227,7 @@ export class Story {
           text: npc === 'dennyVysoky' ? 'Hm. Ty ses s nikým nebavil{|a}. Hm.' : 'Á, {ten|ta}, co se s nikým nebaví. Teď by ses bavil{|a}, co? Nejdřív pivo.',
           options: [
             { text: 'Dám ti pivo. (45 Kč)', cost: 45, do: (c) => c.rel(npc, 20), then: base },
-            { text: 'Promiň, byl{|a} jsem unavená z cesty.', do: (c) => c.rel(npc, 5) },
+            { text: 'Promiň, byl{|a} jsem {unavenej|unavená} z cesty.', do: (c) => c.rel(npc, 5) },
             { text: 'Tak nic.' },
           ],
         },

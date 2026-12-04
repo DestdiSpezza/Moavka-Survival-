@@ -4,6 +4,10 @@ Co přibylo, po fázích a dnech. Nejnovější nahoře. Podrobnosti v commitech
 
 ## 2026-12-04
 
+### Logické rozpory (kontrola)
+- Omluva štamgastovi po „S nikým se bavit nechci“ má i mužský tvar („{unavenej|unavená}“).
+- POSTAVY.md a PRIBEH.md srovnané s hrou: Renata dřív Kobyla, Ajina „Z eRka“, Omyx v eRku jen při festivalu, Metějkův kulečník mezi nevýhodami, stav P2, počty štamgastů a misí, překlep.
+
 ### Oprava: E u auta s parťákem
 - Když za tebou chodí parťák (třeba Denny sochař, co se přidá sám), E u auta teď nastoupí, místo aby otevřelo parťákovy kecy. S parťákem se mluví, když u něj žádné auto není.
 - Playtest `mise-p2` zase projde celý (padal na misi Zjebal domů).
