@@ -99,6 +99,11 @@ export class Story {
     return !this.has('pubEntryDone');
   }
 
+  /** Hodiny ve hře (minuta dne), pro texty, které záleží na čase. */
+  get minute(): number {
+    return this.game.gangs.minute;
+  }
+
   has(flag: string): boolean {
     return this.state.flags.includes(flag);
   }
@@ -287,7 +292,7 @@ export class Story {
     const done = missionOf(this.state.mission);
     this.state.mission = nextMission(this.state.mission);
     if (done && !this.state.mission) {
-      this.announce(`AKT ${this.state.act} POKRAČUJE…`, 'Festival v eRku jede naplno. Štamgasti pro tebe maj práci.');
+      this.announce(`AKT ${this.state.act} POKRAČUJE…`, this.festival ? 'Festival v eRku jede naplno. Štamgasti pro tebe maj práci.' : 'Festival dohořel, zůstali štamgasti. A ti pro tebe maj práci.');
       Sound.jingle(true);
     }
     this.startMission();

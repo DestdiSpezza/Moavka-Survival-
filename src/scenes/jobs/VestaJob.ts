@@ -7,7 +7,7 @@ import { doorOf } from './route';
 
 const CALLS = [
   'Telefon – Vesta: „Jedeš jak důchodce. Já bych tam byl dvakrát.“',
-  'Telefon – Vesta: „Neber to přes náves, uvidí tě Renata. Teda už tě viděla.“',
+  'Telefon – Vesta: „Nejeď kolem eRka, uvidí tě Renata. Teda už tě viděla.“',
   'Telefon – Vesta: „Jestli bude jeřáb poškrábanej, strhnu ti to z odměny. Dělám si srandu. Asi.“',
   'Telefon – Vesta: „Proč troubíš? Netrub. Já slyším všechno.“',
   'Telefon – Vesta: „Ten jeřáb stál víc než celý Raškovice. Mikina taky.“',

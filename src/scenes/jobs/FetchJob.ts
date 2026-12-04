@@ -167,7 +167,7 @@ export class BabetaJob extends FetchJob {
   }
 
   protected dropText(): string {
-    return 'Dones karburátor Mini Vestě k hřišti (E u ní)';
+    return 'Dones karburátor Mini Vestě k hřišti (E u něj)';
   }
 
   protected buyDialog(): Dialog {
@@ -209,7 +209,7 @@ export class BabetaJob extends FetchJob {
       [
         [300, () => say('Ok, tohle sem a tohle… taky sem. Zbyl mi šroubek. To je normální.')],
         [2400, () => bab && (g.tweens.add({ targets: bab, x: bab.x + 1, duration: 60, yoyo: true, repeat: 8 }), g.floatText(bab.x, bab.y - 8, 'PRR PRR PRRRR', '#e8e8e8', 1400))],
-        [1600, () => say('Jede! Main character energy! Vesta zezelená. Teda zčervená. Má mikinu.')],
+        [1600, () => say('Jede! Main character energy! Táta zezelená. Teda zčervená. Má mikinu.')],
       ],
       () => {
         this.doneText = 'Mini Vesta: „Babeta je zpátky. Retro W. Tady máš prachy, fr.“';

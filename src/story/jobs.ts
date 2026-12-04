@@ -140,6 +140,23 @@ export function rideTimeLimit(routePx: number, maxSpeed: number): number {
   return Math.max(12, Math.ceil(ideal * SLACK));
 }
 
+/** Co řekne Ajina o čase, podle hodin ve hře (den má 12 minut, misi jde vzít kdykoli). */
+export function ajinaClock(minute: number): string {
+  const h = Math.floor(minute / 60) % 24;
+  if (h >= 22 || h < 5) return 'Je po desáté. Dávno po desáté.';
+  if (h >= 18) return 'Je skoro deset večer.';
+  if (h >= 12) return 'Je odpoledne a on už je takhle.';
+  return 'Je ráno a on už je takhle.';
+}
+
+/** Jak Zjebal začne prosbu o odvoz, podle hodin. */
+export function zjebalClock(minute: number): string {
+  const h = Math.floor(minute / 60) % 24;
+  if (h >= 22 || h < 5) return 'Hele… kolik je? PO DESÁTÝ?! Ajina mě zabije. Už mě zabíjí. Na dálku.';
+  if (h >= 16) return 'Hele… kolik je? Ajina mě zabije. V deset mám bejt doma a jsem tady od čtyř.';
+  return 'Hele… Ajina mě zabije. Řekl jsem, že jdu jen pro rohlíky. Před třema hodinama.';
+}
+
 /** Pro Zjebala se nehodí kolo ani skútr (devadesát kilo a osm piv). */
 export function carriesPassenger(kind: string): boolean {
   return kind !== 'kolo' && kind !== 'skutr';

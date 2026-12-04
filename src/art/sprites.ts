@@ -503,6 +503,10 @@ const NPC_LOOKS: Record<string, HumanLook> = {
   awe: { jacket: 0xe060d0, pants: 0x2a1a3a, hair: 'mohawk', hairColor: 0x40e0e0, skin: SKIN[2], tool: 'none' },
   natala: { jacket: 0x3a4a6a, pants: 0x1a1a1a, hair: 'long', hairColor: 0x1a1a1a, skin: SKIN[2], tool: 'none', pattern: 'patches' },
   miniVesta: { jacket: 0xc8302a, pants: 0x2a2a3a, hair: 'short', hairColor: 0x2a1a10, skin: SKIN[0], tool: 'none', pattern: 'stripes' },
+  // Kibiho ženské (mise Schovej Kibiho): vlastní barvy, ať je nikdo nesplete s Plotkovou, Renatou nebo Ajinou.
+  'kibi-zuzka': { jacket: 0x2a9a8a, pants: 0x1a2a3a, hair: 'long', hairColor: 0x1a1a1a, skin: SKIN[0], tool: 'none' },
+  'kibi-monika': { jacket: 0xe8c838, pants: 0x3a3a5a, hair: 'ponytail', hairColor: 0xb03a1a, skin: SKIN[2], tool: 'none' },
+  'kibi-jarka': { jacket: 0xd87a2a, pants: 0x2a1a1a, hair: 'long', hairColor: 0xf0e8c0, skin: SKIN[1], tool: 'none', pattern: 'stripes' },
   'awe-karel': { jacket: 0xe060d0, pants: 0x2a1a3a, hair: 'mohawk', hairColor: 0x40e0e0, skin: SKIN[2], tool: 'karel' },
 };
 

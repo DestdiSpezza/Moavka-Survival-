@@ -20,7 +20,7 @@ Hlášky jsou návrhy, doladíme je při implementaci.
 - **Kde:** U stolu v salonku, objednává za všechny a pak to všem připomíná.
 - **Plotková:** „Vesta. Má prachy, chytrej není. Kdyby se kecy daly prodat, koupil by celou Morávku. Dvakrát.“
 - **Hlášky:** „Já bych to koupil, ale nechci, aby ses cítil chudej.“ / „Moje auto má víc koní než celý Raškovice.“ / „Pomůžu ti. Ale řeknu to všem.“
-- **Obchod:** Je to zároveň dealer u obecního úřadu: pod pultem prodává zbraně, vestu a lékárničky (dřív „Veseta“, ADR-009). Přes den v obchodě, večer v eRku.
+- **Obchod:** Je to zároveň dealer u obecního úřadu: pod pultem prodává zbraně, vestu a lékárničky (dřív „Veseta“, ADR-009). Sedí pořád v eRku; obchod u úřadu (zároveň jeho barák) jede i bez něj (ADR-042).
 
 ### Omyx
 - **Kdo:** Střelený zhulený dealer trávy, hlasitý, občas se popere.
@@ -122,7 +122,7 @@ Všichni plnoletí (ADR-018), mluví Gen Z slangem.
 - **Přčka:** u hřiště s BMW (splácí máma). Prachy nemá, má aury. Mise *Nafta pro Přčku*.
 - **Awe:** u hřiště, „jako aww, ale s é“. Ztratil Karla. Mise *Kde je Karel*; Karla pak dá hráči.
 - **Ta z Chaty aj z Ostravy:** před Chatou, mluví ostravsky („šak“, „aj“). Chce vidět Dennyho s bagrem. Mise *Pohřeb v lese*.
-- **Mini Vesta:** u hřiště s babetou, taky červená mikina, Vestova ségra není. Mise *Babeta*.
+- **Mini Vesta:** kluk, Vestův syn (ADR-041). U hřiště s babetou, červená mikina po tátovi. Mise *Babeta*.
 
 ### Zmínění, zatím bez role
 - **Lakatoš** (Hasiči ho pořád hledají, nechává hadice v eRku), **pan Franta** (rozhlas: odjel autem z hospody).

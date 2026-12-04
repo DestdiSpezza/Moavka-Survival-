@@ -1,5 +1,5 @@
 import type { Dialog, DialogOption } from '../../story/dialog';
-import { jobOf, type JobId } from '../../story/jobs';
+import { jobOf, zjebalClock, type JobId } from '../../story/jobs';
 import type { Story } from '../Story';
 
 /**
@@ -52,7 +52,7 @@ export function jobOfferDialog(story: Story, id: JobId, base: string): Dialog {
         nodes: {
           z0: {
             speaker: 'zjebal',
-            text: 'Hehe, {jmeno}! Hele… kolik je? Ajina mě zabije. V deset mám bejt doma a jsem tady od čtyř. Hodíš mě domů? Autem. Pěšky to nedám, nohy mi jdou každá jinam.',
+            text: `Hehe, {jmeno}! ${zjebalClock(story.minute)} Hodíš mě domů? Autem. Pěšky to nedám, nohy mi jdou každá jinam.`,
             enter: (c) => c.know('zjebal'),
             options: [take('Hodím tě. Kde bydlíš?'), { text: 'Proč nejedeš sám? Prej umíš řídit náklaďák.', next: 'z1' }, chat],
           },
@@ -323,13 +323,13 @@ export function jobOfferDialog(story: Story, id: JobId, base: string): Dialog {
         nodes: {
           v0: {
             speaker: 'miniVesta',
-            text: 'Yo. Babetě chybí karburátor. V Raškovicích v garáži maj prej poslední kus. Přivezeš mi ho? Dám ti prachy. Teda Vesta mi je dal. Na něco jinýho.',
+            text: 'Yo. Babetě chybí karburátor. V Raškovicích v garáži maj prej poslední kus. Přivezeš mi ho? Dám ti prachy. Teda táta mi je dal. Na něco jinýho.',
             enter: (c) => c.know('miniVesta'),
-            options: [take('Přivezu.'), { text: 'Jsi Vestova ségra?', next: 'v1' }, chat],
+            options: [take('Přivezu.'), { text: 'Ty jsi Vestův kluk?', next: 'v1' }, chat],
           },
           v1: {
             speaker: 'miniVesta',
-            text: 'Ne. Jen mám taky červenou mikinu. Vesta říká, že ho kopíruju. Já říkám, že on kopíruje mě, jen dřív.',
+            text: 'Jo. Táta říká, že ho kopíruju. Já říkám, že on kopíruje mě, jen dřív. Mikinu mám stejnou, jeřáb zatím ne.',
             options: [take('Tak jo, přivezu.'), end('Teď ne.'), chat],
           },
           ok: {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allJobsDone, bottlesEnough, carriesPassenger, poolRound, dennyAccepts, doneFlag, jobBy, JOBS, jobStatus, karelPlan, KAREL_RIVALS, KAREL_SPOTS, rideTimeLimit } from './jobs';
+import { ajinaClock, allJobsDone, zjebalClock, bottlesEnough, carriesPassenger, poolRound, dennyAccepts, doneFlag, jobBy, JOBS, jobStatus, karelPlan, KAREL_RIVALS, KAREL_SPOTS, rideTimeLimit } from './jobs';
 
 describe('mise v eRku', () => {
   it('osm misí od štamgastů a čtyři od Omladiny, každou dává někdo jiný', () => {
@@ -69,5 +69,16 @@ describe('mise v eRku', () => {
     expect(dennyAccepts(0.89, 0, 'osobak')).toBe('damaged');
     expect(dennyAccepts(1, 1, 'osobak')).toBe('wanted');
     expect(dennyAccepts(1, 0, 'policie')).toBe('police');
+  });
+
+  it('Ajina a Zjebal mluví o čase podle hodin ve hře', () => {
+    expect(ajinaClock(21 * 60)).toBe('Je skoro deset večer.');
+    expect(ajinaClock(23 * 60)).toContain('po desáté');
+    expect(ajinaClock(2 * 60)).toContain('po desáté');
+    expect(ajinaClock(9 * 60)).toContain('ráno');
+    expect(ajinaClock(14 * 60)).toContain('odpoledne');
+    expect(zjebalClock(16 * 60)).toContain('od čtyř');
+    expect(zjebalClock(10 * 60)).not.toContain('od čtyř');
+    expect(zjebalClock(23 * 60)).toContain('DESÁTÝ');
   });
 });

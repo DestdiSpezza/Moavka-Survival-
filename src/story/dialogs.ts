@@ -344,7 +344,7 @@ export const DIALOGS: Record<string, Dialog> = {
       },
       m3: {
         speaker: 'metejka',
-        text: 'Teplý?! Moje pivo není teplý, moje pivo je VYZRÁLÝ! Pojď ven, vyřešíme to! …Teda ne, venku je festival. Příště.',
+        text: 'Teplý?! Moje pivo není teplý, moje pivo je VYZRÁLÝ! Pojď ven, vyřešíme to! …Teda ne, je festival a někdo by mi vzal tágo. Příště.',
         enter: (c) => c.know('metejka'),
         options: [end('Příště.'), end('Kdykoli.'), end('To byla sranda.', (c) => c.rel('metejka', 3))],
       },

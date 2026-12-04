@@ -17,9 +17,9 @@ interface Woman {
 }
 
 const WOMEN = [
-  { name: 'Zuzka', look: 'npc-plotkova', line: 'Kde je Kibi?! Slíbil mi Lysou horu!' },
-  { name: 'Monika', look: 'npc-kobyla', line: 'Kibiii! Vím, že jsi v eRku!' },
-  { name: 'Jarka', look: 'npc-ajina', line: 'Až ho najdu, bude si přát, aby byl v Raškovicích!' },
+  { name: 'Zuzka', look: 'npc-kibi-zuzka', line: 'Kde je Kibi?! Slíbil mi Lysou horu!' },
+  { name: 'Monika', look: 'npc-kibi-monika', line: 'Kibiii! Vím, že jsi v eRku!' },
+  { name: 'Jarka', look: 'npc-kibi-jarka', line: 'Až ho najdu, bude si přát, aby byl v Raškovicích!' },
 ];
 
 /**

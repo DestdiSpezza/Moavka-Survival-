@@ -22,7 +22,7 @@ const CHAT: Partial<Record<NpcId, [string, string]>> = {
     'U nás v Ostravě by sa to vyřešilo za pět minut. Tady na to potřebuju tebe, Dennyho a bagr. Venkov, no.',
   ],
   miniVesta: [
-    'Jsem Mini Vesta. Ne, nejsem Vestova ségra. Ani dcera. Jen mám taky červenou mikinu. Je to vibe.',
+    'Jsem Mini Vesta. Jo, Vestův syn. Mikinu mám po tátovi, kecy taky. Prachy zatím ne, ty si táta drží.',
     'Babeta je oldschool, bro. Retro je W. Jen jí chybí karburátor, takže je to zatím spíš lavička.',
   ],
 };
@@ -75,7 +75,7 @@ export const OMLADINA_CHATTER = {
   hasici: [
     'Přčkovo BMW stojí na hřišti. Na trávníku. To je přestupek a ostuda zároveň.',
     'Ta z Chaty aj z Ostravy u nás kupovala lopatu. Prej na zahrádku. V listopadu.',
-    'Mini Vesta jela na babetě a kouřilo se z ní víc než ze zbrojnice na bále.',
+    'Mini Vesta jel na babetě a kouřilo se z ní víc než ze zbrojnice na bále.',
     'Kdo je proboha ten Karel, co ho všichni hledaj? Máme ho v evidenci pohřešovaných?',
   ],
 };

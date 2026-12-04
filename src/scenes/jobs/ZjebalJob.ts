@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import type { Pedestrian } from '../../entities/Pedestrian';
 import type { Vehicle } from '../../entities/Vehicle';
 import type { Dialog, DialogOption } from '../../story/dialog';
-import { carriesPassenger, rideTimeLimit } from '../../story/jobs';
+import { ajinaClock, carriesPassenger, rideTimeLimit } from '../../story/jobs';
 import type { Point } from '../../systems/combat';
 import { Job, type JobResult } from './Job';
 import { ajinaHouse, doorOf, roadRoute, routeLength } from './route';
@@ -149,7 +149,7 @@ export class ZjebalJob extends Job {
     }
     this.left -= dt;
     if (this.left <= 0) {
-      this.failReason = 'Je po desáté. Zjebal: „Jsem mrtvej muž.“ Vystoupil a jde to Ajině vysvětlit sám.';
+      this.failReason = 'Pozdě. Zjebal: „Ajina už počítá rány. Jsem mrtvej muž.“ Vystoupil a jde to Ajině vysvětlit sám.';
       return 'fail';
     }
     this.lineAt -= dt;
@@ -207,7 +207,7 @@ export class ZjebalJob extends Job {
       nodes: {
         a0: {
           speaker: 'ajina',
-          text: 'Já jsem Ajina. Z eRka je to domů pět minut. Pěšky. Po čtyřech deset. Je skoro deset večer. Byl v eRku, že jo? Kolik toho měl?',
+          text: `Já jsem Ajina. Z eRka je to domů pět minut. Pěšky. Po čtyřech deset. ${ajinaClock(this.g.gangs.minute)} Byl v eRku, že jo? Kolik toho měl?`,
           options: [
             { text: 'Byl. Osm piv a dva fernety. Možná tři.', do: set('truth'), next: 'truth' },
             { text: 'Ale vůbec, pomáhal mi s autem. Je to zlatej chlap.', next: 'lie' },
@@ -217,11 +217,11 @@ export class ZjebalJob extends Job {
         truth: {
           speaker: 'ajina',
           text: 'OSM?! Mně říkal tři. TŘI! Zjebale, domů! … Díky, {jmeno}. Aspoň někdo je tady upřímnej. Na, za benzín.',
-          options: [end('Rádo se stalo.'), end('Dobrou noc.'), end('On za to nemůže, Prchard točí moc rychle.')],
+          options: [end('Rádo se stalo.'), end('Tak zatím.'), end('On za to nemůže, Prchard točí moc rychle.')],
         },
         lie: {
           speaker: 'ajina',
-          text: 'S autem. V deset večer. A proč z něj táhne jak z pivovaru?',
+          text: 'S autem. Jasně. A proč z něj táhne jak z pivovaru?',
           options: [
             { text: 'Autu teklo pivo z chladiče. Stará škodovka.', do: set('lie'), next: 'lie2' },
             { text: 'Dobře. Byl v eRku.', do: set('truthLate'), next: 'truth2' },
@@ -231,12 +231,12 @@ export class ZjebalJob extends Job {
         lie2: {
           speaker: 'ajina',
           text: 'Pivo z chladiče. To mi říkal i minulej tejden. Taky jsem mu nevěřila. *hodí po tobě bačkoru*',
-          options: [end('Au.'), end('To byla bačkora?'), end('Dobrou noc.')],
+          options: [end('Au.'), end('To byla bačkora?'), end('Tak zatím.')],
         },
         truth2: {
           speaker: 'ajina',
           text: 'No vidíš, že to jde. Zjebale, domů! A ty, {jmeno}, příště lži líp. Nebo vůbec.',
-          options: [end('Jasně.'), end('Dobrou noc.'), end('Promiň.')],
+          options: [end('Jasně.'), end('Tak zatím.'), end('Promiň.')],
         },
         silent: {
           speaker: 'ajina',
