@@ -98,8 +98,8 @@ Hlášky jsou návrhy, doladíme je při implementaci.
 
 ## Venku
 
-### Slečna Kobyla
-- **Kdo:** Místní na zastávce před eRkem, s ohonem jako kobyla. Vidí všechno, komentuje všechno. Na „paní“ je háklivá.
+### Renata (dřív Renata)
+- **Kdo:** Místní na zastávce před eRkem, s dlouhým ohonem. Vidí všechno, komentuje všechno. Na „paní“ je háklivá.
 - **Role:** První postava, kterou hráč potká po vystoupení z autobusu. Sarkasticky ho pošle do hospody.
 - **Hlášky:** „Vypadáš žíznivě. Nejbližší hospoda je eRko. Nejvzdálenější taky, jiná tu není.“ / „S takovým čírem tě do kostela nepustí. Do eRka jo, tam pustí i prase.“
 

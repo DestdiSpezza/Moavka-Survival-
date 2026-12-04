@@ -25,7 +25,7 @@ Playwright s Chromiem (v cloudovém prostředí je předinstalovaný). Skripty s
 
 ```bash
 npm run build
-node scripts/playtest/akt1-uvod.cjs     # nová hra, autobus, Kobyla, eRko, štamgasti, garáž
+node scripts/playtest/akt1-uvod.cjs     # nová hra, autobus, Renata, eRko, štamgasti, garáž
 node scripts/playtest/mise-p2.cjs       # Omyx (čaj), Zjebal (autopilot + Ajina), Denny, lešení
 node scripts/playtest/mise-p3.cjs       # kulečník, Kibi, flašky, jeřáb přes Raškovice
 node scripts/playtest/partaci.cjs       # parťáci, Denny sochař a pěsti, těžší start

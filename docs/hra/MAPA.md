@@ -10,7 +10,7 @@ generované údolí (`src/world/moravka.ts`).
 
 | Místo | Co tam je |
 |---|---|
-| Hospoda eRko | Křižovatka uprostřed; dveře dole. Vlevo parkoviště se stáními a traktorem s vlečkou (ADR-029). Zastávka se Slečnou Kobylou. |
+| Hospoda eRko | Křižovatka uprostřed; dveře dole. Vlevo parkoviště se stáními a traktorem s vlečkou (ADR-029). Zastávka se Renatou. |
 | Hasičská zbrojnice | U návsi, území Hasičů. |
 | Náves, obecní úřad | Úřad s parkovištěm a policejním autem. |
 | Vesta | Obchod pod pultem u úřadu (a cíl mise s jeřábem). |

@@ -401,7 +401,7 @@ function hair(p: Painter, cx: number, cy: number, look: HumanLook): void {
       p.px(cx - 1, cy - 1, shade(look.skin, 1.3));
       break;
     case 'ponytail':
-      // Vlasy sčesané dozadu a ohon (Slečna Kobyla).
+      // Vlasy sčesané dozadu a ohon (Renata).
       p.rect(cx - 2, cy - 2, 3, 5, c);
       p.rect(cx - 6, cy, 4, 1, c);
       p.px(cx - 7, cy, shade(c, 0.75));

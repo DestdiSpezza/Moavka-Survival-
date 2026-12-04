@@ -7,7 +7,7 @@ příběh a fáze v [PRIBEH.md](PRIBEH.md).
 
 | Mise | Co se děje | Kód |
 |---|---|---|
-| Příjezd | Autobus od Raškovic zastaví před eRkem, hráč vystoupí, Slečna Kobyla ho pošle do hospody. Jde přeskočit. | `scenes/Intro.ts` |
+| Příjezd | Autobus od Raškovic zastaví před eRkem, hráč vystoupí, Renata ho pošle do hospody. Jde přeskočit. | `scenes/Intro.ts` |
 | Do hospody | Ukazatel ke dveřím eRka; uvnitř Prchard a tři volby (s nikým / k baru za Plotkovou / ke štamgastům). | `scenes/Story.ts`, `story/dialogs.ts` |
 
 Po „Do hospody“ běží volná hra a mise od štamgastů. Hráč má najednou jen jednu; nabídku dá

@@ -39,7 +39,7 @@ export const ARG_LINES: Record<ArgId, string[]> = {
   diskretnost: [
     'Zabalím ti to do obalu od Kofoly. Fízl uvidí Kofolu.',
     'Předávka za kostelem. Farář tam nic neviděl od osmdesátýho devátýho.',
-    'Nikomu nic neřeknu. Ani Kobyle. A to je výkon.',
+    'Nikomu nic neřeknu. Ani Renatě. A to je výkon.',
   ],
   status: [
     'Dáš to na Insta a máš víc lajků než Vesta za nový auto.',
@@ -98,7 +98,7 @@ export const BUYERS: BuyerType[] = [
     hates: 'status',
     max: [230, 280],
     patience: 4,
-    refuse: ['Beru jen kvalitu. Byl jsem v Amsterdamu. Jednou. Na dva dny.', 'Hm. Vypadá to jak seno od Kobyly.'],
+    refuse: ['Beru jen kvalitu. Byl jsem v Amsterdamu. Jednou. Na dva dny.', 'Hm. Vypadá to jak seno. Počkej, ono to je seno.'],
     interested: 'No… ukaž. Hm. Hm. Odkud to je?',
     tactics: [
       'V Amsterdamu by za tohle dali {offer}. Eur. Teda korun.',
@@ -136,7 +136,7 @@ export const BUYERS: BuyerType[] = [
     hates: 'status',
     max: [210, 260],
     patience: 3,
-    refuse: ['Psst. Ne. Fízlové mají drony. I tady. Hlavně tady.', 'Kdo tě poslal? Kobyla? Já to věděl.'],
+    refuse: ['Psst. Ne. Fízlové mají drony. I tady. Hlavně tady.', 'Kdo tě poslal? Renata? Já to věděl.'],
     interested: 'Dobře. Ale rychle. A dívej se jinam. Kolik?',
     tactics: [
       'Vypadáš jak fízl v civilu. Takže sleva za riziko. {offer}.',

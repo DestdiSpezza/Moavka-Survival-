@@ -19,7 +19,7 @@ interface Folk {
 const TALK_RANGE = 22;
 
 /**
- * Postavy příběhu venku: Slečna Kobyla na zastávce před eRkem a Vysoký Denny
+ * Postavy příběhu venku: Renata na zastávce před eRkem a Vysoký Denny
  * před garáží (mimo 13–17 h, kdy sedí v eRku). Jméno nad hlavou svítí,
  * až ho hráč zná; do té doby „???“.
  */

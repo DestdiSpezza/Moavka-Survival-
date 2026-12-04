@@ -12,8 +12,8 @@ const LEAVE_SPEED = 70;
 /**
  * Úvodní scéna Aktu 1 (ADR-005): autobus přijede od Raškovic (levý horní roh),
  * projede křižovatkou a zastaví na zastávce před eRkem. Dveře se otevřou, hrdina
- * nebo hrdinka vystoupí, autobus odjede a Slečna Kobyla pošle nováčka do hospody.
- * Mezerník nebo Esc scénu přeskočí (rozhovor s Kobylou zůstane).
+ * nebo hrdinka vystoupí, autobus odjede a Renata pošle nováčka do hospody.
+ * Mezerník nebo Esc scénu přeskočí (rozhovor s Renatou zůstane).
  */
 export class Intro {
   private phase: Phase = 'drive';
@@ -145,7 +145,7 @@ export class Intro {
     this.talk();
   }
 
-  /** Slečna Kobyla se ozve a pošle nováčka do hospody. */
+  /** Renata se ozve a pošle nováčka do hospody. */
   private talk(): void {
     const g = this.game;
     this.phase = 'talk';

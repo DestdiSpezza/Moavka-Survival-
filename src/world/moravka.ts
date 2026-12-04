@@ -79,7 +79,7 @@ export interface MapSpots {
   dealer?: { x: number; y: number };
   /** Zastávka před hospodou: kde zastaví autobus (střed pruhu) a kudy jede (směr). */
   busStop?: { x: number; y: number; dx: number; dy: number };
-  /** Kde stojí Slečna Kobyla (u zastávky). */
+  /** Kde stojí Renata (u zastávky). */
   kobyla?: { x: number; y: number };
   /** Kde stojí Vysoký Denny, když je u garáže. */
   denny?: { x: number; y: number };

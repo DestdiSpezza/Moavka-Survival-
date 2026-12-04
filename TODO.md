@@ -16,7 +16,7 @@ U každé položky je důvod, proč teď ne, a co ji podmiňuje.
 - [ ] Vlečka s ničím nekoliduje (projede zdí); fyzika vlečky a padající náklad v ostrých zatáčkách.
 - [ ] Hospoda v Raškovicích otevírá interiér eRka (do Raškovic se zatím nedá, ADR-011).
 - [ ] Skloňování jména hrdiny v oslovení (5. pád). Teď se jméno v dialozích píše tak, jak ho hráč zadal (např. „Co to bude, Jarmila?“).
-- [ ] Rozhovor s Kobylou a Dennym venku má zatím jen pár vět; rozšířit, až bude jasné, co po hráči chtějí.
+- [ ] Rozhovor s Renatou a Dennym venku má zatím jen pár vět; rozšířit, až bude jasné, co po hráči chtějí.
 - [ ] Nové vozidlo náklaďák (pro Zjebala) a autobus jako běžné vozidlo s jízdním řádem.
 - [ ] Kulečník a šipky v eRku jako minihry (Metějka neumí kulečník).
 - [ ] Rvačky v hospodě (zatím se uvnitř nebojuje, ADR-004).

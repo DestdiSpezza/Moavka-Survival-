@@ -15,14 +15,14 @@ const DISCLAIMERS: Array<{ lines: Array<[string, number, string]>; ms: number; f
       ['Všechny hlasy jsou imitace.', 30, '#f2e9d0'],
       ['Všechna podobnost se skutečnými osobami,', 24, '#c8c0a8'],
       ['živými či zesnulými, je čistě náhodná.', 24, '#c8c0a8'],
-      ['Jestli se v někom poznáte, gratulujeme. Pivo neplatíme.', 20, '#8a8478'],
+      ['Jestli se v někom poznáte, gratulujeme.', 20, '#8a8478'],
     ],
     ms: 5200,
   },
   {
     lines: [
       ['Takže se neposerte.', 48, '#ffd23f'],
-      ['Bude to sranda. Aspoň pro někoho.', 24, '#f2e9d0'],
+      ['Bude to sranda. Aspoň pro nás.', 24, '#f2e9d0'],
     ],
     ms: 3600,
     finger: true,

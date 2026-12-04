@@ -27,7 +27,7 @@ texty seděly ke starým a prošly testy.
 - **Krátce.** Hospodská řeč, ne slohovka. Dvě až tři věty na uzel.
 - **Reálie, které hra používá:** eRko a Prchard, Lysá hora, přehrada Morávka, Frýdek,
   rivalita s Raškovicemi („Kdo nepřijde, je Raškovák“), Foop obchod, Kofola, slivovice,
-  fernet, hasičský bál a požární útok, kůrovec, divočáci, Kobyla, která všechno vidí,
+  fernet, hasičský bál a požární útok, kůrovec, divočáci, Renata, která všechno vidí,
   fízlové a jejich svačina.
 - **Hlas postav** (stručně; víc v docs/hra/POSTAVY.md):
   - Prchard: úsečně, ceny piva („Čtyřicet pět. Pro tebe padesát.“)
@@ -36,7 +36,7 @@ texty seděly ke starým a prošly testy.
   - Omyx: KŘIČÍ (části vět velkými písmeny), dealer s morálkou („jsem dealer, ne zrůda“)
   - Zjebal: „Hehe, dobrý, dobrý!“, žena Ajina, náklaďák
   - Metějka: pivo, kulečník, hádky; Vesta: prachy a chlubení; Kibi: ženské, „nejsem tu“
-  - Denny sochař: stovka, „umění“; Kobyla: sarkasmus, „SLEČNO!“; Ajina: výslech, pálka
+  - Denny sochař: stovka, „umění“; Renata: sarkasmus, „SLEČNO!“; Ajina: výslech, pálka
   - Omladina: zkratky generace Z (bruh, no cap, fr fr, yk, sus) míchané s beskydštinou
   - Hasiči: bál, výjezdy, pivo ve zbrojnici, Lakatoš a hadice
 

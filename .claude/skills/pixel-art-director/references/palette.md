@@ -33,7 +33,7 @@ Barva laku má i jméno pro svědky (`systems/witness.ts`, `ColorId`).
 | Omladina | fialová `#9a4ad0`, kšiltovka, pruhy na teplákovce |
 | Vesta | **červená mikina** `#c8302a` |
 | Ajina | růžový župan `#e07aa8`, natáčky |
-| Kobyla | fialová `#8a6a9a`, ohon `#7a4a22` |
+| Renata | fialová `#8a6a9a`, ohon `#7a4a22` |
 
 ## UI
 Nadpisy a cíle `#ffd23f` (žlutá), text `#f2e9d0` (krémová), varování `#d94040`, policie `#6a9aff`,

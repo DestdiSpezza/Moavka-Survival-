@@ -172,7 +172,7 @@ export class BurialJob extends Job {
       () => {
         this.corpse?.destroy();
         this.corpse = null;
-        this.doneText = 'Ta z Chaty aj z Ostravy: „Nikomu nic, jasný? Ani Kobyle. Hlavně ne Kobyle.“';
+        this.doneText = 'Ta z Chaty aj z Ostravy: „Nikomu nic, jasný? Ani Renatě. Hlavně ne Renatě.“';
         this.result = 'done';
       },
     );

@@ -68,7 +68,7 @@ Omyx je přes den u řeky a večer v eRku (ADR-010).
 - Na zastávce před eRkem přibude přístřešek a cedule (nová zastávka „Morávka, eRko“).
 
 ### 4. NPC na zastávce
-- Na zastávce stojí **Slečna Kobyla** (viz POSTAVY.md), otočí se a sarkasticky poradí, kde je hospoda. Bublina nad hlavou, pak dialogové okno se 3 odpověďmi.
+- Na zastávce stojí **Renata** (viz POSTAVY.md), otočí se a sarkasticky poradí, kde je hospoda. Bublina nad hlavou, pak dialogové okno se 3 odpověďmi.
 - Návrhy hlášek (vybereme jednu nebo se budou střídat):
   - „Vypadáš žíznivě. Nejbližší hospoda je eRko. Nejvzdálenější taky, jiná tu není.“
   - „S takovým čírem tě do kostela nepustí. Do eRka jo, tam pustí i prase.“
@@ -126,10 +126,10 @@ Plotková se představí („Plotková. Neříkej mi Plotičko, to smí jen Kibi
 
 ### Jak to dopadlo (P1 hotová)
 - Nová hra: volba hrdina / hrdinka, jméno (max. 14 znaků), telefon s příspěvkem `erko_moravka` o festivalu (`HeroScene`).
-- Úvod (`Intro`): autobus jede od Raškovic, zastaví před eRkem, otevře dveře, hráč vystoupí, autobus odjede. Během úvodu jsou černé pruhy, titulek „AKT 1: PŘÍJEZD“ a žádné HUD. Mezerník nebo Esc přeskočí na rozhovor se Slečnou Kobylou.
+- Úvod (`Intro`): autobus jede od Raškovic, zastaví před eRkem, otevře dveře, hráč vystoupí, autobus odjede. Během úvodu jsou černé pruhy, titulek „AKT 1: PŘÍJEZD“ a žádné HUD. Mezerník nebo Esc přeskočí na rozhovor se Renatou.
 - Mise „Do hospody“: ukazatel ke dveřím eRka, E vejde (`PubScene`). Při prvním vstupu Prchard nabídne 3 volby; splněním se mise uzavře a objeví se „Akt 1 pokračuje…“.
 - V eRku: Prchard za barem, Plotková chodí mezi barem a stoly, osm štamgastů na svých místech. Dokud hráč nepromluví s Prchardem, je festival a sedí tam všichni; pak platí rozvrh (Vysoký Denny 13–17, Omyx večer).
-- Venku stojí Slečna Kobyla u zastávky a Vysoký Denny před Autoúpravami Dan. Garáž = rozhovor (oprava nebo lak, výkup, nic).
+- Venku stojí Renata u zastávky a Vysoký Denny před Autoúpravami Dan. Garáž = rozhovor (oprava nebo lak, výkup, nic).
 - Texty, které oslovují hráče, mají mužský i ženský tvar (`{Ukradls|Ukradlas}`, `src/texts/gender.ts`), včetně policie, skupin, svědků a rádia.
 - Uložení verze 2 (hrdina, příběh, vztahy, koho hráč zná). Stará uložení se převedou: Akt 1 bez úvodu, rovnou mise do hospody, peníze a výbava zůstanou.
 - Testy: data dialogů (3 volby, odkazy, vždy aspoň jedna volba bez podmínky), rozvrh postav, akty, převod uložení, oba tvary všech textů. Hraním ověřeno v prohlížeči: celý průchod Aktem 1, garáž autem i pěšky, Vesta, pokračování ze starého uložení.

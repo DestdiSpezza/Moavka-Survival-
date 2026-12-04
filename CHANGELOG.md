@@ -5,7 +5,8 @@ Co přibylo, po fázích a dnech. Nejnovější nahoře. Podrobnosti v commitech
 ## 2026-12-04
 
 ### Sarkastičtější intro
-- Upozornění po logu s dovětky, nové titulky prologu, obrazovka hrdiny („Kdo dobrovolně jede…“), příspěvek z Instagramu a první hláška Kobyly.
+- Upozornění po logu s dovětky, nové titulky prologu, obrazovka hrdiny („Kdo dobrovolně jede…“), příspěvek z Instagramu a první hláška Renaty (dřív Slečna Kobyla): „Hele, další oběť!“
+- Slečna Kobyla se teď jmenuje Renata, v celé hře (ADR-038). Vtip „SLEČNO!“ zůstal, koňské narážky pryč.
 
 ## 2026-11-28
 

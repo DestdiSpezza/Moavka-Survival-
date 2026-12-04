@@ -56,7 +56,7 @@ v `src/scenes/`:
 - `Announcer` a `Speech`: obecní rozhlas, rádio, bubliny.
 - `Tutorial`: nápovědy.
 - `Story`: běh příběhu (akty a mise), dialogy, hospoda, mise od štamgastů (`job`), vlečka.
-- `Townsfolk`: postavy příběhu venku (Slečna Kobyla, Vysoký Denny, postavy misí).
+- `Townsfolk`: postavy příběhu venku (Renata, Vysoký Denny, postavy misí).
 - `Pals`: parťák (štamgast, který chodí s hráčem).
 - `Intro`: úvod s autobusem.
 

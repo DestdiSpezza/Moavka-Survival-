@@ -28,4 +28,4 @@ Lidi, co znají Beskydy, hospodu a vesnický humor. Hra je česky; tykání, hov
 ## Svět (zkráceně)
 - **Morávka:** eRko s parkovištěm, náves, hasičská zbrojnice, Vesta, Autoúpravy Dan, škola s oválem, kostel, stará pila, Omyx u řeky, přehrada, chata.
 - **Skupiny:** Hasiči, Štamgasti, Omladina (ADR-016, 017).
-- **Akt 1 (Příjezd):** autobus, Slečna Kobyla, eRko, osm misí od štamgastů. Konec aktu čeká na zadání autora.
+- **Akt 1 (Příjezd):** autobus, Renata, eRko, osm misí od štamgastů. Konec aktu čeká na zadání autora.

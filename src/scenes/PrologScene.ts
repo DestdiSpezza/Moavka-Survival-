@@ -12,11 +12,11 @@ interface Shot {
 }
 
 const SHOTS: Shot[] = [
-  { x: 688, y: 300, zoom: 1.7, text: 'Morávka. 450 metrů nad mořem. Signál u kostela, rozum nikde.' },
-  { x: 190, y: 330, zoom: 1.6, text: 'Hospoda eRko. Nejlepší hospoda v obci. A taky nejhorší, jiná tu není.' },
-  { x: 640, y: 590, zoom: 1.7, text: 'Omladina. Budoucnost Beskyd. Beskydy doufají, že se to ještě vyvrbí.' },
-  { x: 1150, y: 470, zoom: 1.6, text: 'Hasiči Morávka. Uhasí cokoli. Kromě žízně.' },
-  { x: 900, y: 200, zoom: 1.8, text: 'Přehrada. Pitná voda pro půl kraje. Hasiči z ní tahají jen ty, co se vynořili.' },
+  { x: 688, y: 300, zoom: 1.7, text: 'Morávka. 450 metrů nad mořem bez promilového limitu.' },
+  { x: 190, y: 330, zoom: 1.6, text: 'Hospoda eRko, světlé zítřky.' },
+  { x: 640, y: 590, zoom: 1.7, text: 'Omladina. Budoucnost Beskyd. Beskydy už přestaly doufat…' },
+  { x: 1150, y: 470, zoom: 1.6, text: 'Hasiči Morávka. Uhasí téměř cokoli. Kromě žízně.' },
+  { x: 900, y: 200, zoom: 1.8, text: 'Přehrada. Pitná voda pro půl kraje. Hasiči z ní tahají jen sudy.' },
   { x: 688, y: 384, zoom: 1, text: 'A pak na Instagramu vyskočila akce: SUPER FESTIVAL V ERKU. Co by se mohlo pokazit?' },
 ];
 const SHOT_MS = 3400;

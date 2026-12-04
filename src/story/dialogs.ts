@@ -31,9 +31,9 @@ export const DIALOGS: Record<string, Dialog> = {
       },
       k2: {
         speaker: 'kobyla',
-        text: 'SLEČNO! Slečna Kobyla. Paní je moje máma a ta už je na hřbitově. Dobrou žízeň.',
+        text: 'SLEČNO! Slečna Renata. Paní je moje máma a ta už je na hřbitově. Dobrou žízeň.',
         enter: (c) => c.know('kobyla'),
-        options: [end('Pardon, slečno.'), { text: 'Kobyla? Fakt?', next: 'k5' }, end('Jdu do eRka.')],
+        options: [end('Pardon, slečno.'), { text: 'Renata? Jako fakt?', next: 'k5' }, end('Jdu do eRka.')],
       },
       k3: {
         speaker: 'kobyla',
@@ -47,8 +47,8 @@ export const DIALOGS: Record<string, Dialog> = {
       },
       k5: {
         speaker: 'kobyla',
-        text: 'Kobyla. Po tátovi. Ohon mám po mámě. Ještě nějakej dotaz, {hříbě|klisničko}?',
-        options: [end('Ne, díky.'), end('Hříbě?!'), end('Jdu radši do hospody.')],
+        text: 'Renata. Po babičce. Ta taky všechno viděla a všechno řekla. Ještě nějakej dotaz, {mladej|mladá}?',
+        options: [end('Ne, díky.'), end('{Mladej|Mladá}?! Díky.'), end('Jdu radši do hospody.')],
       },
     },
   },

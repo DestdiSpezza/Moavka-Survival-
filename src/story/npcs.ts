@@ -15,7 +15,7 @@ export interface NpcDef {
 }
 
 export const NPCS: Record<NpcId, NpcDef> = {
-  kobyla: { id: 'kobyla', name: 'Slečna Kobyla', css: '#d8a0e0', sprite: 'npc-kobyla' },
+  kobyla: { id: 'kobyla', name: 'Renata', css: '#d8a0e0', sprite: 'npc-kobyla' },
   prchard: { id: 'prchard', name: 'Prchard', css: '#ffd23f', sprite: 'npc-prchard' },
   plotkova: { id: 'plotkova', name: 'Plotková', css: '#ff8a9a', sprite: 'npc-plotkova' },
   vesta: { id: 'vesta', name: 'Vesta', css: '#ff7a6a', sprite: 'npc-vesta' },
