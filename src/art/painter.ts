@@ -65,6 +65,28 @@ export class Painter {
     d[i + 3] = Math.min(255, d[i + 3] + a * 255);
   }
 
+  /**
+   * Obrys kolem neprůhledných pixelů (ADR-040): průhledné nebo poloprůhledné pixely (stín)
+   * vedle plného pixelu dostanou jeho ztmavenou barvu. Postava se pak čte i na pestré zemi.
+   */
+  outline(x0: number, y0: number, w: number, h: number, dark = 0.32): void {
+    const d = this.data;
+    const solid = (x: number, y: number) => x >= x0 && y >= y0 && x < x0 + w && y < y0 + h && d[(y * this.w + x) * 4 + 3] === 255;
+    const marks: Array<[number, number, number]> = [];
+    for (let y = y0; y < y0 + h; y++) {
+      for (let x = x0; x < x0 + w; x++) {
+        if (solid(x, y)) continue;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          if (!solid(x + dx, y + dy)) continue;
+          const i = ((y + dy) * this.w + x + dx) * 4;
+          marks.push([x, y, (Math.round(d[i] * dark) << 16) | (Math.round(d[i + 1] * dark) << 8) | Math.round(d[i + 2] * dark)]);
+          break;
+        }
+      }
+    }
+    for (const [x, y, c] of marks) this.px(x, y, c);
+  }
+
   /** Vymaže pixel na průhledný (voda pod ním je vidět z animované vrstvy). */
   clear(x: number, y: number, w: number, h: number): void {
     for (let j = Math.max(0, y); j < Math.min(this.h, y + h); j++) {

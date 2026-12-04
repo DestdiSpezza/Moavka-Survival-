@@ -462,7 +462,10 @@ function tool(p: Painter, x: number, y: number, t: Tool): void {
 
 function sheet(look: HumanLook): Painter {
   const p = new Painter(FW * 3, FH, createRng(9));
-  for (let f = 0; f < 3; f++) human(p, f * FW, look, f);
+  for (let f = 0; f < 3; f++) {
+    human(p, f * FW, look, f);
+    p.outline(f * FW, 0, FW, FH);
+  }
   return p;
 }
 
@@ -556,6 +559,7 @@ export function generateHumanSprites(scene: Phaser.Scene): void {
     boar.px(cx + 5, 10, 0x1a1410);
     boar.px(cx - 7, 8, 0x3a2a1e);
   }
+  for (let f = 0; f < 3; f++) boar.outline(f * FW, 0, FW, FH);
   add(scene, 'boar', boar, { w: FW, n: 3 });
   const deadBoar = new Painter(FW, FH, createRng(14));
   deadBoar.ellipse(10, 9, 9, 5, 0x6a0a0a, 0.7);

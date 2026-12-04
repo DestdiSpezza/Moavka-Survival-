@@ -12,7 +12,7 @@
 - Po všech osmi misích se ukáže „Akt 1 pokračuje…“: **konec Aktu 1 a přechod do Aktu 2 čeká na zadání příběhu.**
 - **Omladina** má čtyři vlastní mise (ADR-037): Nafta, Karel, Pohřeb v lese, Babeta; Karel je zbraň.
 - Hra jde hrát na počítači i na mobilu (na šířku).
-- **Grafika:** krok 1 (atmosféra, ADR-039) a krok 2 (svět kódem: budovy, stromy, terén, eRko, ADR-040) hotové. Čekají postavy (větší a detailnější) a případně krok 3 (hotové obrázky).
+- **Grafika:** krok 1 (atmosféra, ADR-039) a krok 2 (svět kódem: budovy, stromy, terén, eRko, ADR-040) hotové. Postavy mají obrys (větší jsou díky kameře). Další možný krok 3: hotové obrázky místo kreslení kódem.
 
 ## Fáze
 

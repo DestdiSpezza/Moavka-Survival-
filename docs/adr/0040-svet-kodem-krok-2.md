@@ -10,4 +10,5 @@
   - **Terén:** velké plochy světlejší a tmavší trávy, místy suchá; v lese tmavá místa a mech (hladký šum `vnoise`).
   - **Noc:** okna vrhají světlo na zem před domem.
   - **eRko uvnitř:** přítmí, teplé lampy nad stoly, kulečníkem a barem (občas bliknou), jukebox mění barvy, prach ve světle a kouř nad stoly. Bez vinětace: postFX na kameře dělá okraje průhledné a prosvítala by hra venku.
-- **Důsledky:** Playtest `scripts/playtest/galerie.cjs [složka]` fotí budovy a les bez HUDu (porovnání před a po). Postavy zatím beze změny.
+  - **Postavy:** zůstávají v rámečku 16 px (fyzika a kolize beze změny), větší jsou díky bližší kameře (ADR-039). Nově mají tmavý obrys ze ztmavené barvy sousedního pixelu (`Painter.outline`), ať se čtou na trávě, asfaltu i v hospodě. Divočák taky.
+- **Důsledky:** Playtest `scripts/playtest/galerie.cjs [složka]` fotí budovy a les bez HUDu (porovnání před a po). Nové postavy dostanou obrys samy (kreslí se přes `sheet`).

@@ -10,6 +10,7 @@ Co přibylo, po fázích a dnech. Nejnovější nahoře. Podrobnosti v commitech
 - Objemnější smrky a listnáče, pestřejší tráva a les.
 - V noci svítí okna na zem, lucerny u eRka a maják hasičů.
 - eRko uvnitř: teplé lampy, jukebox, kouř a prach ve světle.
+- Postavy a divočáci mají tmavý obrys, líp se čtou.
 
 ### Grafika, krok 1: atmosféra (ADR-039)
 - Bližší kamera (postavy větší), za jízdy se oddálí víc.
