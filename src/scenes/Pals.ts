@@ -11,12 +11,12 @@ export const PAL_IDS: PalId[] = ['metejka', 'plotkova', 'kibi', 'vesta', 'omyx',
 
 /** Co parťák umí a co otravuje (krátce, ukáže se při odchodu z eRka). */
 export const PAL_INFO: Record<PalId, { plus: string; minus: string }> = {
-  metejka: { plus: 'Fízlové se ti vyhnou (nikdo nechce mít s Metějkou nic společného).', minus: 'Každou chvíli chce pivo z tvých. Když nemáš, odejde naštvaný.' },
-  plotkova: { plus: 'Ukazuje cestu: každou chvíli řekne, kterým směrem je cíl mise.', minus: 'Chce panáky. Šedesát korun, pořád dokola.' },
+  metejka: { plus: 'Fízlové se ti vyhnou (nikdo nechce mít s Metějkou nic společného).', minus: 'Každou chvíli chce pivo. Z tvých. Když nemáš, odejde naštvanej.' },
+  plotkova: { plus: 'Ukazuje cestu: každou chvíli řekne, kterým směrem je cíl mise.', minus: 'Chce panáky. Šedesát korun. Pořád dokola.' },
   kibi: { plus: 'Pere se za tebe s každým, kdo tě napadne.', minus: 'Chodí za ním ženský. Naštvaný. A facky dostáváš ty.' },
-  vesta: { plus: 'Pomůže vždycky: lékárnička, když ti je zle, a zaplatí pokutu.', minus: 'Blbý kecy do očí. Lidi se naštvou, skupiny tě mají míň rády.' },
+  vesta: { plus: 'Pomůže vždycky: lékárnička, když ti je zle, a zaplatí pokutu.', minus: 'Blbý kecy do očí. Lidi se naštvou a skupiny tě maj míň rády.' },
   omyx: { plus: 'Při handlování ti pošeptá, na co kupec slyší.', minus: 'Furt mluvíš o hulení. A chodíš pomaleji.' },
-  zjebal: { plus: 'Těžké stroje (traktor, dodávka) „zná majitele“: krádež se nehlásí.', minus: 'Ve deset musí domů. Ajina.' },
+  zjebal: { plus: 'Těžké stroje (traktor, dodávka) „zná majitele“: krádež se nehlásí.', minus: 'V deset musí domů. Ajina.' },
   dennyVysoky: { plus: 'Za jízdy ti opravuje auto.', minus: 'Moc neporadí: úkol mise ukazuje jen „Hm.“' },
   dennySochar: { plus: 'Jde se ho zbavit: pár ran pěstí a odejde.', minus: 'Pořád si půjčuje. Stovku. Pořád.' },
 };
@@ -131,7 +131,7 @@ export class Pals {
     const now = g.time.now / 1000;
     if (now - this.shieldToastAt > 20) {
       this.shieldToastAt = now;
-      g.toast('Fízl uviděl Metějku a radši odjel na svačinu.');
+      g.toast('Fízl uviděl Metějku a radši jel na svačinu.');
     }
     return true;
   }
@@ -246,10 +246,10 @@ export class Pals {
         if (pl.health < 35 && now - this.helpAt > 90) {
           this.helpAt = now;
           pl.health = Math.min(100, pl.health + 45);
-          this.say('Na, lékárnička. Ať tu neumřeš, to by se špatně fotilo.');
+          this.say('Na, lékárnička. Ať tu neumřeš, to by se blbě fotilo.');
         } else if (every(40)) {
           const victim = g.combat.peds.find((p) => p.alive && p !== this.ped && p.role !== 'cop' && Phaser.Math.Distance.Between(p.x, p.y, pl.x, pl.y) < 120);
-          this.say(['Tobě to sako sluší. Teda slušelo. V devadesátkách.', 'Hezký auto. Na Raškovice.', 'Já bych to koupil, ale nechci, aby ses {cítil chudej|cítila chudá}.'][Math.floor(g.random() * 3)]);
+          this.say(['Tobě to sako sluší. Teda slušelo. V devadesátkách.', 'Hezký auto. Na Raškovice dobrý.', 'Já bych to koupil, ale nechci, aby ses {cítil chudej|cítila chudá}.'][Math.floor(g.random() * 3)]);
           if (victim?.group) g.gangs.mission(victim.group, 'hurtMember');
         }
         break;

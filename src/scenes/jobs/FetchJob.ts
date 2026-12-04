@@ -107,7 +107,7 @@ export class NaftaJob extends FetchJob {
       nodes: {
         b: {
           speaker: 'narrator',
-          text: 'Pumpař kouká do telefonu. „Nafta? Kanystr je za pět stovek, i s naftou. Bez nafty taky za pět, kanystr je drahej.“',
+          text: 'Pumpař kouká do mobilu. „Nafta? Kanystr je za pět stovek, i s naftou. Bez nafty taky za pět. Kanystr je drahej.“',
           options: [this.buyOption('Beru.'), end('To je zlodějna.'), end('Ještě se vrátím.')],
         },
       },
@@ -141,12 +141,12 @@ export class NaftaJob extends FetchJob {
         [2600, glug],
         [900, () => say('Hele, ty prachy… Mám je na Revolutu. Teda měl jsem. Teda máma.')],
         [2700, glug],
-        [900, () => say('Karta mi nejde, protože jsem ji dal do pračky. Spolu s výplatou.')],
-        [2700, () => say('Ok ok, máma mi poslala pětistovku a padesát. To je tvoje. Zbytek ti dlužím v aurách.')],
+        [900, () => say('Karta mi nejde. Dal jsem ji do pračky. I s výplatou.')],
+        [2700, () => say('Ok ok, máma poslala pět stovek a padesát. To je tvoje. Zbytek ti dlužím v aurách.')],
       ],
       () => {
         can.destroy();
-        this.doneText = 'Přčka: „BMW jede na naftu a na vibe. Na tvoji naftu. Vibe je můj.“';
+        this.doneText = 'Přčka: „BMW jede na naftu a na vibe. Nafta je tvoje. Vibe je můj.“';
         this.result = 'done';
       },
     );
@@ -178,7 +178,7 @@ export class BabetaJob extends FetchJob {
         b: {
           speaker: 'narrator',
           text: 'Mechanik z Raškovic vytáhne z bedny karburátor. „Na babetu? Poslední kus. Říkám to každýmu. Tři stovky.“',
-          options: [this.buyOption('Beru.'), end('Za tři stovky? Je to šrot.'), end('Rozmyslím si to.')],
+          options: [this.buyOption('Beru.'), end('Za tři stovky? Vždyť je to šrot.'), end('Rozmyslím si to.')],
         },
       },
     };
@@ -207,7 +207,7 @@ export class BabetaJob extends FetchJob {
     const say = (t: string) => mv && g.speech.say(mv, t, OMLADINA_FRAME, 2400);
     this.cutscene(
       [
-        [300, () => say('Ok, tohle sem a tohle… taky sem. Zbylo mi šroubek. To je normální.')],
+        [300, () => say('Ok, tohle sem a tohle… taky sem. Zbyl mi šroubek. To je normální.')],
         [2400, () => bab && (g.tweens.add({ targets: bab, x: bab.x + 1, duration: 60, yoyo: true, repeat: 8 }), g.floatText(bab.x, bab.y - 8, 'PRR PRR PRRRR', '#e8e8e8', 1400))],
         [1600, () => say('Jede! Main character energy! Vesta zezelená. Teda zčervená. Má mikinu.')],
       ],

@@ -50,7 +50,7 @@ export class DennyJob extends Job {
     const now = g.time.now / 1000;
     const denny = g.townsfolk.denny;
     if (!denny || !denny.visible) {
-      if (now - this.complainedAt > 8) g.toast(g.story.festival ? 'Zavřeno. Vysoký Denny je na festivalu v eRku.' : 'Zavřeno. Vysoký Denny je v eRku (13–17). Počkej.');
+      if (now - this.complainedAt > 8) g.toast(g.story.festival ? 'Zavřeno. Vysoký Denny je na festivalu v eRku. Hm.' : 'Zavřeno. Vysoký Denny je v eRku (13–17). Počkej.');
       this.complainedAt = now;
       return 'run';
     }
@@ -58,8 +58,8 @@ export class DennyJob extends Job {
     if (verdict !== 'ok') {
       if (now - this.complainedAt > 5) {
         const say: Record<string, string> = {
-          police: 'Hm. Policejní ne. To se nedá přelakovat. Teda dá, ale nechci.',
-          wanted: 'Hm. Fízlové. Zmiz a vrať se bez nich.',
+          police: 'Hm. Policejní ne. To se nedá přelakovat. Teda dá. Nechci.',
+          wanted: 'Hm. Fízlové. Zmiz. Vrať se bez nich.',
           damaged: `Hm. Nabouraný. Takový nechci. (${Math.round((v.hp / v.spec.maxHp) * 100)} %, chci aspoň 90.)`,
         };
         g.speech.say(denny, say[verdict], 0x2a4a6a, 2600);

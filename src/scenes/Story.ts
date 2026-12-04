@@ -287,7 +287,7 @@ export class Story {
     const done = missionOf(this.state.mission);
     this.state.mission = nextMission(this.state.mission);
     if (done && !this.state.mission) {
-      this.announce(`AKT ${this.state.act} POKRAČUJE…`, 'Festival v eRku jede naplno. Štamgasti mají pro tebe práci.');
+      this.announce(`AKT ${this.state.act} POKRAČUJE…`, 'Festival v eRku jede naplno. Štamgasti pro tebe maj práci.');
       Sound.jingle(true);
     }
     this.startMission();
@@ -374,7 +374,7 @@ export class Story {
 
   /** Hráč to vzdal v rozhovoru s tím, kdo misi dal. */
   abandonJob(): void {
-    this.finishJob(false, 'Vzdáno. Štamgasti si to budou pamatovat. Do zítřka, pak zapomenou.');
+    this.finishJob(false, 'Vzdáno. Štamgasti si to budou pamatovat. Do zítřka.');
   }
 
   update(dt: number): void {

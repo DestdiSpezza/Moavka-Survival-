@@ -4,6 +4,11 @@ Co přibylo, po fázích a dnech. Nejnovější nahoře. Podrobnosti v commitech
 
 ## 2026-12-04
 
+### Přepis dialogů
+- Všechny dialogy, nabídky misí, hlášky skupin, kupci, parťáci, rozhlas a vysílačka přepsané hovorověji a kratší, s pointou na konci.
+- Každá postava si drží svůj hlas (Omyx křičí, Denny „Hm.“, Natala ostravsky, Zjebal „hehe“, Omladina slang).
+- Rozhlas: místo „Hospody U Kapra“ hledá brigádníka eRko.
+
 ### Grafika, krok 2: přemalovaný svět (ADR-040)
 - Střechy s taškami, valby, komíny, solární panely a satelity; průčelí s okny, okenicemi a truhlíky.
 - Hasičárna s věží a majákem, hospoda s lucernami.

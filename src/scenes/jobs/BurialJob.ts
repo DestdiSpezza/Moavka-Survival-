@@ -100,13 +100,13 @@ export class BurialJob extends Job {
     if (this.phase !== 'drive' || !this.carrier) return this.result;
     const v = this.carrier;
     if (v.wrecked) {
-      this.failReason = 'Auto s mrtvolou je na šrot. Ta z Chaty: „Teď jsou mrtvoly dvě. Teda jedna a půl.“';
+      this.failReason = 'Auto s mrtvolou je na šrot. Ta z Chaty: „No super. Teď sú mrtvoly dvě. Teda jedna a půl.“';
       return 'fail';
     }
     if (g.driving !== v || Phaser.Math.Distance.Between(v.x, v.y, this.grave.x, this.grave.y) > 70 || Math.abs(v.speed) > 20) return 'run';
     if (g.police.wanted.level > 0) {
       const now = g.time.now / 1000;
-      if (now - this.warnedAt > 6) g.toast('Ta z Chaty: „S fízlama za prdelí? Denny před publikem nekope.“');
+      if (now - this.warnedAt > 6) g.toast('Ta z Chaty: „S fízlama za prdelí? Denny před publikem nekope, šak víš.“');
       this.warnedAt = now;
       return 'run';
     }

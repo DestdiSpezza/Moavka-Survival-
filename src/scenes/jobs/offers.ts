@@ -22,23 +22,23 @@ export function jobOfferDialog(story: Story, id: JobId, base: string): Dialog {
         nodes: {
           o0: {
             speaker: 'omyx',
-            text: 'Hele, {jmeno}. MÁM PRO TEBE KŠEFT! Beskydskej čaj. Se slevou. Tři gramy za čtyři stovky padesát, normálně je to dvě stovky gram. Prodáš to Omladině za plnou a rozdíl je tvůj. Jednoduchý jak Metějka.',
+            text: 'Hele, {jmeno}. MÁM PRO TEBE KŠEFT! Beskydskej čaj, se slevou. Tři gramy za čtyři stovky padesát, normálně je to dvě stovky gram. Prodáš to Omladině za plnou a rozdíl je tvůj. JEDNODUCHÝ jak Metějka.',
             enter: (c) => c.know('omyx'),
             options: [take('Beru.'), { text: 'Proč to neprodáš sám?', next: 'o1' }, chat],
           },
           o1: {
             speaker: 'omyx',
-            text: 'Omladina mi nevěří. Prej jsem boomer. JÁ! Je mi třicet osm. A všichni maj občanku, žádný děcka, to si hlídám. Jsem dealer, ne zrůda.',
+            text: 'Omladina mi nevěří. Prej jsem boomer. JÁ! Je mi třicet osm. A všichni maj občanku, žádný děcka, to si hlídám. Jsem dealer, NE ZRŮDA.',
             options: [take('Tak jo, beru.'), { text: 'Jak se jim to prodává?', next: 'o2' }, end('Teď ne.')],
           },
           o2: {
             speaker: 'omyx',
-            text: 'Vem čaj do ruky (šestka nebo Q) a nabídni ho, jako bys někoho praštil{|a}. Jen nepraštíš. Nejdřív nechtěj, pak možná, pak handluj. Každej má slabinu: lajky, původ, strach, že to dojde. Pod dvě stovky neprodávej, to bych plakal.',
+            text: 'Vem čaj do ruky (šestka nebo Q) a nabídni ho, jako bys někoho praštil{|a}. Jen NEPRAŠTÍŠ. Nejdřív nechtěj, pak možná, pak handluj. Každej má slabinu: lajky, původ, strach, že to dojde. Pod dvě stovky NE, to bych brečel.',
             options: [take('Beru.'), end('Ještě si to rozmyslím.'), chat],
           },
           ok: {
             speaker: 'omyx',
-            text: 'Tady máš, tři gramy. Omladina se drží u hřiště za školou. A kdyby se ptali fízlové, je to heřmánek.',
+            text: 'Tady, tři gramy. Omladina se drží u hřiště za školou. A kdyby se ptali fízlové, je to HEŘMÁNEK.',
             options: [end('Heřmánek. Jasně.'), end('Za školou. Jasně.'), end('Kdo je Heřmánek?')],
           },
         },
@@ -52,23 +52,23 @@ export function jobOfferDialog(story: Story, id: JobId, base: string): Dialog {
         nodes: {
           z0: {
             speaker: 'zjebal',
-            text: 'Hehe, {jmeno}! Hele… kolik je hodin? Ajina mě zabije. V deset mám bejt doma a jsem tady od čtyř. Hodíš mě domů? Autem. Pěšky to nedám, nohy mi jdou každá jinam.',
+            text: 'Hehe, {jmeno}! Hele… kolik je? Ajina mě zabije. V deset mám bejt doma a jsem tady od čtyř. Hodíš mě domů? Autem. Pěšky to nedám, nohy mi jdou každá jinam.',
             enter: (c) => c.know('zjebal'),
             options: [take('Hodím tě. Kde bydlíš?'), { text: 'Proč nejedeš sám? Prej umíš řídit náklaďák.', next: 'z1' }, chat],
           },
           z1: {
             speaker: 'zjebal',
-            text: 'Náklaďák jo. Ale po osmi pivech vidím dva náklaďáky a nevím, do kterýho nasednout. Hehe. Dobrý, dobrý.',
+            text: 'Náklaďák jo. Ale po osmi pivech vidím dva a nevím, do kterýho si sednout. Hehe. Dobrý, dobrý.',
             options: [take('Tak jo, hodím tě.'), { text: 'Kdo je Ajina?', next: 'z2' }, end('Teď ne.')],
           },
           z2: {
             speaker: 'zjebal',
-            text: 'Moje žena. Hodná. Fakt. Jen má u dveří baseballku. Na zloděje. A na mě.',
+            text: 'Moje žena. Hodná. Fakt. Jen má u dveří baseballku. Na zloděje. A na mě. Hehe.',
             options: [take('Hodím tě.'), end('To radši ne.'), chat],
           },
           ok: {
             speaker: 'zjebal',
-            text: 'Hehe, dobrý! Počkám venku před eRkem, přistav auto. Normální auto, na skútr si nesednu, mám devadesát kilo a osm piv. A jeď rychle, Ajina počítá minuty.',
+            text: 'Hehe, dobrý! Počkám venku před eRkem, přistav auto. Normální auto, na skútr si nesednu, mám devadesát kilo a osm piv. A šlápni na to, Ajina počítá minuty.',
             options: [end('Jasně.'), end('Normální auto. Rozumím.'), end('Hehe, dobrý.')],
           },
         },
@@ -88,7 +88,7 @@ export function jobOfferDialog(story: Story, id: JobId, base: string): Dialog {
           },
           d1: {
             speaker: 'dennyVysoky',
-            text: 'Hm. Jakýkoli. Jen ne policejní. Nenabouraný. A ať za tebou nejede nikdo s modrým světlem. Šest stovek.',
+            text: 'Hm. Jakýkoli. Ne policejní. Ne rozbitý. A ať za tebou nejede modrý světlo. Šest stovek.',
             options: [take('Seženu.'), { text: 'Proč nekradeš sám?', next: 'd2' }, end('Teď ne.')],
           },
           d2: {
@@ -98,7 +98,7 @@ export function jobOfferDialog(story: Story, id: JobId, base: string): Dialog {
           },
           ok: {
             speaker: 'dennyVysoky',
-            text: 'Hm. Přijeď před garáž. Otevřu.',
+            text: 'Hm. Před garáž. Otevřu.',
             options: [end('Hm.'), end('Jasně.'), end('Hm hm.')],
           },
         },
@@ -112,23 +112,23 @@ export function jobOfferDialog(story: Story, id: JobId, base: string): Dialog {
         nodes: {
           s0: {
             speaker: 'dennySochar',
-            text: 'Hele… nemáš… ne, počkej, tentokrát nechci prachy. Teda chci, ale jinak. U kostela zůstalo lešení po opravě věže. Farář řekl, že si ho můžu vzít, když si ho odvezu. Do ateliéru na starý pile.',
+            text: 'Hele… nemáš… ne, počkej, tentokrát nechci prachy. Teda chci, ale jinak. U kostela zůstalo lešení po opravě věže. Farář říkal, že si ho můžu vzít, když si ho odvezu. Do ateliéru na starý pile.',
             enter: (c) => c.know('dennySochar'),
-            options: [{ text: 'Čím to mám vozit?', next: 's1' }, take('Odvezu.'), chat],
+            options: [{ text: 'A čím to mám vozit?', next: 's1' }, take('Odvezu.'), chat],
           },
           s1: {
             speaker: 'dennySochar',
-            text: 'Traktorem. Stojí před eRkem i s vlečkou. Zjebal říkal, že ti klíčky dá, žes ho odvezl{|a} domů. Teda Ajina říkala. Teda křičela.',
+            text: 'Traktorem. Stojí před eRkem i s vlečkou. Zjebal říkal, že ti klíčky dá, žes ho odvezl{|a} domů. Teda Ajina říkala. Teda řvala.',
             options: [take('Odvezu.'), { text: 'Co z toho budu mít?', next: 's2' }, end('Teď ne.')],
           },
           s2: {
             speaker: 'dennySochar',
-            text: 'Farář mi dal na odvoz pět stovek. Půlku máš ty. Druhou půlku jsem už… investoval. Do umění. V eRku.',
+            text: 'Farář mi dal na odvoz pět stovek. Půlka je tvoje. Druhou půlku jsem už… investoval. Do umění. V eRku.',
             options: [take('Tak jo.'), end('Teď ne.'), chat],
           },
           ok: {
             speaker: 'dennySochar',
-            text: 'Paráda. Počkám na tebe v ateliéru. Teda na pile. Teda pod tou částí střechy, kde neteče.',
+            text: 'Paráda. Čekám v ateliéru. Teda na pile. Teda pod tím kusem střechy, kde neteče.',
             options: [end('Jasně.'), end('Na pile.'), end('Kde neteče. Jasně.')],
           },
         },
@@ -142,7 +142,7 @@ export function jobOfferDialog(story: Story, id: JobId, base: string): Dialog {
         nodes: {
           m0: {
             speaker: 'metejka',
-            text: 'Ty! Hasič Pepa mě vyzval na kulečník. O pětistovku. Já vyhraju, jasně. Kulečník je o hlavě. Ale kdyby… kdyby náhodou… pomůžeš mi? Nenápadně.',
+            text: 'Ty! Hasič Pepa mě vyzval na kulečník. O pětistovku. Vyhraju, jasně. Kulečník je o hlavě. Ale kdyby… kdyby náhodou… pomůžeš mi? Nenápadně.',
             enter: (c) => c.know('metejka'),
             options: [take('Pomůžu. Nenápadně.'), { text: 'Ty přece vždycky vyhráváš.', next: 'm1' }, chat],
           },
@@ -162,18 +162,18 @@ export function jobOfferDialog(story: Story, id: JobId, base: string): Dialog {
         nodes: {
           v0: {
             speaker: 'vesta',
-            text: 'Hele, potřebuju jeřáb. Stojí na stavbě v Raškovicích, nikdo ho nehlídá, protože v Raškovicích nikdo nic nehlídá. Dovez ho k mýmu domu. Bez fízlů. Sedm stovek.',
+            text: 'Hele, potřebuju jeřáb. Stojí na stavbě v Raškovicích a nikdo ho nehlídá. Tam nikdo nic nehlídá. Dovez ho k mýmu baráku. Bez fízlů. Sedm stovek.',
             enter: (c) => c.know('vesta'),
             options: [take('Dovezu.'), { text: 'Na co ti je jeřáb?', next: 'v1' }, chat],
           },
           v1: {
             speaker: 'vesta',
-            text: 'Na bazén. Na střechu. Na to, aby sousedi viděli, že mám jeřáb. Já bych ho koupil, ale to by nebyla zábava.',
+            text: 'Na bazén. Na střechu. Hlavně aby sousedi viděli, že mám jeřáb. Koupit bych ho mohl, ale to by nebyla sranda.',
             options: [take('Tak jo.'), end('Teď ne.'), chat],
           },
           ok: {
             speaker: 'vesta',
-            text: 'Výjezd na Raškovice je vlevo nahoře. Budu ti volat, jak to děláš špatně. Neboj, to je služba zdarma.',
+            text: 'Výjezd na Raškovice je vlevo nahoře. Budu ti volat, co děláš blbě. Neboj, to máš zdarma.',
             options: [end('Nevolej.'), end('Jasně.'), end('Pěkná mikina, mimochodem.')],
           },
         },
@@ -187,18 +187,18 @@ export function jobOfferDialog(story: Story, id: JobId, base: string): Dialog {
         nodes: {
           k0: {
             speaker: 'kibi',
-            text: 'Psst. {jmeno}. Venku jsou tři. Zuzka, Monika a Jarka. Hledají mě. Všechny tři. Najednou. Někdo jim to řekl. Odveď je od eRka, než mě najdou.',
+            text: 'Psst. {jmeno}. Venku jsou tři. Zuzka, Monika a Jarka. Hledaj mě. Všechny tři. Najednou. Někdo jim to vykecal. Odveď je od eRka, než mě najdou.',
             enter: (c) => c.know('kibi'),
-            options: [take('Odvedu je.'), { text: 'Co jsi jim provedl?', next: 'k1' }, chat],
+            options: [take('Odvedu je.'), { text: 'Cos jim provedl?', next: 'k1' }, chat],
           },
           k1: {
             speaker: 'kibi',
-            text: 'Nic! Každé jsem slíbil, že je jediná. Což byla pravda. Každý den jiná.',
+            text: 'Nic! Každý jsem slíbil, že je jediná. A byla to pravda. Každej den jiná.',
             options: [take('Tak jo, pomůžu.'), end('To si vyžer sám.'), chat],
           },
           ok: {
             speaker: 'kibi',
-            text: 'Jsem pod stolem. Kdyby se ptaly, nejsem tady. A nikdy jsem tu nebyl. A to s tou Jarkou je pomluva.',
+            text: 'Jsem pod stolem. Kdyby se ptaly, nejsem tady. Nikdy jsem tu nebyl. A to s Jarkou je pomluva.',
             options: [end('Pod stolem. Jasně.'), end('Která Jarka?'), end('…')],
           },
         },
@@ -212,7 +212,7 @@ export function jobOfferDialog(story: Story, id: JobId, base: string): Dialog {
         nodes: {
           p0: {
             speaker: 'plotkova',
-            text: 'Hele, Omladina si objednala flašky. Šest kusů, čtyři místa po vesnici. Prchard to nesmí vědět. Odvezeš to se mnou? Já budu… hlídat zboží.',
+            text: 'Hele, Omladina si objednala flašky. Šest kusů, čtyři místa po vesnici. Prchard o tom nesmí vědět. Odvezeš to se mnou? Já budu… hlídat zboží.',
             enter: (c) => c.know('plotkova'),
             options: [take('Jedem.'), { text: 'Ty budeš hlídat zboží?', next: 'p1' }, chat],
           },
@@ -223,7 +223,7 @@ export function jobOfferDialog(story: Story, id: JobId, base: string): Dialog {
           },
           ok: {
             speaker: 'plotkova',
-            text: 'Hřiště za školou, školka, náves a Omyx u řeky. Jeď rychle. Čím dýl pojedeš, tím míň toho dovezem. Hehe. Hik.',
+            text: 'Hřiště za školou, školka, náves a Omyx u řeky. Šlápni na to. Čím dýl pojedeš, tím míň toho dovezem. Hehe. Hik.',
             options: [end('Rozumím.'), end('Neotvírej to.'), end('Hik?')],
           },
         },
@@ -238,23 +238,23 @@ export function jobOfferDialog(story: Story, id: JobId, base: string): Dialog {
         nodes: {
           r0: {
             speaker: 'prcka',
-            text: 'Bro, emergency. BMW nemá naftu. Stojí tu od úterka. V Raškovicích je benzína u obchodu, kanystr stojí pět stovek. Skočíš? Prachy ti… pak nějak.',
+            text: 'Bro, emergency. BMW nemá naftu. Stojí tu od úterka. V Raškovicích je benzínka u obchodu, kanystr za pět stovek. Skočíš? Prachy ti… pak nějak.',
             enter: (c) => c.know('prcka'),
             options: [take('Skočím.'), { text: 'Proč nejedeš sám?', next: 'r1' }, chat],
           },
           r1: {
             speaker: 'prcka',
-            text: 'Protože BMW nemá naftu, bruh. To je ten problém. A na bus nemám. A pěšky to je cringe.',
+            text: 'Protože BMW nemá naftu, bruh. To je ten problém. Na bus nemám. A pěšky je to cringe.',
             options: [take('Tak jo, skočím.'), { text: 'A zaplatíš mi to?', next: 'r2' }, end('Teď ne.')],
           },
           r2: {
             speaker: 'prcka',
-            text: 'Jasně. Stoprocentně. Asi. Mám to na Revolutu. Teda máma má. No cap, vrátím ti to. Někdy. S úrokem v aurách.',
+            text: 'Jasně. Stoprocentně. Asi. Mám to na Revolutu. Teda máma má. No cap, vrátím. Někdy. S úrokem v aurách.',
             options: [take('Dobře, věřím ti. Nevím proč.'), end('To zní jako ne.'), chat],
           },
           ok: {
             speaker: 'prcka',
-            text: 'W! Výjezd na Raškovice je vlevo nahoře. Kanystr přines sem k BMW, natankuju to já. Teda ty. Já budu dohlížet.',
+            text: 'W! Výjezd na Raškovice je vlevo nahoře. Kanystr dones sem k BMW, natankuju to já. Teda ty. Já budu dohlížet.',
             options: [end('Jasně.'), end('Dohlížet. Jasně.'), end('Bruh.')],
           },
         },
@@ -274,12 +274,12 @@ export function jobOfferDialog(story: Story, id: JobId, base: string): Dialog {
           },
           w1: {
             speaker: 'awe',
-            text: 'Karel je… pomůcka. Na stres. Velkej stres. Obří stres. Víc ti neřeknu, nejsi připraven{ý|á}. Hlavně ať ho nenajde někdo z eRka, ti štamgasti jsou na Karla hrozně zvědaví.',
+            text: 'Karel je… pomůcka. Na stres. Velkej stres. Obří. Víc ti neřeknu, nejsi připraven{ý|á}. Hlavně ať ho nenajde nikdo z eRka, štamgasti jsou na Karla strašně zvědaví.',
             options: [take('Najdu ho.'), end('Radši nechci vědět víc.'), chat],
           },
           ok: {
             speaker: 'awe',
-            text: 'Naposled jsem ho měl na výletě. Nevím přesně kde, měl jsem vibe. Když ho uvidíš, poznáš ho. Neuvidíš nic jinýho.',
+            text: 'Naposled jsem ho měl na výletě. Nevím přesně kde, měl jsem vibe. Až ho uvidíš, poznáš ho. Nic jinýho už neuvidíš.',
             options: [end('Poznám ho.'), end('Bojím se.'), end('Slay.')],
           },
         },
@@ -299,7 +299,7 @@ export function jobOfferDialog(story: Story, id: JobId, base: string): Dialog {
           },
           n1: {
             speaker: 'natala',
-            text: 'Šak sem z Ostravy, tam sa tak baví. Ty někoho sejmeš, naložíš do dodávky abo na traktor, odvezeš do lesa za mou Chatou. Denny přijede s bagrem. Osm stovek.',
+            text: 'Šak mě to baví, no. Ty někoho sejmeš, naložíš do dodávky abo na traktor a odvezeš do lesa za Chatu. Denny přijede s bagrem. Osm stovek.',
             options: [take('Tak jo.'), { text: 'A fízlové?', next: 'n2' }, end('Na to nemám žaludek.')],
           },
           n2: {
@@ -309,7 +309,7 @@ export function jobOfferDialog(story: Story, id: JobId, base: string): Dialog {
           },
           ok: {
             speaker: 'natala',
-            text: 'Les hned za Chatou. Já tam budu. Vem si rukavice. Ne kvůli stopám, je to fuj.',
+            text: 'Les hned za Chatou. Budu tam. Vem si rukavice. Ne kvůli stopám, je to fuj.',
             options: [end('Rukavice. Jasně.'), end('Fuj. Jasně.'), end('Hm.')],
           },
         },
@@ -323,7 +323,7 @@ export function jobOfferDialog(story: Story, id: JobId, base: string): Dialog {
         nodes: {
           v0: {
             speaker: 'miniVesta',
-            text: 'Yo. Babetě chybí karburátor. V Raškovicích v garáži maj poslední kus, prej. Přivezeš mi ho? Dám ti prachy. Teda Vesta mi je dal. Na něco jinýho.',
+            text: 'Yo. Babetě chybí karburátor. V Raškovicích v garáži maj prej poslední kus. Přivezeš mi ho? Dám ti prachy. Teda Vesta mi je dal. Na něco jinýho.',
             enter: (c) => c.know('miniVesta'),
             options: [take('Přivezu.'), { text: 'Jsi Vestova ségra?', next: 'v1' }, chat],
           },
@@ -334,7 +334,7 @@ export function jobOfferDialog(story: Story, id: JobId, base: string): Dialog {
           },
           ok: {
             speaker: 'miniVesta',
-            text: 'Výjezd na Raškovice vlevo nahoře. Garáž poznáš podle toho, že je to garáž. Karburátor si zaplať, já ti to pak dám. Fr.',
+            text: 'Výjezd na Raškovice vlevo nahoře. Garáž poznáš podle toho, že je to garáž. Karburátor zatím zaplať, já ti to pak dám. Fr.',
             options: [end('Fr.'), end('Jasně.'), end('Pak. Jasně.')],
           },
         },
@@ -351,26 +351,26 @@ export function jobActiveDialog(story: Story, id: JobId, base: string): Dialog {
     'denny-auto': 'Hm. Auto?',
     'sochar-leseni': 'Lešení? Traktor? Já tu jen tak sedím. Nemáš stovku?',
     'metejka-kulecnik': 'Hraje se! Pomáhej. Nenápadně!',
-    'vesta-jerab': 'Kde je můj jeřáb? Sousedi se ptají. Teda neptají, ale budou.',
+    'vesta-jerab': 'Kde je můj jeřáb? Sousedi se ptaj. Teda neptaj, ale budou.',
     'kibi-schovej': 'Psst. Jsou pořád venku? Nejsem tady.',
     'plotkova-flasky': 'Hik. Jedem?',
     'prcka-nafta': 'Bro, kde je nafta? BMW se stydí. Stojí tu jak Škodovka.',
-    'awe-karel': 'Karel? Máš Karla? Neříkej mi, že ho má někdo z eRka. To bych nedal.',
+    'awe-karel': 'Karel? Máš Karla? Neříkej, že ho má někdo z eRka. To bych nedal.',
     'natala-pohreb': 'No? Kde je ten nebožtík? Denny už startuje bagr. Teda ještě ne, ale bude.',
     'minivesta-babeta': 'Karburátor? Babeta už má mech. Fr.',
   };
   const giveUp: Record<JobId, string> = {
-    'omyx-caj': 'Čaj si nech, na památku. Peníze ti nevrátím, jsem dealer, ne banka.',
+    'omyx-caj': 'Čaj si NECH, na památku. Prachy ti nevrátím, jsem dealer, ne banka.',
     'zjebal-domu': 'Hehe… Ajina mě zabije. Tak nic.',
     'denny-auto': 'Hm.',
-    'sochar-leseni': 'Aha. Tak nic. Umění počká. Umění vždycky počká.',
-    'metejka-kulecnik': 'Zbabělec. Vyhraju sám. Jako vždycky. Asi.',
+    'sochar-leseni': 'Aha. Tak nic. Umění počká. Umění čeká vždycky.',
+    'metejka-kulecnik': 'Srabe. Vyhraju sám. Jako vždycky. Asi.',
     'vesta-jerab': 'Jasně. Řeknu to všem.',
     'kibi-schovej': 'Tak to jsem mrtvej. Pozdravuj mámu. Teda moji. Ne, radši ne.',
-    'plotkova-flasky': 'Tak je vypiju tady. Škoda by zkazit.',
-    'prcka-nafta': 'L. Tak BMW bude dekorace. Aspoň nespotřebuje.',
+    'plotkova-flasky': 'Tak je vypiju tady. Škoda by se zkazily.',
+    'prcka-nafta': 'L. Tak BMW bude dekorace. Aspoň nežere.',
     'awe-karel': 'Ok. Karel je venku sám. Ve tmě. To je trauma, bro.',
-    'natala-pohreb': 'Pche. Venkov. V Ostravě by to někdo udělal za pivo.',
+    'natala-pohreb': 'Pche. Tak nic. Denny bude smutnej, bagr taky.',
     'minivesta-babeta': 'Tak jdu pěšky. Jak boomer.',
   };
   const speaker = jobOf(id)!.giver;

@@ -44,7 +44,7 @@ export const ARG_LINES: Record<ArgId, string[]> = {
   status: [
     'Dáš to na Insta a máš víc lajků než Vesta za nový auto.',
     'S tímhle seš main character celý Morávky. No cap.',
-    'Tohle kouřil Metějka, když vyhrál kulečník. Proto je to tak vzácný.',
+    'Tohle kouřil Metějka, když jednou vyhrál kulečník. Proto je to tak vzácný.',
   ],
 };
 
@@ -84,10 +84,10 @@ export const BUYERS: BuyerType[] = [
     tactics: [
       'Dám {offer} a označím tě na Instáči. To je reklama, to se platí.',
       'Influenceři maj slevu. To je zákon. Asi. {offer}.',
-      'Mám osm tisíc followerů. Tři jsou skuteční. {offer}.',
+      'Mám osm tisíc followerů. Tři jsou skuteční. Jeden je máma. {offer}.',
     ],
     hate: 'Diskrétně? Já žiju z toho, že všichni všechno vidí. {offer}.',
-    atMax: 'Víc fakt ne. {max} a story s tebou. Bez filtru, slibuju.',
+    atMax: 'Víc fakt ne. {max} a story s tebou. Bez filtru. Slibuju.',
     walk: 'Tohle je cringe. Jdu natáčet západ slunce nad přehradou.',
     deal: ['Ideální. Dám to na story s hashtagem #čaj.', 'Tohle bude virál. Teda já. Ty ne.'],
   },
@@ -107,7 +107,7 @@ export const BUYERS: BuyerType[] = [
     ],
     hate: 'Insta? Ty jsi typ, co si fotí jídlo, že jo. {offer}.',
     atMax: '{max}. Víc ti nedám, ani kdyby to rostlo v Holandsku.',
-    walk: 'Promiň, tohle je amatérismus. Jdu si to přečíst na fóru.',
+    walk: 'Promiň, tohle je amatérismus. Jdu si o tom přečíst na fóru.',
     deal: ['Terroir, chápeš. Konečně někdo, kdo rozumí.', 'Pod Lysou, jo? Cítím tam tu přehradu.'],
   },
   {
@@ -117,7 +117,7 @@ export const BUYERS: BuyerType[] = [
     hates: 'efekt',
     max: [190, 240],
     patience: 4,
-    refuse: ['Nemám prachy. Mám jen drobný a lístek na bus.', 'Čaj? Doma mám heřmánek. Zadarmo.'],
+    refuse: ['Nemám prachy. Mám drobný a lístek na bus.', 'Čaj? Doma mám heřmánek. Zadarmo.'],
     interested: 'Počkej. Kolik to stojí? Jen se ptám. Hypoteticky.',
     tactics: [
       'Mám {offer} v pětikorunách. Spočítej si to, já počkám.',
@@ -127,7 +127,7 @@ export const BUYERS: BuyerType[] = [
     hate: 'Účinek? Účinek mám i z Kofoly. {offer}.',
     atMax: '{max}. To je všechno. Vysypal jsem i prasátko.',
     walk: 'Za tolik si koupím tři Kofoly a budu mít stejnej pocit.',
-    deal: ['Tak jo. Ale účtenku chci.', 'Dobře. Drobný si přepočítej, některý jsou možná polský.'],
+    deal: ['Tak jo. Ale účtenku chci.', 'Dobře. Drobný si přepočítej, pár jich je možná polskejch.'],
   },
   {
     id: 'paranoik',
@@ -136,7 +136,7 @@ export const BUYERS: BuyerType[] = [
     hates: 'status',
     max: [210, 260],
     patience: 3,
-    refuse: ['Psst. Ne. Fízlové mají drony. I tady. Hlavně tady.', 'Kdo tě poslal? Renata? Já to věděl.'],
+    refuse: ['Psst. Ne. Fízlové maj drony. I tady. Hlavně tady.', 'Kdo tě poslal? Renata? Já to věděl.'],
     interested: 'Dobře. Ale rychle. A dívej se jinam. Kolik?',
     tactics: [
       'Vypadáš jak fízl v civilu. Takže sleva za riziko. {offer}.',
@@ -144,7 +144,7 @@ export const BUYERS: BuyerType[] = [
       'Ten divočák támhle nás sleduje. {offer} a jdem.',
     ],
     hate: 'INSTA?! Fízlové čtou Insta! Teď už jen {offer}.',
-    atMax: '{max}. A teď se tvař, že se neznáme. Neznáme se?',
+    atMax: '{max}. A teď se tvař, že se neznáme. Neznáme se, že ne?',
     walk: 'Ne ne ne. Tohle je past. Mizím. {Neviděl|Neviděla} jsi mě.',
     deal: ['Nikdy jsme se neviděli. Kdo jsi? Nevím.', 'Obal od Kofoly. Geniální. Fakt geniální.'],
   },
@@ -164,7 +164,7 @@ export const BUYERS: BuyerType[] = [
     ],
     hate: 'Zalejvaný z přehrady? Tam se koupe Metějka. {offer}.',
     atMax: '{max}, víc mi vesmír nedovolí.',
-    walk: 'Tohle má špatnou energii. Jdu obejmout strom za hospodou.',
+    walk: 'Tohle má špatnou energii. Jdu obejmout strom za eRkem.',
     deal: ['Cítím to. Bude to hezký.', 'Vesmír ti to vrátí. Teda já ti to nevrátím.'],
   },
 ];
@@ -318,7 +318,7 @@ export function push(b: Bargain, rnd: Rng): Bargain {
 
 /** Hráč to vzdá (čaj si nechá). */
 export function quit(b: Bargain): Bargain {
-  return { ...b, phase: 'konec', result: 'quit', line: 'Tak nic. Hezký den. Teda večer. Teda co je teď?' };
+  return { ...b, phase: 'konec', result: 'quit', line: 'Tak nic. Hezkej den. Teda večer. Teda co je vlastně teď?' };
 }
 
 /** Počítá se prodej do mise (aspoň plná cena)? */

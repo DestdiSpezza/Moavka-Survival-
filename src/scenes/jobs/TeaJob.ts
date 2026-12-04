@@ -13,8 +13,8 @@ const COUNT = 'cajPlna';
 const REFUSE_CIVIL = [
   'Ne, díky, já mám svůj.',
   'Čaj? Já jsem z Raškovic, my pijem rum.',
-  '{Mladej|Mladá}, já pamatuju komunisty. Nekupuju nic bez razítka.',
-  'Beskydskej? Ten mi prodával už Omyx. Pak jsem tři dny hledal auto.',
+  '{Mladej|Mladá}, já pamatuju komunisty. Nic bez razítka nekupuju.',
+  'Beskydskej? Ten mi už prodával Omyx. Pak jsem tři dny hledal auto.',
 ];
 const REFUSE_GROUP: Record<string, string[]> = {
   hasici: ['Čaj? My pijem jen to, co hasíme. A to je pivo.', 'Hasič si čaj nekupuje. Hasič ho zabaví.'],
@@ -75,7 +75,7 @@ export class TeaJob extends Job {
       return 'run';
     }
     if (this.sold >= GOAL) {
-      this.doneText = 'Omyx (SMS): „DOBRÁ PRÁCE. Teď nebuď u toho, až to začnou kouřit.“';
+      this.doneText = 'Omyx (SMS): „DOBRÁ PRÁCE. A nebuď u toho, až to začnou kouřit.“';
       return 'done';
     }
     if (this.tea <= 0 && !this.bargain) {
@@ -103,7 +103,7 @@ export class TeaJob extends Job {
       .filter((p) => p.alive && p.active && p.visible && inMeleeArc(pl, pl.rotation, p, 30, Math.PI / 2))
       .sort((a, b) => Phaser.Math.Distance.Between(pl.x, pl.y, a.x, a.y) - Phaser.Math.Distance.Between(pl.x, pl.y, b.x, b.y))[0];
     if (!who) {
-      g.toast('Čaj se nabízí z ruky do ruky. Dojdi k někomu z Omladiny (hřiště za školou).');
+      g.toast('Čaj se nabízí z ruky do ruky. Dojdi za Omladinou (hřiště za školou).');
       return;
     }
     const pick = (list: string[]) => list[Math.floor(g.random() * list.length)];

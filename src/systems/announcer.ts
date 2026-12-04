@@ -39,12 +39,12 @@ export class AnnouncerQueue {
 
 /** Obecní hlášení „pro radost“, když se zrovna nic neděje. */
 export const ROZHLAS_FILLER = [
-  'Obecní úřad oznamuje, že v obchodě je čerstvá dršťková. Kdo dřív přijde, ten dřív jí.',
+  'Obecní úřad oznamuje, že ve Foopu je čerstvá dršťková. Kdo dřív přijde, ten dřív jí.',
   'Ztratil se pes Rex. Slyší na jméno Rex a na otevírání piva.',
   'Upozorňujeme občany, že tráva na hřišti se seká v sobotu. Mrtvoly prosíme odklidit předem.',
-  'Pan starosta děkuje neznámému dobrodinci za opravu autobusové zastávky. Vraťte prosím tu lavičku.',
-  'Hospoda U Kapra hledá brigádníka na mytí sklenic. Podmínka: nemít řidičák.',
+  'Pan starosta děkuje neznámému dobrodinci za opravu zastávky. A prosí, ať vrátí lavičku.',
+  'eRko hledá brigádníka na mytí sklenic. Podmínka: nemít řidičák. Prchard to vysvětlovat nebude.',
   'Žádáme majitele traktoru, aby neprodleně odstranil vozidlo z kostela.',
-  'Hasiči zvou na tradiční soutěž v pití piva na čas. Vítěz dostane hasicí přístroj.',
-  'Připomínáme, že střelba na návsi je po 22. hodině zakázána. Před 22. hodinou se doporučuje.',
+  'Hasiči zvou na soutěž v pití piva na čas. Vítěz dostane hasicí přístroj. Bude ho potřebovat.',
+  'Připomínáme, že střelba na návsi je po desáté večer zakázána. Před desátou se doporučuje.',
 ];

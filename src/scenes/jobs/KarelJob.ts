@@ -61,7 +61,7 @@ export class KarelJob extends Job {
     this.story.flag(ITEM);
     img.destroy();
     this.img = null;
-    g.toast(`{Našel|Našla} jsi Karla. Je těžší, než vypadá. A vypadá těžce.`);
+    g.toast(`{Našel|Našla} jsi Karla. Je těžší, než vypadá. A vypadá dost těžce.`);
     Sound.jingle(true);
     return true;
   }
@@ -83,10 +83,10 @@ export class KarelJob extends Job {
     const r = this.plan.rival;
     const pitch: Partial<Record<NpcId, string>> = {
       vesta: 'Slyšel jsem, že hledáš Karla. Já ho chci taky. Ne pro sebe. Pro sousedy. Ať vidí, že mám i Karla.',
-      omyx: 'HELE! KAREL! Slyšel jsem o Karlovi. Já bych ho bral, jako dekoraci. Na stůl. K čaji.',
-      metejka: 'Karel? Kulečníkový tágo to není, ale já bych s ním vyhrál. Jako… psychologicky.',
-      zjebal: 'Hehe… Karel. Hehe. Ajina by z něj měla radost. Nebo by mě s ním zabila. Hehe. Dobrý.',
-      kibi: 'Psst. Karel. Ten bych potřeboval. Zuzka, Monika a Jarka by se přestaly hádat, kdo je jediná.',
+      omyx: 'HELE! KAREL! Slyšel jsem o Karlovi. Bral bych ho. Jako DEKORACI. Na stůl. K čaji.',
+      metejka: 'Karel? Tágo to není, ale já bych s ním vyhrál. Jako… psychologicky.',
+      zjebal: 'Hehe… Karel. Hehe. Ajina by měla radost. Nebo by mě s ním zabila. Hehe. Dobrý.',
+      kibi: 'Psst. Karel. Ten by se mi hodil. Zuzka, Monika a Jarka by se přestaly hádat, kdo je jediná.',
     };
     return {
       id: 'karel-rival',
@@ -123,7 +123,7 @@ export class KarelJob extends Job {
       nodes: {
         a: {
           speaker: 'awe',
-          text: 'KARLE?! To je Karel! {Našel|Našla} jsi ho! Bestie, slay! Dej ho sem. A otoč se. Ne, radši se dívej jinam úplně.',
+          text: 'KARLE?! To je Karel! {Našel|Našla} jsi ho! Slay! Dej ho sem. A otoč se. Ne, radši koukej úplně jinam.',
           options: [{ text: 'Tady je.', do: () => this.reunion() }, end('Ještě chvíli ho pohlídám.'), end('Kdo vlastně je Karel?')],
         },
       },
@@ -170,7 +170,7 @@ export class KarelJob extends Job {
         this.story.state.flags.splice(this.story.state.flags.indexOf(ITEM), 1);
         g.combat.setItem('karel', 1);
         g.toast(T.picked.karel);
-        this.doneText = 'Awe: „Karel je teď tvůj parťák. Lidi před ním utíkají. To je jeho love language.“';
+        this.doneText = 'Awe: „Karel je teď tvůj parťák. Lidi před ním utíkaj. To je jeho love language.“';
         this.result = 'done';
       },
     );

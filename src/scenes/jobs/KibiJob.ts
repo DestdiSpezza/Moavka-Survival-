@@ -18,7 +18,7 @@ interface Woman {
 
 const WOMEN = [
   { name: 'Zuzka', look: 'npc-plotkova', line: 'Kde je Kibi?! Slíbil mi Lysou horu!' },
-  { name: 'Monika', look: 'npc-kobyla', line: 'Kibiii! Vím, že jsi v hospodě!' },
+  { name: 'Monika', look: 'npc-kobyla', line: 'Kibiii! Vím, že jsi v eRku!' },
   { name: 'Jarka', look: 'npc-ajina', line: 'Až ho najdu, bude si přát, aby byl v Raškovicích!' },
 ];
 
@@ -115,7 +115,7 @@ export class KibiJob extends Job {
       w.ped.destroy();
       w.label.destroy();
     } });
-    if (!this.left().length) this.doneText = 'Kibi: „Všechny pryč? Jsi borec. Teda borkyně. Teda… nejsem tady.“';
+    if (!this.left().length) this.doneText = 'Kibi: „Všechny pryč? Jsi borec. Teda borkyně. Teda… já tu nejsem.“';
   }
 
   /** E u ženské: rozhovor; z auta (zastavený vedle ní) ji nabídne svézt. */
@@ -172,7 +172,7 @@ export class KibiJob extends Job {
         },
         lie: {
           speaker: 'guest',
-          text: () => (this.lieOk ? 'Za jinou?! Tak to jedu za ní! Teda za nima!' : 'Hm. Lžeš. Jdu se podívat do hospody sama. A rychle.'),
+          text: () => (this.lieOk ? 'Za jinou?! Tak to jedu za ní! Teda za nima!' : 'Hm. Lžeš. Jdu se do hospody podívat sama.'),
           options: [end('Hodně štěstí.'), end('…'), end('Já nic.')],
         },
         shot: {

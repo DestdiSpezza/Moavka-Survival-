@@ -5,8 +5,8 @@ import { BOTTLES, bottlesEnough } from '../../story/jobs';
 import type { Point } from '../../systems/combat';
 import { Job, type JobResult } from './Job';
 
-const DRINK = ['Glo glo… tahle byla stejně načatá.', 'Jen ochutnám, jestli není zkažená. Není. Byla.', 'Hik. Kolik jich bylo? Šest? Teď už ne.', 'Na Prcharda! Teda za Prcharda. Teda místo Prcharda.'];
-const THANKS = ['Bruh, flaška! W!', 'No cap, tohle je servis.', 'Plotková? Ta je fakt based.', 'Fr fr, díky. A kde je zbytek?'];
+const DRINK = ['Glo glo… tahle byla stejně načatá.', 'Jen ochutnám, jestli není zkažená. Není. Teda byla.', 'Hik. Kolik jich bylo? Šest? Teď už ne.', 'Na Prcharda! Teda za Prcharda. Teda místo Prcharda.'];
+const THANKS = ['Bruh, flaška! W!', 'No cap, tohle je servis.', 'Plotková? Ta je fakt based.', 'Fr fr, díky. A kde je zbytek, bro?'];
 
 /**
  * Flašky pro Omladinu (Plotková, fáze P3): šest flašek na čtyři místa po vesnici
@@ -88,7 +88,7 @@ export class BottlesJob extends Job {
       return 'fail';
     }
     if (this.left <= 0) {
-      this.failReason = 'Došel čas. Omladina si objednala jinde. Plotková dopila zbytek z lítosti.';
+      this.failReason = 'Došel čas. Omladina si objednala jinde. Plotková dopila zbytek. Z lítosti.';
       return 'fail';
     }
     return 'run';

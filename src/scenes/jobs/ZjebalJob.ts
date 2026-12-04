@@ -15,7 +15,7 @@ const CHASE_TIME = 60;
 const RIDE_LINES = [
   'Hehe, dobrý, dobrý!',
   'Tady doprava! Ne, doleva! Ne, rovně, rovně!',
-  'Kdyby se ptala, byli jsme na rybách.',
+  'Kdyby se ptala, byli jsme na rybách. Hehe.',
   'Jeď, jeď! Ajina počítá minuty. Pak počítá rány.',
   'Hehe, jak ty řídíš, to by Ajina nepřežila. Já taky ne.',
   'Neboj, já jsem střízlivej. Skoro. Hehe.',
@@ -207,7 +207,7 @@ export class ZjebalJob extends Job {
       nodes: {
         a0: {
           speaker: 'ajina',
-          text: 'Já jsem Ajina. Z práce od Vesty je to domů pět minut. Pěšky. Po čtyřech deset. Je skoro deset večer. Byl v eRku, že jo? Kolik toho měl?',
+          text: 'Já jsem Ajina. Z eRka je to domů pět minut. Pěšky. Po čtyřech deset. Je skoro deset večer. Byl v eRku, že jo? Kolik toho měl?',
           options: [
             { text: 'Byl. Osm piv a dva fernety. Možná tři.', do: set('truth'), next: 'truth' },
             { text: 'Ale vůbec, pomáhal mi s autem. Je to zlatej chlap.', next: 'lie' },
@@ -216,7 +216,7 @@ export class ZjebalJob extends Job {
         },
         truth: {
           speaker: 'ajina',
-          text: 'OSM?! Mně říkal tři. TŘI! Zjebale, domů! … Děkuju, {jmeno}. Aspoň někdo je tady upřímnej. Na, za benzín.',
+          text: 'OSM?! Mně říkal tři. TŘI! Zjebale, domů! … Díky, {jmeno}. Aspoň někdo je tady upřímnej. Na, za benzín.',
           options: [end('Rádo se stalo.'), end('Dobrou noc.'), end('On za to nemůže, Prchard točí moc rychle.')],
         },
         lie: {
@@ -230,7 +230,7 @@ export class ZjebalJob extends Job {
         },
         lie2: {
           speaker: 'ajina',
-          text: 'Pivo z chladiče. To mi řekl i minulej tejden. A taky jsem mu nevěřila. *hodí po tobě bačkoru*',
+          text: 'Pivo z chladiče. To mi říkal i minulej tejden. Taky jsem mu nevěřila. *hodí po tobě bačkoru*',
           options: [end('Au.'), end('To byla bačkora?'), end('Dobrou noc.')],
         },
         truth2: {
@@ -270,7 +270,7 @@ export class ZjebalJob extends Job {
         case 'truthLate':
           g.player.money += 50;
           rel('ajina', 3);
-          this.doneText = 'Ajina dala padesát. Za pravdu na druhý pokus.';
+          this.doneText = 'Ajina dala padesát. Za pravdu na druhej pokus.';
           break;
         case 'lie':
           g.combat.damagePlayer(5);

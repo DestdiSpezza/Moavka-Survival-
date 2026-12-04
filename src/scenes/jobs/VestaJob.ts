@@ -9,9 +9,9 @@ const CALLS = [
   'Telefon – Vesta: „Jedeš jak důchodce. Já bych tam byl dvakrát.“',
   'Telefon – Vesta: „Neber to přes náves, uvidí tě Renata. Teda už tě viděla.“',
   'Telefon – Vesta: „Jestli bude jeřáb poškrábanej, strhnu ti to z odměny. Dělám si srandu. Asi.“',
-  'Telefon – Vesta: „Proč tě slyším troubit? Netrub. Já slyším všechno.“',
+  'Telefon – Vesta: „Proč troubíš? Netrub. Já slyším všechno.“',
   'Telefon – Vesta: „Ten jeřáb stál víc než celý Raškovice. Mikina taky.“',
-  'Telefon – Vesta: „Zatáčej dřív. Ne, ještě dřív. Ne, teď už pozdě.“',
+  'Telefon – Vesta: „Zatáčej dřív. Ne, ještě dřív. Tak teď už pozdě.“',
 ];
 
 /**
@@ -83,7 +83,7 @@ export class VestaJob extends Job {
     if (Phaser.Math.Distance.Between(v.x, v.y, home.x, home.y) > 44 || Math.abs(v.speed) > 20) return 'run';
     if (g.police.wanted.level > 0) {
       const now = g.time.now / 1000;
-      if (now - this.warnedAt > 6) g.toast('Telefon – Vesta: „S fízlama za zadkem? Ne. Zbav se jich a pak přijeď.“');
+      if (now - this.warnedAt > 6) g.toast('Telefon – Vesta: „S fízlama za zadkem? To ne. Zbav se jich a pak přijeď.“');
       this.warnedAt = now;
       return 'run';
     }

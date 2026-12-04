@@ -56,7 +56,7 @@ export class TractorJob extends Job {
       case 'toPila':
         return this.inTractor() ? 'Odvez lešení Dennymu sochaři na starou pilu' : 'Lešení je ve vlečce. Vrať se do traktoru.';
       default:
-        return 'Nakládá se. Pomalu, jako na faře.';
+        return 'Nakládá se. Pomalu, jak na faře.';
     }
   }
 
@@ -76,7 +76,7 @@ export class TractorJob extends Job {
     }
     if (this.sochar && !this.greeted && Phaser.Math.Distance.Between(t.x, t.y, this.sochar.x, this.sochar.y) < 90 && this.phase === 'toPila') {
       this.greeted = true;
-      g.speech.say(this.sochar, 'Paráda! Sem s tím! Opatrně, je to umění. Budoucí.', 0x5a4a3a);
+      g.speech.say(this.sochar, 'Paráda! Sem s tím! Opatrně, je to umění. Teda bude.', 0x5a4a3a);
     }
     switch (this.phase) {
       case 'board':
@@ -142,7 +142,7 @@ export class TractorJob extends Job {
       if (loading) {
         this.pile?.destroy();
         this.pile = null;
-        g.toast('Naloženo. Farář žehnal. Nebo mával, že máš jet.');
+        g.toast('Naloženo. Farář žehnal. Nebo mával, ať už jedeš.');
         this.phase = 'toPila';
       } else {
         if (this.sochar) g.speech.say(this.sochar, 'Lešení jako metafora. Nebo ho prodám. Uvidíme, co dřív.', 0x5a4a3a, 3200);
