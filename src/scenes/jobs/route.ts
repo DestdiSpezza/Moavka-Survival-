@@ -12,9 +12,19 @@ function driveCost(t: number): number {
   return 3;
 }
 
+/** Nejbližší průjezdná dlaždice (strom nebo zeď přímo na cíli by jinak zabily celou trasu). */
+function passable(map: WorldMap, [x, y]: [number, number]): [number, number] {
+  const ok = (tx: number, ty: number) => driveCost(map.tiles[ty]?.[tx] ?? Tile.Wall) < Infinity;
+  if (ok(x, y)) return [x, y];
+  for (let r = 1; r <= 4; r++)
+    for (let dy = -r; dy <= r; dy++)
+      for (let dx = -r; dx <= r; dx++) if (Math.max(Math.abs(dx), Math.abs(dy)) === r && ok(x + dx, y + dy)) return [x + dx, y + dy];
+  return [x, y];
+}
+
 /** Nejlepší trasa autem (středy dlaždic v px); prázdná, když cesta není. */
 export function roadRoute(map: WorldMap, from: Point, to: Point): Point[] {
-  const tile = (p: Point): [number, number] => [Math.floor(p.x / TILE), Math.floor(p.y / TILE)];
+  const tile = (p: Point): [number, number] => passable(map, [Math.floor(p.x / TILE), Math.floor(p.y / TILE)]);
   const path = findPath(map.tiles, tile(from), tile(to), driveCost, 60000) ?? [];
   return path.map(([x, y]) => ({ x: (x + 0.5) * TILE, y: (y + 0.5) * TILE }));
 }

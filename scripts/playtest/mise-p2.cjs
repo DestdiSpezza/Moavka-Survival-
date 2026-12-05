@@ -34,16 +34,48 @@ const want = (k) => ARG === 'all' || ARG.split(',').includes(k);
   const setHour = (h) => G((h) => { const g = window.__game.scene.getScene('Game'); for (let i = 0; i < 30 && Math.floor(g.gangs.minute / 60) !== h; i++) g.gangs.skipHours(1); return g.gangs.minute; }, h);
   const toPub = async () => {
     await G(() => { const g = window.__game.scene.getScene('Game'); if (g.driving) g.exitVehicle(); g.player.body.reset(g.story.pubDoor.x, g.story.pubDoor.y + 4); });
-    await sleep(300);
-    await press('KeyE', 600);
+    // Na pomalém stroji se hráč někdy nestihne u dveří usadit: zkusit víckrát.
+    for (let n = 0; n < 3; n++) {
+      await sleep(300);
+      await press('KeyE', 600);
+      try { await waitActive('Pub', 3000); return; } catch { console.log('toPub retry', n, JSON.stringify(await G(() => { const g = window.__game.scene.getScene('Game'); return { prompt: g.registry.get('prompt'), dialog: g.scene.isActive('Dialog'), near: g.story.nearPubDoor() }; }))); }
+      await closeDialog(0);
+      await G(() => { const g = window.__game.scene.getScene('Game'); g.player.body.reset(g.story.pubDoor.x, g.story.pubDoor.y + 4); });
+    }
     await waitActive('Pub', 4000);
   };
   const pubTalk = async (id) => {
+    // Postava se v eRku ukáže až v prvním snímku scény.
+    try { await page.waitForFunction((id) => window.__game.scene.getScene('Pub').npcs?.some((x) => x.id === id && x.sprite.visible), id, { timeout: 3000 }); }
+    catch { console.log('pubTalk missing', id, JSON.stringify(await G((id) => { const g = window.__game.scene.getScene('Game'); return { inPub: g.story.inPub(id), minute: g.gangs.minute, pal: g.pals.id, npcs: window.__game.scene.getScene('Pub').npcs.map((x) => x.id + (x.sprite.visible ? '' : '-')) }; }, id))); }
     const ok = await G((id) => { const s = window.__game.scene.getScene('Pub'); const n = s.npcs.find((x) => x.id === id && x.sprite.visible); if (!n) return false; s.player.body.reset(n.sprite.x, n.sprite.y + 15); return true; }, id);
     if (!ok) return false;
     await sleep(250);
     await press('KeyE', 450);
     return active('Dialog');
+  };
+  // Nastoupit do window.__car přes E. Na pomalém stroji se hráč občas nestihne usadit u auta, tak to zkusí víckrát.
+  const enterCar = async () => {
+    for (let n = 0; n < 4; n++) {
+      await G(() => { const g = window.__game.scene.getScene('Game'); const v = window.__car; v.driver = 'none'; v.body.setVelocity(0, 0); v.drive = { ...v.drive, vx: 0, vy: 0 }; g.player.body.reset(v.x, v.y + 14); });
+      await sleep(300);
+      await press('KeyE', 500);
+      if (await G(() => !!window.__game.scene.getScene('Game').driving)) return true;
+      console.log('enterCar retry', n, JSON.stringify(await G(() => { const g = window.__game.scene.getScene('Game'); return { dialog: g.scene.isActive('Dialog'), prompt: g.registry.get('prompt') }; })));
+      await closeDialog(2);
+    }
+    throw new Error('hráč nenastoupil do auta');
+  };
+  // Postavit řízené vozidlo na místo a stát, dokud mise nepřepne fázi (vlečka umí traktor po teleportu postrčit).
+  const parkAt = async (p, phase) => {
+    for (let n = 0; n < 10; n++) {
+      await G((p) => { const g = window.__game.scene.getScene('Game'); const v = g.driving; if (!v) return; v.body.reset(p.x, p.y); v.body.setVelocity(0, 0); v.drive = { ...v.drive, vx: 0, vy: 0 }; }, p);
+      await sleep(400);
+      const st = await G((p) => { const g = window.__game.scene.getScene('Game'); const v = g.driving; const j = g.story.job; return { phase: j?.phase, driving: v?.spec.kind ?? null, same: j?.tractor === v, d: v && Math.round(Math.hypot(v.x - p.x, v.y - p.y)), sp: v && Math.round(v.speed), dlg: g.scene.isActive('Dialog'), cut: g.story.cutscene, paused: g.scene.isPaused('Game'), scenes: g.scene.manager.getScenes(true).map((x) => x.sys.settings.key) }; }, p);
+      if (st.phase !== phase) return;
+      if (st.dlg) { console.log('parkAt dialog', JSON.stringify(await dlg())); await closeDialog(0); }
+      if (n === 9) console.log('parkAt', JSON.stringify(st));
+    }
   };
   const leavePub = async () => {
     await G(() => { const s = window.__game.scene.getScene('Pub'); s.player.body.reset(8 * 16, 14.2 * 16); });
@@ -71,6 +103,8 @@ const want = (k) => ARG === 'all' || ARG.split(',').includes(k);
     await sleep(1500);
     console.log('start', JSON.stringify(await state()), 'hour', await setHour(18));
     await G(() => { const g = window.__game.scene.getScene('Game'); g.tutorial.update = () => g.registry.set('hint', null); });
+    // Parťáci jsou fáze P3 (playtest partaci). Tady by náhodou přidaný Denny sochař chyběl v eRku u své mise.
+    await G(() => { const g = window.__game.scene.getScene('Game'); g.pals.maybeSocharTagsAlong = () => false; g.pals.dismiss(true); });
 
     // Hasiči u zbrojnice a traktor s vlečkou před eRkem.
     await G(() => { const g = window.__game.scene.getScene('Game'); const h = g.world.buildings.find((b) => b.name === 'Hasiči'); g.player.body.reset((h.x + h.w / 2) * 16, (h.y + h.h + 2) * 16); });
@@ -113,6 +147,9 @@ const want = (k) => ARG === 'all' || ARG.split(',').includes(k);
           const h = g.world.spots.hriste;
           m.body.reset(h.x * 16, h.y * 16);
           g.player.body.reset(h.x * 16 - 16, h.y * 16);
+          // Nikdo jiný v ruce (čaj dostane nejbližší) a žádní fízlové poblíž (Omladina by nekoupila).
+          for (const p of g.combat.peds) if (p !== m && p.alive && Math.hypot(p.x - m.x, p.y - m.y) < 60) p.body.reset(p.x, p.y + 120);
+          for (const v of g.vehicles) if (v.isPolice && Math.hypot(v.x - m.x, v.y - m.y) < 220) v.body.reset(v.x + 400, v.y);
           g.cameras.main.centerOn(g.player.x, g.player.y);
           return { x: m.x, y: m.y };
         });
@@ -125,7 +162,7 @@ const want = (k) => ARG === 'all' || ARG.split(',').includes(k);
         await sleep(60);
         await page.mouse.up();
         await sleep(450);
-        if (!(await active('Dialog'))) { console.log('no dialog', JSON.stringify(await state())); continue; }
+        if (!(await active('Dialog'))) { console.log('no dialog', JSON.stringify(await state()), JSON.stringify(await G(() => { const g = window.__game.scene.getScene('Game'); const pl = g.player; return { toast: g.registry.get('toast'), near: g.combat.peds.filter((p) => p.alive && p.visible && Math.hypot(p.x - pl.x, p.y - pl.y) < 40).map((p) => ({ d: Math.round(Math.hypot(p.x - pl.x, p.y - pl.y)), g: p.group, role: p.role, sp: p.sprite ?? p.texture?.key })), cops: g.vehicles.filter((v) => v.isPolice && Math.hypot(v.x - pl.x, v.y - pl.y) < 170).length, rot: +pl.rotation.toFixed(2) }; }))); continue; }
         if (round === 0) await shot('12-handl-nechce');
         for (let n = 0; n < 25 && (await active('Dialog')); n++) {
           const pickIdx = await G(() => {
@@ -175,9 +212,9 @@ const want = (k) => ARG === 'all' || ARG.split(',').includes(k);
         v.body.reset(z.x + 6, z.y + 34);
         v.hp = v.spec.maxHp;
         g.player.body.reset(z.x + 6, z.y + 48);
+        window.__car = v;
       });
-      await sleep(300);
-      await press('KeyE', 600);
+      await enterCar();
       await sleep(1500);
       const ride = await G(() => { const g = window.__game.scene.getScene('Game'); const j = g.story.job; return { phase: j.phase, limit: j.limit, route: j.route.length, driving: !!g.driving }; });
       console.log('zjebal ride', JSON.stringify(ride));
@@ -196,17 +233,30 @@ const want = (k) => ARG === 'all' || ARG.split(',').includes(k);
         window.__auto = { start: g.time.now };
         g.playerDriveInput = function () {
           const v = this.driving;
+          if (v) v.hp = v.spec.maxHp; // Test toku mise, ne řidičského umu autopilota (ťukne o roh na nové fyzice).
           const r = j.route;
           if (!v || !r.length) return { throttle: 0, steer: 0, handbrake: true };
-          while (idx < r.length - 1 && Math.hypot(r[idx].x - v.x, r[idx].y - v.y) < 26) idx++;
-          const t = r[Math.min(idx + 2, r.length - 1)];
+          // Nejbližší bod trasy kousek dopředu (když auto bod mine, nekrouží kolem něj).
+          let bestD = Infinity;
+          for (let k = idx; k < Math.min(idx + 10, r.length); k++) { const dd = Math.hypot(r[k].x - v.x, r[k].y - v.y); if (dd < bestD) { bestD = dd; idx = k; } }
+          const t = r[Math.min(idx + 3, r.length - 1)];
           let d = Math.atan2(t.y - v.y, t.x - v.x) - v.rotation;
           while (d > Math.PI) d -= 2 * Math.PI;
           while (d < -Math.PI) d += 2 * Math.PI;
           const end = Math.hypot(j.home.x - v.x, j.home.y - v.y);
           if (end < 30) return { throttle: 0, steer: 0, handbrake: true };
           const speed = Math.abs(v.speed);
-          const want = Math.abs(d) > 0.7 ? 70 : end < 120 ? 60 : 190;
+          // Zaseklý o roh (auta mají od ADR-045 celou délku): kus couvnout s protivolantem.
+          const now = this.time.now;
+          if (window.__auto.backUntil > now) return { throttle: -1, steer: -window.__auto.backSteer, handbrake: false };
+          if (speed < 15) window.__auto.slowSince ??= now; else window.__auto.slowSince = undefined;
+          if (window.__auto.slowSince !== undefined && now - window.__auto.slowSince > 600) {
+            window.__auto.slowSince = undefined;
+            window.__auto.backUntil = now + 700;
+            window.__auto.backSteer = Math.sign(d) || 1;
+            window.__auto.backs = (window.__auto.backs ?? 0) + 1;
+          }
+          const want = Math.abs(d) > 0.7 ? 60 : Math.abs(d) > 0.3 ? 110 : end < 120 ? 60 : 190;
           return { throttle: speed > want ? -0.4 : 1, steer: Math.max(-1, Math.min(1, d * 2.5)), handbrake: false };
         };
       });
@@ -218,8 +268,9 @@ const want = (k) => ARG === 'all' || ARG.split(',').includes(k);
         if (!p || p.phase !== 'ride') { arrived = p && p.phase !== 'ride'; console.log('ride end', JSON.stringify(p)); break; }
       }
       const used = await G(() => (window.__game.scene.getScene('Game').time.now - window.__auto.start) / 1000);
-      console.log('autopilot', JSON.stringify({ arrived, used, limit: ride.limit, finish: await G(() => window.__finish ?? null) }));
+      console.log('autopilot', JSON.stringify({ arrived, used, limit: ride.limit, backs: await G(() => window.__auto.backs ?? 0), finish: await G(() => window.__finish ?? null) }));
       await G(() => { const g = window.__game.scene.getScene('Game'); delete g.playerDriveInput; });
+      if (!arrived) throw new Error('autopilot nedovezl Zjebala k Ajině');
       if (arrived) {
         await sleep(1200);
         await shot('24-ajina-vyleti');
@@ -262,8 +313,7 @@ const want = (k) => ARG === 'all' || ARG.split(',').includes(k);
         g.player.body.reset(f.x + 40, f.y + 24);
         window.__car = v;
       }, front);
-      await sleep(300);
-      await press('KeyE', 500);
+      await enterCar();
       await G((f) => { const g = window.__game.scene.getScene('Game'); g.driving.body.reset(f.x, f.y); g.police.wanted.level = 0; }, front);
       await sleep(1200);
       await shot('31-denny-nabourane');
@@ -289,9 +339,8 @@ const want = (k) => ARG === 'all' || ARG.split(',').includes(k);
       await leavePub();
       await sleep(600);
       console.log('sochar job', JSON.stringify(await state()));
-      await G(() => { const g = window.__game.scene.getScene('Game'); const t = g.story.trailer.tractor; g.player.body.reset(t.x + 4, t.y + 16); });
-      await sleep(300);
-      await press('KeyE', 500);
+      await G(() => { window.__car = window.__game.scene.getScene('Game').story.trailer.tractor; });
+      await enterCar();
       // Kus jízdy: vlečka zatáčí za traktorem.
       await page.keyboard.down('KeyW');
       await sleep(900);
@@ -304,23 +353,29 @@ const want = (k) => ARG === 'all' || ARG.split(',').includes(k);
       const load = await G(() => window.__game.scene.getScene('Game').story.job.load);
       await G((p) => { const g = window.__game.scene.getScene('Game'); g.driving.body.reset(p.x, p.y + 30); }, load);
       await sleep(400);
-      await G((p) => { const g = window.__game.scene.getScene('Game'); g.driving.body.reset(p.x, p.y); g.driving.drive = { ...g.driving.drive, vx: 0, vy: 0 }; }, load);
-      await sleep(1600);
+      await parkAt(load, 'toUrad');
+      await sleep(1200);
       await shot('42-nakladani');
       await sleep(2500);
       console.log('loaded', JSON.stringify(await G(() => { const g = window.__game.scene.getScene('Game'); return { phase: g.story.job?.phase, loaded: g.story.trailer.loaded }; })));
       await shot('43-nalozeno');
+      if (!(await G(() => window.__game.scene.getScene('Game').story.trailer.loaded))) throw new Error('lešení se nenaložilo');
       const un = await G(() => window.__game.scene.getScene('Game').story.job.unload);
       await G((p) => { const g = window.__game.scene.getScene('Game'); g.driving.body.reset(p.x + 30, p.y + 20); }, un);
       await sleep(400);
-      await G((p) => { const g = window.__game.scene.getScene('Game'); g.driving.body.reset(p.x, p.y); g.driving.drive = { ...g.driving.drive, vx: 0, vy: 0 }; }, un);
-      await sleep(1700);
+      await parkAt(un, 'toPila');
+      await sleep(1300);
       await shot('44-vykladani');
       await sleep(2600);
       console.log('sochar end', JSON.stringify(await state()));
       await shot('45-sochar-hotovo');
     }
     console.log('final', JSON.stringify(await state()));
+    if (ARG === 'all') {
+      const flags = (await state()).flags;
+      const miss = ['omyx-caj', 'zjebal-domu', 'denny-auto', 'sochar-leseni'].filter((k) => !flags.includes(`job:${k}`));
+      if (miss.length) throw new Error(`nedokončené mise: ${miss.join(', ')}`);
+    }
   } catch (e) {
     console.log('FAIL', e.message);
     await shot('99-fail');

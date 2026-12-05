@@ -4,6 +4,10 @@ Co přibylo, po fázích a dnech. Nejnovější nahoře. Podrobnosti v commitech
 
 ## 2026-12-05
 
+### Oprava: Zjebal domů na nové mapě, stabilní playtest mise-p2
+- Před dveřmi Ajiny roste strom, navigace pak nenašla cestu a limit jízdy spadl na 12 s. Trasa teď cíl na stromě nebo zdi posune na nejbližší průjezdné místo (limit je zase reálný, ~20 s). Test v `route.test.ts`.
+- Playtest `mise-p2` projde spolehlivě (8 z 8 běhů): bez náhodného parťáka, opakované nastoupení a vstup do eRka, autopilot pro novou fyziku aut, a sám ohlásí nedokončenou misi.
+
 ### Animace úderu a střelby (ADR-047)
 - Pálka, sekera, láhev a Karel se při úderu protočí kolem ruky přes celé tělo.
 - Pěst a hod mají nataženou ruku, výstřel cukne zpětným rázem.
