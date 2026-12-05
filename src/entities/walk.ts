@@ -2,7 +2,7 @@ import type Phaser from 'phaser';
 
 /**
  * Animace postav podle rychlosti (snímky kreslí `human()` v art/sprites.ts):
- * 0 stoj, 1–4 chůze, 5–7 běh, 8–9 rozhlížení.
+ * 0 stoj, 1–4 chůze, 5–7 běh, 8–9 rozhlížení, 10–12 útok (švih, pěst, zpětný ráz).
  */
 export const WALK_CYCLE = [1, 2, 1, 0, 3, 4, 3, 0];
 export const RUN_CYCLE = [5, 7, 6, 7];
@@ -18,7 +18,15 @@ export const LOOK_LEFT = 8;
 export const LOOK_RIGHT = 9;
 
 /** Náhradní snímky pro starší listy se třemi snímky (divočák). */
-const LEGACY: Record<number, number> = { 3: 2, 4: 2, 5: 1, 6: 2, 7: 0, 8: 0, 9: 0 };
+const LEGACY: Record<number, number> = { 3: 2, 4: 2, 5: 1, 6: 2, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0 };
+
+export type AttackKind = 'swing' | 'punch' | 'shot';
+/** Snímek a délka (s) útoku: švih a pěst drží pózu, zpětný ráz jen cukne. */
+export const ATTACK: Record<AttackKind, { frame: number; dur: number }> = {
+  swing: { frame: 10, dur: 0.2 },
+  punch: { frame: 11, dur: 0.14 },
+  shot: { frame: 12, dur: 0.07 },
+};
 
 export interface WalkState {
   /** Ujetá vzdálenost v aktuálním cyklu (px). */
@@ -29,14 +37,27 @@ export interface WalkState {
   lookAt: number;
   lookEnd: number;
   lookFrame: number;
+  /** Útok má přednost před chůzí: snímek a kolik zbývá (s). */
+  action: number;
+  actionLeft: number;
 }
 
 export function newWalkState(rand: () => number = Math.random): WalkState {
-  return { phase: 0, idle: 0, lookAt: 1.5 + rand() * 3, lookEnd: 0, lookFrame: LOOK_LEFT };
+  return { phase: 0, idle: 0, lookAt: 1.5 + rand() * 3, lookEnd: 0, lookFrame: LOOK_LEFT, action: 0, actionLeft: 0 };
+}
+
+/** Spustí útok (snímek přebije chůzi na dobu útoku). */
+export function startAttack(s: WalkState, kind: AttackKind): void {
+  s.action = ATTACK[kind].frame;
+  s.actionLeft = ATTACK[kind].dur;
 }
 
 /** Další snímek animace; mění stav. */
 export function walkFrame(s: WalkState, speed: number, dt: number, rand: () => number = Math.random): number {
+  if (s.actionLeft > 0) {
+    s.actionLeft -= dt;
+    return s.action;
+  }
   if (speed < STAND_SPEED) {
     s.phase = 0;
     s.idle += dt;

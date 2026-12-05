@@ -6,7 +6,7 @@
 - Statické věci na celé pixely.
 
 ## Postavy
-- **Snímek 24×16 px**, 10 snímků vedle sebe (stoj, 4× chůze, 3× běh, 2× rozhlížení; póza v `POSES`); střed ramen v bodě (8, 8), origin `8/24, 0.5`.
+- **Snímek 24×16 px**, 13 snímků vedle sebe (stoj, 4× chůze, 3× běh, 2× rozhlížení, švih, pěst, zpětný ráz; póza v `POSES`); střed ramen v bodě (8, 8), origin `8/24, 0.5`.
 - **Skládají se z `HumanLook`:** `jacket`, `pants`, `hair` (`short`, `long`, `bald`, `mohawk`, `cap`, `helmet`, `beanie`, `gray`, `ponytail`, `punkf`), `hairColor`, `skin`, `tool` (`none`, `bat`, `pistol`, `long`, `axe`, `bottle`, `sling`, `knife`), `pattern` (`plaid`, `stripes`, `patches`, `belly`, `reflex`).
 - **Nová postava:** přidej `NPC_LOOKS['<id>']` (vznikne `npc-<id>`). Varianta s nástrojem jako samostatný klíč (`ajina-bat`).
 - **Hráč:** `player` / `player-f`, s nástroji `-bat`, `-pistol`, `-long`.

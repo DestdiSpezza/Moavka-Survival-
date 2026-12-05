@@ -68,7 +68,7 @@ export class Pedestrian extends Phaser.Physics.Arcade.Sprite {
     this.setDepth(9);
   }
 
-  private walk = newWalkState();
+  walk = newWalkState();
   /** Kam se postava chce natočit; skutečné natočení ho plynule dohání (viz preUpdate). */
   facing = 0;
   private spawned = false;

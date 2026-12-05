@@ -2,6 +2,14 @@
 
 Co přibylo, po fázích a dnech. Nejnovější nahoře. Podrobnosti v commitech a v [docs/adr/](docs/adr/README.md).
 
+## 2026-12-05
+
+### Animace úderu a střelby (ADR-047)
+- Pálka, sekera, láhev a Karel se při úderu protočí kolem ruky přes celé tělo.
+- Pěst a hod mají nataženou ruku, výstřel cukne zpětným rázem.
+- Z pistole a samopalu odletují nábojnice, z brokovnice červené patrony.
+- Animují se i rváči, skupiny a policajti.
+
 ## 2026-12-04
 
 ### Mapa Morávky podle mapy.cz (ADR-046)

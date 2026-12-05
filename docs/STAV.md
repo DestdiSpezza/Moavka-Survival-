@@ -13,7 +13,7 @@
 - **Omladina** má čtyři vlastní mise (ADR-037): Nafta, Karel, Pohřeb v lese, Babeta; Karel je zbraň.
 - Hra jde hrát na počítači i na mobilu (na šířku).
 - **Mapa Morávky** je podle mapy.cz (ADR-046), bez kostela; nová místa Hospůdka u Hráze (čeká na mise), sběrný dvůr, Dům u Petra.
-- **Grafika:** krok 1 (atmosféra, ADR-039) a krok 2 (svět kódem: budovy, stromy, terén, eRko, ADR-040) hotové. Postavy mají obrys (větší jsou díky kameře). Krok 3: animace postav (ADR-043, chůze, běh, rozhlížení, plynulé otočky). Další možnost: hotové obrázky místo kreslení kódem, animace úderu a střelby.
+- **Grafika:** krok 1 (atmosféra, ADR-039) a krok 2 (svět kódem: budovy, stromy, terén, eRko, ADR-040) hotové. Postavy mají obrys (větší jsou díky kameře). Krok 3: animace postav (ADR-043, chůze, běh, rozhlížení, plynulé otočky). Animace úderu a střelby (ADR-047). Další možnost: hotové obrázky místo kreslení kódem.
 - **Fyzika aut** opravená (ADR-045): srážky podle celé délky auta, skutečný smyk s ručkou, zaparkovaná auta drží.
 
 ## Fáze

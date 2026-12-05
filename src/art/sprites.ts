@@ -306,12 +306,15 @@ interface Pose {
   arm: number;
   lean: number;
   look: number;
+  /** Útok: swing = ruka vpřed bez nástroje (nástroj kreslí švih zvlášť), punch = pěst natažená, recoil = zpětný ráz zbraně. */
+  act?: 'swing' | 'punch' | 'recoil';
 }
 
 /**
  * Snímky postavy (pořadí platí pro `entities/walk.ts`):
  * 0 stoj, 1–4 chůze (půlkrok a krok levou, půlkrok a krok pravou),
- * 5–7 běh (levá, pravá, přenos), 8–9 rozhlížení (doleva, doprava).
+ * 5–7 běh (levá, pravá, přenos), 8–9 rozhlížení (doleva, doprava),
+ * 10 švih nástrojem, 11 úder pěstí (i hod), 12 zpětný ráz po výstřelu.
  */
 const POSES: Pose[] = [
   { stride: 0, arm: 0, lean: 0, look: 0 },
@@ -324,6 +327,9 @@ const POSES: Pose[] = [
   { stride: 0, arm: 0, lean: 1, look: 0 },
   { stride: 0, arm: 0, lean: 0, look: -1 },
   { stride: 0, arm: 0, lean: 0, look: 1 },
+  { stride: 2, arm: 0, lean: 1, look: 0, act: 'swing' },
+  { stride: 2, arm: 0, lean: 1, look: 0, act: 'punch' },
+  { stride: 0, arm: 0, lean: -1, look: 0, act: 'recoil' },
 ];
 export const HUMAN_FRAMES = POSES.length;
 
@@ -372,7 +378,14 @@ function human(p: Painter, ox: number, look: HumanLook, pose: Pose): void {
   const swing = -pose.arm;
   const sleeve = shade(look.jacket, 0.85);
   const pump = Math.abs(pose.arm) >= 3;
-  if (look.tool === 'none') {
+  if (pose.act === 'swing' || pose.act === 'punch') {
+    // Útok: zadní ruka u těla, přední natažená vpřed (pěst dál než ruka s nástrojem).
+    const reach = pose.act === 'punch' ? 7 : 5;
+    p.rect(cx - 2, cy - 7, 3, 2, sleeve);
+    p.px(cx + 1, cy - 7, look.skin);
+    p.rect(cx + 1, cy + 1, reach, 2, sleeve);
+    p.rect(cx + 1 + reach, cy + 1, 2, 2, look.skin);
+  } else if (look.tool === 'none') {
     // Při běhu jsou ruce pokrčené: kratší rukáv, pěst blíž u těla.
     const w = pump ? 2 : 3;
     p.rect(cx - 1 + swing, cy - 7, w, 2, sleeve);
@@ -380,7 +393,7 @@ function human(p: Painter, ox: number, look: HumanLook, pose: Pose): void {
     p.rect(cx - 1 - swing, cy + 5, w, 2, sleeve);
     p.px(cx - 1 - swing + w, cy + 6, look.skin);
   } else {
-    const bob = pose.arm === 0 ? 0 : pose.arm > 0 ? 1 : 0;
+    const bob = pose.act === 'recoil' ? 1 : pose.arm === 0 ? 0 : pose.arm > 0 ? 1 : 0;
     p.rect(cx - 1 + swing, cy - 7, 3, 2, sleeve);
     p.px(cx + 2 + swing, cy - 7, look.skin);
     p.rect(cx + 1 - bob, cy + 2, 4, 2, sleeve);
@@ -498,6 +511,14 @@ function tool(p: Painter, x: number, y: number, t: Tool): void {
   }
 }
 
+/** Nástroj v ruce podle klíče textury (pro animaci útoku). */
+export const TOOL_OF: Record<string, Tool> = {};
+
+/** Pozice ruky ve snímku švihu vůči středu ramen (8, 8): odtud se točí nástroj. */
+export const SWING_HAND = { x: 7, y: 2 };
+/** Textura nástroje k švihu: rukojeť vlevo v (1, 3), míří doprava. */
+export const TOOL_GRIP = { x: 1.5 / 16, y: 3.5 / 8 };
+
 function sheet(look: HumanLook): Painter {
   const p = new Painter(FW * HUMAN_FRAMES, FH, createRng(9));
   for (let f = 0; f < HUMAN_FRAMES; f++) {
@@ -555,7 +576,17 @@ const GANG_LOOKS: Record<string, HumanLook> = {
 };
 
 export function generateHumanSprites(scene: Phaser.Scene): void {
-  const sh = (key: string, look: HumanLook) => add(scene, key, sheet(look), { w: FW, n: HUMAN_FRAMES });
+  const sh = (key: string, look: HumanLook) => {
+    TOOL_OF[key] = look.tool;
+    add(scene, key, sheet(look), { w: FW, n: HUMAN_FRAMES });
+  };
+  // Nástroje zvlášť: při úderu se točí kolem ruky (entities/attack.ts).
+  for (const t of ['bat', 'axe', 'bottle', 'sling', 'knife', 'karel'] as const) {
+    const p = new Painter(16, 8, createRng(15));
+    tool(p, 1, 3, t);
+    p.outline(0, 0, 16, 8);
+    add(scene, `tool-${t}`, p);
+  }
   sh('player', PLAYER_LOOK);
   sh('player-bat', { ...PLAYER_LOOK, tool: 'bat' });
   sh('player-pistol', { ...PLAYER_LOOK, tool: 'pistol' });

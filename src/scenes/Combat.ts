@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { TILE } from '../config';
 import { Pedestrian } from '../entities/Pedestrian';
+import { playAttack } from '../entities/attack';
 import type { Vehicle } from '../entities/Vehicle';
 import {
   absorbDamage, canFire, consumeAmmo, cycleWeapon, deathPenalty, inMeleeArc, pelletAngles, PERSON_EXPLOSION_DAMAGE,
@@ -201,6 +202,7 @@ export class Combat {
       const aim = pointer.positionToCamera(this.game.cameras.main) as Phaser.Math.Vector2;
       angle = Math.atan2(aim.y - origin.y, aim.x - origin.x);
     }
+    if (!driving) playAttack(this.player);
     if (def.melee) this.melee(origin, angle, def.id);
     else {
       this.setArsenal(consumeAmmo(a));
@@ -265,8 +267,21 @@ export class Combat {
     const flash = this.game.add.image(start.x, start.y, 'flash').setRotation(angle).setDepth(15).setBlendMode('ADD');
     this.game.cameras.getCamera('minimap')?.ignore(flash);
     this.game.time.delayedCall(50, () => flash.destroy());
+    if (!own) this.ejectShell(origin, angle, id === 'shotgun' ? 0xc83a2a : 0xd8b040);
     Sound.shot(id as ShotKind);
     this.noise(origin, def.noise, 'shooting');
+  }
+
+  /** Nábojnice vyletí doprava od zbraně, odrazí se a zůstane chvíli ležet. */
+  private ejectShell(origin: Point, angle: number, color: number): void {
+    const side = angle + Math.PI / 2 + (this.game.random() - 0.5) * 0.6;
+    const x = origin.x + Math.cos(angle) * 6;
+    const y = origin.y + Math.sin(angle) * 6;
+    const shell = this.game.add.rectangle(x, y, 2, 1, color).setDepth(8).setRotation(this.game.random() * Math.PI);
+    this.game.cameras.getCamera('minimap')?.ignore(shell);
+    const d = 9 + this.game.random() * 6;
+    this.game.tweens.add({ targets: shell, x: x + Math.cos(side) * d, y: y + Math.sin(side) * d, rotation: shell.rotation + 6, duration: 260, ease: 'Quad.out' });
+    this.game.tweens.add({ targets: shell, alpha: 0, delay: 1800, duration: 600, onComplete: () => shell.destroy() });
   }
 
   /** Paprsek kulky: nejbližší zásah mezi zdí, chodcem a autem. */
@@ -537,6 +552,7 @@ export class Combat {
       p.setRotation(angle);
       if (now > p.attackReadyAt) {
         p.attackReadyAt = now + 0.8;
+        playAttack(p);
         this.damagePlayer(8);
         this.fx.lineStyle(2, 0xffffff, 0.6).beginPath().arc(p.x, p.y, 12, angle - 0.7, angle + 0.7).strokePath();
       }

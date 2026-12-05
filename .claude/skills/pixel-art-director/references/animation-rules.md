@@ -6,6 +6,7 @@
   - Chůze [1, 2, 1, 0, 3, 4, 3, 0] po 3,5 px; běh nad 95 px/s [5, 7, 6, 7] po 8 px.
   - Postavy z `sheet()` mají 10 snímků samy; jiný list se 3 snímky (divočák) dostane náhradní.
 - Otočky chodců plynule (`TURN_RATE` 15 rad/s) přes `Pedestrian.setRotation`; hráč s myší okamžitě.
+- Útok (ADR-047): `playAttack` v `entities/attack.ts`. Snímky 10 švih, 11 pěst/hod, 12 zpětný ráz; nástroj se při švihu točí jako textura `tool-<druh>` kolem ruky (190 ms, z +1,5 na −1,3 rad). Nábojnice po výstřelu hráče.
 - Zásah chodce: `setTintFill` bílá 70 ms (hráč červená 80 ms). Smrt: scale 1,2 → 1 a pootočení 0,6 rad, 260 ms.
 
 ## Vozidla

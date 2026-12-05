@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { TILE } from '../config';
 import { Sound } from '../audio/Sound';
 import { Pedestrian } from '../entities/Pedestrian';
+import { playAttack } from '../entities/attack';
 import type { Vehicle } from '../entities/Vehicle';
 import { darkness, formatClock, GAME_MINUTES_PER_SECOND, isEvening, minuteOfDay } from '../systems/clock';
 import { type Point, rayCircleHit } from '../systems/combat';
@@ -407,6 +408,7 @@ export class Gangs {
   /** Úder zblízka do cíle (hráč, jeho auto, postava nebo auto). */
   private hit(m: Pedestrian, damage: number): void {
     const f = m.foe;
+    playAttack(m);
     const swing = this.game.add.graphics().setDepth(14);
     swing.lineStyle(2, 0xffffff, 0.6).beginPath().arc(m.x, m.y, 14, m.rotation - 0.7, m.rotation + 0.7).strokePath();
     this.game.cameras.getCamera('minimap')?.ignore(swing);
@@ -425,6 +427,7 @@ export class Gangs {
 
   private throw(m: Pedestrian, at: Point, kind: ProjectileKind, damage: number, range: number, spread: number): void {
     const angle = Phaser.Math.Angle.Between(m.x, m.y, at.x, at.y) + (this.game.random() - 0.5) * spread * 2;
+    playAttack(m, true);
     const speed = kind === 'rock' ? 260 : 170;
     const sprite = this.game.add.image(m.x, m.y, `proj-${kind}`).setDepth(13).setRotation(angle);
     this.game.cameras.getCamera('minimap')?.ignore(sprite);

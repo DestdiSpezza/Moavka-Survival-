@@ -50,3 +50,4 @@ Architecture Decision Records: proč je hra takhle, jak je. Každé rozhodnutí 
 | [ADR-044](0044-traktor-u-erka-na-klicky.md) | Traktor u eRka na klíčky od Zjebala | přijato |
 | [ADR-046](0046-mapa-moravky-podle-mapy-cz.md) | Mapa Morávky podle mapy.cz | přijato |
 | [ADR-045](0045-fyzika-aut-kapsle-a-smyk.md) | Fyzika aut: kapsle místo kruhu a skutečný smyk | přijato |
+| [ADR-047](0047-animace-utoku.md) | Animace úderu a střelby | přijato |

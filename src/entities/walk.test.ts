@@ -55,3 +55,20 @@ describe('animace chůze', () => {
     expect(walkFrame(s, 0, 1 / 60, fixed(0))).toBe(0);
   });
 });
+
+describe('animace útoku', () => {
+  it('útok přebije chůzi a po chvíli skončí', async () => {
+    const { startAttack, ATTACK } = await import('./walk');
+    const s = newWalkState();
+    startAttack(s, 'swing');
+    expect(walkFrame(s, 70, 1 / 60)).toBe(ATTACK.swing.frame);
+    for (let i = 0; i < 30; i++) walkFrame(s, 70, 1 / 60);
+    expect(WALK_CYCLE).toContain(walkFrame(s, 70, 1 / 60));
+  });
+
+  it('zpětný ráz trvá kratší dobu než švih', async () => {
+    const { ATTACK } = await import('./walk');
+    expect(ATTACK.shot.dur).toBeLessThan(ATTACK.punch.dur);
+    expect(ATTACK.punch.dur).toBeLessThan(ATTACK.swing.dur);
+  });
+});

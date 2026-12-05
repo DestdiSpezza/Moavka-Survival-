@@ -8,7 +8,7 @@ const { spawn } = require('node:child_process');
 const { chromium } = require('playwright');
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const KEYS = ['player', 'player-f', 'player-bat', 'ped-1', 'npc-vesta', 'npc-ajina', 'gang-hasici', 'cop', 'boar'];
+const KEYS = ['player', 'player-f', 'player-bat', 'player-pistol', 'player-long', 'gang-omladina', 'ped-1', 'npc-vesta', 'npc-ajina', 'gang-hasici', 'cop', 'boar'];
 (async () => {
   const server = spawn('npx', ['vite', 'preview', '--port', '4193', '--strictPort'], { cwd: ROOT, stdio: 'ignore', shell: true });
   for (let i = 0; i < 100; i++) { try { if ((await fetch('http://localhost:4193/')).ok) break; } catch {} await sleep(200); }
@@ -81,6 +81,28 @@ const KEYS = ['player', 'player-f', 'player-bat', 'ped-1', 'npc-vesta', 'npc-aji
     await sleep(6000);
     await snap('stoj');
     console.log('snímky hráče', frames.join(' '));
+
+    // Útok: švih pálkou a výstřel z pistole (výřezy těsně po kliknutí).
+    const attack = async (weapon, tag, delays) => {
+      for (const d of delays) {
+        await G((w) => { const g = window.__game.scene.getScene('Game'); const a = g.player.arsenal; if (!a.owned.includes(w)) a.owned.push(w); a.ammo[w] = 50; a.current = w; g.player.updateLook(); g.combat.cooldown = 0; }, weapon);
+        await page.mouse.move(700, 270);
+        await sleep(250);
+        await page.mouse.down();
+        await sleep(d);
+        // Zastavit herní smyčku, ať je výřez přesně v té chvíli.
+        await G(() => window.__game.loop.sleep());
+        await snap(`${tag}${d}`);
+        await G(() => window.__game.loop.wake());
+        await page.mouse.up();
+        await sleep(600);
+      }
+    };
+    frames.length = 0;
+    await attack('bat', 'palka', [16, 60, 120]);
+    await attack('pistol', 'pistole', [10, 40]);
+    await attack('fists', 'pest', [16, 80]);
+    console.log('snímky útoku', frames.join(' '));
   } finally {
     console.log('errors', errors.length ? errors : 'none');
     await browser.close();

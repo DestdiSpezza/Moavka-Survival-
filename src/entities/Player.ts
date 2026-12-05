@@ -43,7 +43,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     this.arrows = kb.createCursorKeys(); // šipky jako alternativa k WASD
   }
 
-  private walk = newWalkState();
+  walk = newWalkState();
 
   preUpdate(time: number, delta: number): void {
     super.preUpdate(time, delta);
