@@ -22,6 +22,8 @@ export interface PushBody {
 }
 
 export interface PushResult {
+  /** Směr dotyku od A k B. */
+  normal: { x: number; y: number };
   /** Posun pozice a nová rychlost obou těl. */
   a: { dx: number; dy: number; vx: number; vy: number };
   b: { dx: number; dy: number; vx: number; vy: number };
@@ -69,7 +71,17 @@ export function resolvePush(a0: PushBody, b0: PushBody, rules = true): PushResul
   }
   // Zabrzděné auto, které se nepohnulo, si nechá svou rychlost.
   return {
+    normal: { x: nx, y: ny },
     a: { dx: -nx * overlap * shareA, dy: -ny * overlap * shareA, vx: a.vx + nx * ja, vy: a.vy + ny * ja },
     b: { dx: nx * overlap * (1 - shareA), dy: ny * overlap * (1 - shareA), vx: b.vx + nx * jb, vy: b.vy + ny * jb },
   };
+}
+
+/**
+ * Síla nárazu: rozdíl rychlostí ve směru dotyku (normála `n` od A k B).
+ * Auta, která se o sebe jen otřou bokem (protijedoucí v úzké zatáčce), mají
+ * velký rozdíl rychlostí, ale do sebe skoro nenarazí.
+ */
+export function impactSpeed(va: { x: number; y: number }, vb: { x: number; y: number }, n: { x: number; y: number }): number {
+  return Math.abs((va.x - vb.x) * n.x + (va.y - vb.y) * n.y);
 }

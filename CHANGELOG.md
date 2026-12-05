@@ -10,6 +10,11 @@ Co přibylo, po fázích a dnech. Nejnovější nahoře. Podrobnosti v commitech
 - Z pistole a samopalu odletují nábojnice, z brokovnice červené patrony.
 - Animují se i rváči, skupiny a policajti.
 
+### Srážky celou délkou i pro provoz (ADR-045)
+- Auta v provozu se teď srážejí celou délkou i mezi sebou, ne jen kolečkem uprostřed.
+- Otření bokem už není nehoda: síla nárazu se bere jen ve směru dotyku.
+- Auta v provozu už nekrouží kolem bodu trasy, na který nedotočí.
+
 ## 2026-12-04
 
 ### Mapa Morávky podle mapy.cz (ADR-046)

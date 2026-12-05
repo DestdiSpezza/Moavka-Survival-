@@ -55,6 +55,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       const v = g.addVehicle('osobak', x, y, 0, 1);
       g.player.body.reset(x, y);
       g.enterVehicle(v);
+      window.__testCar = v;
       return { wall: b.x * T, x, y };
     });
     // Každý snímek: není čumák ani kufr v pevné dlaždici?
@@ -89,9 +90,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     // Pěšák u čumáku zaparkovaného auta: odsune se ven z auta.
     const ped = await G(() => {
       const g = window.__game.scene.getScene('Game');
-      const v = g.driving;
-      g.exitVehicle();
-      window.__testCar = v;
+      const v = window.__testCar;
+      if (g.driving) g.exitVehicle();
       v.body.setVelocity(0, 0);
       v.drive = { angle: v.rotation, vx: 0, vy: 0 };
       const nx = v.x + Math.cos(v.rotation) * 8;

@@ -265,26 +265,24 @@ export class Vehicle extends Phaser.Physics.Arcade.Sprite {
 /**
  * Srážka dvou aut podle váhy (ADR-032): posune těla a změní rychlosti.
  * Auta jsou kapsle, takže se nepřekrývají čumákem ani kufrem.
- * `rules = false` pro srážky dvou aut z provozu (kruhy, jen dělení podle váhy).
- * Vrací false, když se nepřekrývají. Vrak se nehne.
+ * `rules = false` pro srážky dvou aut z provozu (jen dělení podle váhy).
+ * Vrací normálu dotyku (od A k B), nebo null, když se nepřekrývají. Vrak se nehne.
  */
-export function pushApart(a: Vehicle, b: Vehicle, rules = true): boolean {
+export function pushApart(a: Vehicle, b: Vehicle, rules = true): { x: number; y: number } | null {
   const ba = a.body as Phaser.Physics.Arcade.Body;
   const bb = b.body as Phaser.Physics.Arcade.Body;
   const ca = a.capsule();
   const cb = b.capsule();
   // Rychlé odmítnutí: středy daleko od sebe.
   const reach = a.spec.length / 2 + b.spec.length / 2;
-  if (Math.abs(ba.center.x - bb.center.x) > reach || Math.abs(ba.center.y - bb.center.y) > reach) return false;
-  // Dvě auta z provozu: jako dřív jen kruhy přes střed. Trasy provozu mají ostré vracáky,
-  // kde se protijedoucí auta míjí těsněji než na délku auta (soak: s kapslí 4× víc nehod).
-  const near = rules ? closestPoints(ca, cb) : { px: ba.center.x, py: ba.center.y, qx: bb.center.x, qy: bb.center.y };
+  if (Math.abs(ba.center.x - bb.center.x) > reach || Math.abs(ba.center.y - bb.center.y) > reach) return null;
+  const near = closestPoints(ca, cb);
   const res = resolvePush(
     { x: near.px, y: near.py, r: ca.r, vx: ba.velocity.x, vy: ba.velocity.y, w: a.wrecked ? Infinity : a.spec.weight, braked: a.braked },
     { x: near.qx, y: near.qy, r: cb.r, vx: bb.velocity.x, vy: bb.velocity.y, w: b.wrecked ? Infinity : b.spec.weight, braked: b.braked },
     rules,
   );
-  if (!res) return false;
+  if (!res) return null;
   for (const [v, body, r] of [[a, ba, res.a], [b, bb, res.b]] as const) {
     if (v.wrecked) continue;
     v.bumped = true;
@@ -295,5 +293,5 @@ export function pushApart(a: Vehicle, b: Vehicle, rules = true): boolean {
     // Pro výpočet poškození v tick(): auto se něčeho dotklo.
     body.touching.none = false;
   }
-  return true;
+  return res.normal;
 }

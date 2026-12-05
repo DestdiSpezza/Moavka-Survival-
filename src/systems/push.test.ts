@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { resolvePush, type PushBody } from './push';
+import { impactSpeed, resolvePush, type PushBody } from './push';
 import { VEHICLE_TYPES } from '../world/vehicles';
 
 const body = (x: number, vx: number, w: number): PushBody => ({ x, y: 0, r: 6, vx, vy: 0, w });
@@ -46,5 +46,12 @@ describe('odtlačování aut', () => {
     expect(r.a.dx).toBeCloseTo(-2);
     expect(r.a.vx).toBeLessThanOrEqual(0);
     expect(resolvePush(body(0, 0, 1), body(20, 0, 1))).toBeNull();
+  });
+
+  it('náraz zezadu je náraz, otření bokem ne', () => {
+    // Najetí zezadu: dotyk ve směru jízdy.
+    expect(impactSpeed({ x: 80, y: 0 }, { x: 0, y: 0 }, { x: 1, y: 0 })).toBeCloseTo(80);
+    // Protijedoucí auta se otřou bokem: rozdíl 50 px/s, ale do sebe jen 3 px/s.
+    expect(impactSpeed({ x: 25, y: 3 }, { x: -25, y: 0 }, { x: 0, y: 1 })).toBeCloseTo(3);
   });
 });

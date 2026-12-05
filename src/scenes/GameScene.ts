@@ -7,11 +7,12 @@ import { paintGround } from '../art/ground';
 import { paintWater } from '../art/water';
 import { pushApart, Vehicle } from '../entities/Vehicle';
 import { pushOutOfCapsule } from '../systems/capsule';
+import { impactSpeed } from '../systems/push';
 import { WEAPONS } from '../systems/combat';
 import { explosionDamageAt, EXPLOSION_RADIUS } from '../systems/damage';
 import { findPath } from '../systems/pathfind';
 import { createRng } from '../systems/rng';
-import { isAhead, type Point, steerToward } from '../systems/trafficAi';
+import { angleDiff, isAhead, type Point, steerToward } from '../systems/trafficAi';
 import { brakeToStop, type DriveInput, lateralSpeed, surfaceFor, toKmh } from '../systems/vehicleModel';
 import { T } from '../texts/cs';
 import { type AreaDef, type AreaId, AREAS, placeLabel } from '../world/areas';
@@ -968,7 +969,8 @@ export class GameScene extends Phaser.Scene {
         const b = vs[j];
         if (!b.active || b.scripted || !b.body || (a.wrecked && b.wrecked)) continue;
         const rules = a === this.driving || b === this.driving || a.isPolice || b.isPolice;
-        if (pushApart(a, b, rules)) this.onVehicleHit(a, b);
+        const n = pushApart(a, b, rules);
+        if (n) this.onVehicleHit(a, b, n);
       }
     }
     const solidAt = (tx: number, ty: number) => {
@@ -991,17 +993,15 @@ export class GameScene extends Phaser.Scene {
   }
 
   /** Náraz dvou aut: útok na policii, nehody a hádky řidičů. */
-  private onVehicleHit(va: Vehicle, vb: Vehicle): void {
+  private onVehicleHit(va: Vehicle, vb: Vehicle, normal: { x: number; y: number }): void {
     // Naražení do policejního auta je útok na policii.
     const other = va === this.driving ? vb : vb === this.driving ? va : null;
     if (other && Math.abs(this.driving!.speed) > 40) {
       other.playerHitAt = this.time.now / 1000;
       if (other.isPolice) this.events.emit('crime', { x: this.driving!.x, y: this.driving!.y, kind: 'rammedCop' });
     }
-    // Síla nárazu: rozdíl rychlostí před srážkou.
-    const la = va.lastVelocity;
-    const lb = vb.lastVelocity;
-    const impact = Math.hypot(la.x - lb.x, la.y - lb.y);
+    // Síla nárazu: rozdíl rychlostí před srážkou ve směru dotyku (otření bokem není nehoda).
+    const impact = impactSpeed(va.lastVelocity, vb.lastVelocity, normal);
     if (impact < CRASH_SPEED) return;
     if (va.driver === 'npc' && vb.driver === 'npc') this.incidents.onCrash(va, vb, impact);
     else if (other && other.driver === 'npc') this.incidents.onPlayerCrash(other, impact);
@@ -1147,7 +1147,13 @@ export class GameScene extends Phaser.Scene {
     if (this.elapsed < t.hold) return brakeToStop(v.speed);
 
     let target = t.path[t.idx];
-    if (target && Phaser.Math.Distance.Between(v.x, v.y, target.x, target.y) < 14) {
+    // Bod trasy je za námi, nebo tak blízko do boku, že ho auto neobjede (nejmenší
+    // poloměr otáčení je ~23 px): jet na další, jinak by kroužilo kolem dokola.
+    const passed = (p: Point) => {
+      const d = Phaser.Math.Distance.Between(v.x, v.y, p.x, p.y);
+      return d < 14 || (d < 28 && Math.abs(angleDiff(v.drive.angle, Math.atan2(p.y - v.y, p.x - v.x))) > 1.2);
+    };
+    if (target && passed(target)) {
       t.idx++;
       target = t.path[t.idx];
     }
