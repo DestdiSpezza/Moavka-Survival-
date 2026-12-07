@@ -96,7 +96,7 @@ export class TouchScene extends Phaser.Scene {
     const sm = this.scene.manager;
     const on = (k: string) => sm.isActive(k);
     if (on('Dialog') || on('Pause') || on('Settings') || on('Controls') || on('Title') || on('Hero') || on('Splash') || on('Prolog')) return 'hidden';
-    if (!on('Game') && !on('Pub')) return 'hidden';
+    if (!on('Game') && !on('Pub') && !on('Hraz')) return 'hidden';
     const cut = this.registry.get('cutscene') as { hint: string } | null | undefined;
     if (cut) return cut.hint ? 'cutscene' : 'hidden';
     if (on('Game') && this.registry.get('menu')) return 'menu';

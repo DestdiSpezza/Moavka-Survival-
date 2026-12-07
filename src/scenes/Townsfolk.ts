@@ -4,6 +4,7 @@ import { Pedestrian } from '../entities/Pedestrian';
 import type { Dialog, DialogOption } from '../story/dialog';
 import { NPCS, OMLADINA, type NpcId } from '../story/npcs';
 import { omladinaChat } from '../story/omladina';
+import { pepaChat } from '../story/hraz';
 import { pixelFont } from './BootScene';
 import type { GameScene } from './GameScene';
 
@@ -33,7 +34,12 @@ export class Townsfolk {
     const s = game.world.spots;
     if (s.kobyla) this.add('kobyla', (s.kobyla.x) * TILE, (s.kobyla.y) * TILE);
     if (s.denny) this.add('dennyVysoky', (s.denny.x) * TILE, (s.denny.y) * TILE);
-    if (game.area.id === 'moravka') this.addOmladina();
+    if (game.area.id === 'moravka') {
+      this.addOmladina();
+      // Hasič Pepa před zbrojnicí (mise Najdi Lakatoše, ADR-048).
+      const h = game.world.buildings.find((b) => b.name === 'Hasiči');
+      if (h) this.add('pepa', (h.x + h.w / 2 + 1.5) * TILE, (h.y + h.h + 1.2) * TILE);
+    }
   }
 
   /** Omladina s misemi (ADR-037): tři u hřiště (Přčka s BMW, Awe, Mini Vesta s babetou), Natala u Chaty. */
@@ -114,7 +120,11 @@ export class Townsfolk {
 
   talkTo(f: Folk): void {
     const story = this.game.story;
-    if (f.id === 'kobyla') story.talk('kobyla2');
+    if (f.id === 'kobyla') {
+      // Mise může Renatu „přebrat“ (drby o Lakatošovi).
+      const hook = story.job?.dialogFor('kobyla', 'kobyla2');
+      story.talk(hook ?? 'kobyla2');
+    } else if (f.id === 'pepa') story.talkNpc('pepa', 'Game', pepaChat());
     else if (f.id === 'dennyVysoky') story.talkNpc('dennyVysoky', 'Game', this.garageDialog());
     else if (OMLADINA.includes(f.id)) story.talkNpc(f.id, 'Game', omladinaChat(f.id));
   }
@@ -146,7 +156,7 @@ export class Townsfolk {
     const g = this.game;
     const f = this.folk.find((x) => x.id === 'dennyVysoky');
     // Při misi „Auto pro Dennyho“ řeší příjezd k garáži mise.
-    if (!f || g.story.inputBlocked || g.story.state.job === 'denny-auto') return;
+    if (!f || g.story.inputBlocked || g.story.state.job === 'denny-auto' || g.story.job?.blocksGarage()) return;
     const focus = g.driving ?? g.player;
     const d = Phaser.Math.Distance.Between(focus.x, focus.y, f.home.x, f.home.y);
     if (d > 70) this.dennyOffered = false;

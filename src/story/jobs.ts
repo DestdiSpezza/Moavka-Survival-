@@ -7,7 +7,8 @@ import type { NpcId } from './npcs';
 
 export type JobId =
   | 'omyx-caj' | 'zjebal-domu' | 'denny-auto' | 'sochar-leseni' | 'metejka-kulecnik' | 'vesta-jerab' | 'kibi-schovej' | 'plotkova-flasky'
-  | 'prcka-nafta' | 'awe-karel' | 'natala-pohreb' | 'minivesta-babeta';
+  | 'prcka-nafta' | 'awe-karel' | 'natala-pohreb' | 'minivesta-babeta'
+  | 'pepa-lakatos' | 'vesta-obchod' | 'prchard-pivo' | 'prchard-kontrola';
 
 export interface JobDef {
   id: JobId;
@@ -19,6 +20,10 @@ export interface JobDef {
   reward: { money: number; rel: number };
   /** Mise od Omladiny (ADR-037): nepočítá se do konce Aktu 1, hýbe respektem skupin. */
   omladina?: boolean;
+  /** Vedlejší mise (Hasiči): nepočítá se do konce Aktu 1. */
+  side?: boolean;
+  /** Finále aktu: jde vzít až po všech ostatních misích v eRku a uzavře akt. */
+  finale?: boolean;
 }
 
 export const JOBS: JobDef[] = [
@@ -36,7 +41,21 @@ export const JOBS: JobDef[] = [
   { id: 'awe-karel', giver: 'awe', title: 'Kde je Karel', requires: [], reward: { money: 500, rel: 20 }, omladina: true },
   { id: 'natala-pohreb', giver: 'natala', title: 'Pohřeb v lese', requires: ['denny-auto'], reward: { money: 800, rel: 20 }, omladina: true },
   { id: 'minivesta-babeta', giver: 'miniVesta', title: 'Babeta', requires: ['vesta-jerab'], reward: { money: 450, rel: 15 }, omladina: true },
+  // Komplikované mise (zadání ze 7. 12. 2026, ADR-048): víc fází, zvrat, volba s následky.
+  { id: 'pepa-lakatos', giver: 'pepa', title: 'Najdi Lakatoše', requires: [], reward: { money: 0, rel: 15 }, side: true },
+  { id: 'vesta-obchod', giver: 'vesta', title: 'Obchod do eRka', requires: ['vesta-jerab'], reward: { money: 700, rel: 15 } },
+  { id: 'prchard-pivo', giver: 'prchard', title: 'Pivo od konkurence', requires: [], reward: { money: 600, rel: 20 } },
 ];
+
+/** Finále Aktu 1 (ADR-048): Prchard, až budou hotové všechny ostatní mise v eRku. */
+JOBS.push({
+  id: 'prchard-kontrola',
+  giver: 'prchard',
+  title: 'Zavřou eRko',
+  requires: JOBS.filter((j) => !j.omladina && !j.side).map((j) => j.id),
+  reward: { money: 0, rel: 25 },
+  finale: true,
+});
 
 // ---------- Awe: Karel ----------
 
@@ -99,8 +118,15 @@ export function jobOf(id: string): JobDef | null {
   return JOBS.find((j) => j.id === id) ?? null;
 }
 
-export function jobBy(npc: NpcId): JobDef | null {
-  return JOBS.find((j) => j.giver === npc) ?? null;
+/**
+ * Mise, o které postava zrovna mluví: rozdělaná, jinak první, kterou jde vzít,
+ * jinak první, která na něco čeká, jinak poslední hotová (Vesta a Prchard mají víc misí).
+ */
+export function jobBy(npc: NpcId, active = '', flags: readonly string[] = []): JobDef | null {
+  const mine = JOBS.filter((j) => j.giver === npc);
+  if (!mine.length) return null;
+  const st = (j: JobDef) => jobStatus(j.id, active, flags);
+  return mine.find((j) => st(j) === 'active') ?? mine.find((j) => st(j) === 'open') ?? mine.find((j) => st(j) === 'busy') ?? mine.find((j) => st(j) !== 'done') ?? mine[mine.length - 1];
 }
 
 export const doneFlag = (id: JobId) => `job:${id}`;
@@ -119,9 +145,9 @@ export function jobStatus(id: JobId, active: string, flags: readonly string[]): 
   return active ? 'busy' : 'open';
 }
 
-/** Všechny mise v eRku hotové? (Omladina se do konce Aktu 1 nepočítá.) */
+/** Všechny mise v eRku hotové? (Omladina, Hasiči a finále se nepočítají; finále se pak odemkne.) */
 export function allJobsDone(flags: readonly string[]): boolean {
-  return JOBS.every((j) => j.omladina || flags.includes(doneFlag(j.id)));
+  return JOBS.every((j) => j.omladina || j.side || j.finale || flags.includes(doneFlag(j.id)));
 }
 
 // ---------- Zjebal: časový limit ----------
@@ -177,4 +203,73 @@ export function dennyAccepts(hpFraction: number, wanted: number, kind: string): 
   if (wanted > 0) return 'wanted';
   if (hpFraction < DENNY_MIN_HP) return 'damaged';
   return 'ok';
+}
+
+// ---------- Náklad (Obchod do eRka, Pivo od konkurence, ADR-048) ----------
+
+/**
+ * Kolik procent nákladu se ztratí za snímek: nárazy (úbytek zdraví auta) a prudké zatáčky
+ * ve vysoké rychlosti (boční zrychlení = úhlová rychlost × rychlost). Sudy se kutálejí víc než regál.
+ */
+export const CARGO = { hitFactor: 1.6, turnLimit: 150, turnFactor: 0.09 };
+
+export function cargoLoss(hpDrop: number, maxHp: number, turnRate: number, speed: number, dt: number, rolls: boolean): number {
+  const hit = hpDrop > 0 ? (hpDrop / maxHp) * 100 * CARGO.hitFactor : 0;
+  const lateral = Math.abs(turnRate * speed);
+  const limit = rolls ? CARGO.turnLimit * 0.8 : CARGO.turnLimit;
+  const turn = lateral > limit ? (lateral - limit) * CARGO.turnFactor * (rolls ? 1.5 : 1) * dt : 0;
+  return hit + turn;
+}
+
+/** Čím jde vozit regál nebo sudy (osobák je malý, kolo a skútr jsou vtip). */
+export function carriesCargo(kind: string): boolean {
+  return kind === 'dodavka' || kind === 'terenak' || kind === 'traktor' || kind === 'jerab';
+}
+
+/** Obchod do eRka: pod tolik procent zboží mise padá. */
+export const SHOP_MIN = 60;
+
+// ---------- Pivo od konkurence ----------
+
+/** Sudy ve sklepě Hospůdky; dovézt se jich musí aspoň tři. */
+export const BARRELS = { stock: 5, need: 3, buyPrice: 800, haggledPrice: 500 };
+
+/** Kolik sudů zbývá při daném stavu nákladu (každý ztracený kus je jeden sud, co vypadl). */
+export function barrelsLeft(loaded: number, cargoPct: number): number {
+  return Math.max(0, Math.min(loaded, Math.ceil((loaded * cargoPct) / 100 - 1e-9)));
+}
+
+/**
+ * Hluk ve sklepě v noci (Lojza spí nad hospodou): sprint a kutálení sudu hlučí, ticho se
+ * vrací pomalu. Na 100 se Lojza probudí.
+ */
+export const NOISE = { barrel: 30, sprint: 50, walk: 4, decay: 9, wake: 100 };
+
+export function noiseStep(noise: number, dt: number, speed: number): number {
+  const add = speed > 95 ? NOISE.sprint : speed > 10 ? NOISE.walk : 0;
+  return Math.max(0, noise + (add - NOISE.decay) * dt);
+}
+
+/** Spí Lojza? (od jedenácti večer do pěti ráno; Hospůdka je pak zavřená) */
+export function lojzaAsleep(minute: number): boolean {
+  const h = Math.floor(minute / 60) % 24;
+  return h >= 23 || h < 5;
+}
+
+// ---------- Najdi Lakatoše ----------
+
+export const LAKATOS = { debt: 1200, clues: ['prchard', 'kobyla', 'avie'] as const, lostAfter: 14 };
+export type LakatosClue = (typeof LAKATOS.clues)[number];
+
+// ---------- Zavřou eRko (finále Aktu 1) ----------
+
+export type PrepTask = 'traktor' | 'kofola' | 'omyx' | 'auto' | 'metejka';
+export const PREP_TASKS: PrepTask[] = ['traktor', 'kofola', 'omyx', 'auto', 'metejka'];
+/** Čas na přípravu (s) a kolik bodů musí kontrola dát, aby eRko prošlo. */
+export const INSPECTION = { prepTime: 330, pass: 3, bluff: 0.4, bribe: 1000 };
+
+/** Výsledek jedné otázky kontroly: připravené = bod, blaf = bod jen se štěstím. */
+export function inspectionPoint(prepared: boolean, bluffRoll: number): number {
+  if (prepared) return 1;
+  return bluffRoll < INSPECTION.bluff ? 1 : 0;
 }

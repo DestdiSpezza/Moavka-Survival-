@@ -24,6 +24,10 @@ Když číslo měníš, uprav i tenhle soubor.
 | Jeřáb pro Vestu | 700 (nejtěžší: přejezd oblastí, bez hvězd) |
 | Schovej Kibiho | 300 |
 | Flašky pro Omladinu | 400 |
+| Obchod do eRka | 700 (zboží aspoň 60 %) |
+| Pivo od konkurence | 600 (+300 od Omyxe; koupě sudů 800 / 500) |
+| Najdi Lakatoše | 500 / 300 / 200 + 300 podle volby (dluh u Lojzy 1200) |
+| Zavřou eRko (finále) | 1000 (úplatek 1000, příprava 330 s, 3 body z 5) |
 Vztah se zadavatelem: +10 až +20. Respekt skupiny za pomoc: `helpMember` +3.
 
 ## Časy a šance

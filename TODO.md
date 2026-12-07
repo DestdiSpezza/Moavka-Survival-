@@ -100,7 +100,8 @@ U každé položky je důvod, proč teď ne, a co ji podmiňuje.
 
 ## Mapa Morávky (ADR-046)
 
-- [ ] Mise v Hospůdce u Hráze. **Nejdřív probrat s autorem**, pak navrhnout.
+- [x] Mise v Hospůdce u Hráze (ADR-048: Lakatoš, Pivo od konkurence, Kofola ve finále).
+- [ ] Akt 2: Válka hospod. Mise čekají na zadání.
 - [ ] Pořádné kontejnery na sběrném dvoře (teď jsou jednoduché, kreslené kódem). **Nejdřív probrat s autorem**, jak mají vypadat.
 - [ ] Dům u Petra: kdo je Petr a co tam bude.
 - [ ] Přehrada je zkrácená; víc podle skutečnosti, až bude podklad z mapy.cz i pro jih obce.

@@ -51,3 +51,4 @@ Architecture Decision Records: proč je hra takhle, jak je. Každé rozhodnutí 
 | [ADR-046](0046-mapa-moravky-podle-mapy-cz.md) | Mapa Morávky podle mapy.cz | přijato |
 | [ADR-045](0045-fyzika-aut-kapsle-a-smyk.md) | Fyzika aut: kapsle místo kruhu a skutečný smyk | přijato |
 | [ADR-047](0047-animace-utoku.md) | Animace úderu a střelby | přijato |
+| [ADR-048](0048-komplikovane-mise-a-konec-aktu-1.md) | Komplikované mise, Hospůdka u Hráze a konec Aktu 1 | přijato |

@@ -70,6 +70,14 @@ export class Economy {
     this.keys = ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE'].map((k) => kb.addKey(k));
   }
 
+  /** Vesta má obchod v eRku (mise Obchod do eRka, ADR-048): „pod pultem“ je u dveří eRka. */
+  moveShopTo(at: { x: number; y: number }): void {
+    const shop = this.places.find((p) => p.kind === 'shop');
+    if (!shop || !this.vestaShop) return;
+    shop.at = { ...at };
+    shop.marker.setPosition(at.x, at.y);
+  }
+
   private addPlace(kind: PlaceKind, at: { x: number; y: number }, name: string, color: number): void {
     const g = this.game;
     const ring = g.add.rectangle(0, 0, 16, 16, color, 0.35).setStrokeStyle(2, color);

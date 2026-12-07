@@ -560,6 +560,18 @@ export class GameScene extends Phaser.Scene {
     }
   }
 
+  /** Auto v provozu, které vyjede z místa nejblíž bodu `p` (útěk kontrolora, ADR-048). */
+  addTrafficVehicleNear(kind: VehicleKind, p: Point): Vehicle {
+    let best = { d: Infinity, path: 0, idx: 0 };
+    this.paths.forEach((path, pi) => {
+      for (let i = 0; i < path.length - 2; i++) {
+        const d = Phaser.Math.Distance.Between(path[i].x, path[i].y, p.x, p.y);
+        if (d < best.d) best = { d, path: pi, idx: i };
+      }
+    });
+    return this.addTrafficVehicle(kind, best.path, best.idx, true);
+  }
+
   /** Auto v provozu na zadané trase (zakázky: konvoj). */
   addTrafficVehicle(kind: VehicleKind, pathIndex: number, idx: number, noRespawn: boolean): Vehicle {
     const path = this.paths[pathIndex];
@@ -745,6 +757,7 @@ export class GameScene extends Phaser.Scene {
     if ((Phaser.Input.Keyboard.JustDown(this.keys.enter) || took('action')) && !this.player.dead && !this.story.inputBlocked) {
       const folk = this.townsfolk.nearby();
       if (this.story.nearPubDoor()) this.story.enterPub();
+      else if (this.story.nearHrazDoor()) this.story.enterHraz();
       else if (this.story.job?.interact()) {
         // Mise si E vzala sama.
       } else if (folk) this.townsfolk.talkTo(folk);
@@ -792,7 +805,7 @@ export class GameScene extends Phaser.Scene {
     this.registry.set('zone', zone === 'Morávka' ? this.area.name : placeLabel(this.area.id, zone));
     this.registry.set('tile', this.driving ? -1 : this.world.tiles[ty]?.[tx]);
     this.registry.set('vehicle', this.driving ? this.vehicleHud(this.driving) : null);
-    this.registry.set('prompt', this.driving || this.player.dead || this.story.inputBlocked ? '' : this.story.nearPubDoor() ? 'E: vejít do eRka' : this.townsfolk.nearby() ? 'E: promluvit' : this.enterPrompt() || (this.pals.talkable() ? 'E: promluvit' : ''));
+    this.registry.set('prompt', this.driving || this.player.dead || this.story.inputBlocked ? '' : this.story.nearPubDoor() ? 'E: vejít do eRka' : this.story.nearHrazDoor() ? 'E: vejít do Hospůdky u Hráze' : this.townsfolk.nearby() ? 'E: promluvit' : this.enterPrompt() || (this.pals.talkable() ? 'E: promluvit' : ''));
     this.combat.update(dt);
     this.police.update(dt);
     this.gangs.update(dt);

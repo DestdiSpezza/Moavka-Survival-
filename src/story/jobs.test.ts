@@ -1,13 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import { ajinaClock, allJobsDone, pubTractorLocked, zjebalClock, bottlesEnough, carriesPassenger, poolRound, dennyAccepts, doneFlag, jobBy, JOBS, jobStatus, karelPlan, KAREL_RIVALS, KAREL_SPOTS, rideTimeLimit } from './jobs';
+import { ajinaClock, allJobsDone, pubTractorLocked, zjebalClock, bottlesEnough, carriesPassenger, poolRound, dennyAccepts, doneFlag, jobBy, JOBS, jobStatus, karelPlan, KAREL_RIVALS, KAREL_SPOTS, rideTimeLimit, cargoLoss, carriesCargo, barrelsLeft, noiseStep, NOISE, lojzaAsleep, inspectionPoint, INSPECTION } from './jobs';
 
 describe('mise v eRku', () => {
-  it('osm misí od štamgastů a čtyři od Omladiny, každou dává někdo jiný', () => {
-    expect(JOBS.map((j) => j.giver)).toEqual(['omyx', 'zjebal', 'dennyVysoky', 'dennySochar', 'metejka', 'vesta', 'kibi', 'plotkova', 'prcka', 'awe', 'natala', 'miniVesta']);
-    expect(new Set(JOBS.map((j) => j.giver)).size).toBe(JOBS.length);
+  it('mise od štamgastů, Omladiny, Hasičů a finále; Vesta a Prchard maj dvě', () => {
+    expect(JOBS.map((j) => j.giver)).toEqual(['omyx', 'zjebal', 'dennyVysoky', 'dennySochar', 'metejka', 'vesta', 'kibi', 'plotkova', 'prcka', 'awe', 'natala', 'miniVesta', 'pepa', 'vesta', 'prchard', 'prchard']);
     expect(jobBy('omyx')?.id).toBe('omyx-caj');
     expect(jobBy('kibi')?.id).toBe('kibi-schovej');
-    expect(jobBy('prchard')).toBeNull();
+    expect(jobBy('ajina')).toBeNull();
+    // Vesta: nejdřív jeřáb, obchod až po něm.
+    expect(jobBy('vesta')?.id).toBe('vesta-jerab');
+    expect(jobBy('vesta', '', [doneFlag('vesta-jerab')])?.id).toBe('vesta-obchod');
+    expect(jobBy('vesta', 'vesta-obchod', [doneFlag('vesta-jerab')])?.id).toBe('vesta-obchod');
+    // Prchard: pivo hned, finále až po všem ostatním v eRku.
+    expect(jobBy('prchard')?.id).toBe('prchard-pivo');
+    const others = JOBS.filter((j) => !j.omladina && !j.side && !j.finale).map((j) => doneFlag(j.id));
+    expect(jobStatus('prchard-kontrola', '', others.slice(1))).toBe('locked');
+    expect(jobStatus('prchard-kontrola', '', others)).toBe('open');
+    expect(jobBy('prchard', '', others)?.id).toBe('prchard-kontrola');
+    expect(jobBy('prchard', '', [...others, doneFlag('prchard-kontrola')])?.id).toBe('prchard-kontrola');
   });
 
   it('kulečník: rada je bezpečná, posunutá koule riskantní; flašky musí stačit na zastávky', () => {
@@ -32,6 +42,8 @@ describe('mise v eRku', () => {
     expect(allJobsDone(JOBS.map((j) => doneFlag(j.id)))).toBe(true);
     // Omladina se do konce Aktu 1 nepočítá.
     expect(allJobsDone(JOBS.filter((j) => !j.omladina).map((j) => doneFlag(j.id)))).toBe(true);
+    // Hasiči (Lakatoš) a finále taky ne.
+    expect(allJobsDone(JOBS.filter((j) => !j.omladina && !j.side && !j.finale).map((j) => doneFlag(j.id)))).toBe(true);
   });
 
   it('Omladina: Raškovice až po jeřábu, pohřeb až po Dennyho autu', () => {
@@ -86,5 +98,49 @@ describe('mise v eRku', () => {
     expect(pubTractorLocked([])).toBe(true);
     expect(pubTractorLocked([doneFlag('omyx-caj')])).toBe(true);
     expect(pubTractorLocked([doneFlag('zjebal-domu')])).toBe(false);
+  });
+});
+
+describe('komplikované mise (ADR-048)', () => {
+  it('náklad: nárazy a prudké zatáčky berou procenta, sudy víc než regál', () => {
+    expect(cargoLoss(0, 150, 0, 150, 0.016, false)).toBe(0);
+    expect(cargoLoss(15, 150, 0, 0, 0.016, false)).toBeCloseTo(16);
+    // Mírná zatáčka nic, ostrá ve vysoké rychlosti ano.
+    expect(cargoLoss(0, 150, 0.5, 150, 0.1, false)).toBe(0);
+    const regal = cargoLoss(0, 150, 2, 150, 0.1, false);
+    const sudy = cargoLoss(0, 150, 2, 150, 0.1, true);
+    expect(regal).toBeGreaterThan(0);
+    expect(sudy).toBeGreaterThan(regal);
+    expect(carriesCargo('dodavka')).toBe(true);
+    expect(carriesCargo('osobak')).toBe(false);
+  });
+
+  it('sudy: kolik zbývá podle stavu nákladu', () => {
+    expect(barrelsLeft(5, 100)).toBe(5);
+    expect(barrelsLeft(5, 81)).toBe(5);
+    expect(barrelsLeft(5, 80)).toBe(4);
+    expect(barrelsLeft(5, 59)).toBe(3);
+    expect(barrelsLeft(4, 0)).toBe(0);
+  });
+
+  it('hluk ve sklepě: sprint budí, chůze s pauzami ne', () => {
+    let n = 0;
+    for (let i = 0; i < 60; i++) n = noiseStep(n, 0.05, 70);
+    expect(n).toBe(0);
+    n = 0;
+    for (let i = 0; i < 60; i++) n = noiseStep(n, 0.05, 120);
+    expect(n).toBeGreaterThan(NOISE.wake);
+    // Tři sudy hned po sobě vzbudí Lojzu, s pauzou pět sekund ne.
+    expect(3 * NOISE.barrel + 20).toBeGreaterThanOrEqual(NOISE.wake);
+    expect(Math.max(0, NOISE.barrel - 5 * NOISE.decay) + NOISE.barrel).toBeLessThan(NOISE.wake);
+    expect(lojzaAsleep(23 * 60 + 30)).toBe(true);
+    expect(lojzaAsleep(14 * 60)).toBe(false);
+  });
+
+  it('kontrola: připravená věc je jistý bod, blaf jen se štěstím', () => {
+    expect(inspectionPoint(true, 0.99)).toBe(1);
+    expect(inspectionPoint(false, 0.1)).toBe(1);
+    expect(inspectionPoint(false, 0.9)).toBe(0);
+    expect(INSPECTION.pass).toBeLessThanOrEqual(5);
   });
 });

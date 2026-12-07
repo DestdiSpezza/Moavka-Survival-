@@ -3,13 +3,14 @@
 > Tenhle soubor je „paměť“ projektu: kde jsme skončili, co je rozdělané, co čeká na autora.
 > Aktualizuj ho na konci každé větší práce (spolu s [CHANGELOG.md](../CHANGELOG.md) a [TODO.md](../TODO.md)).
 
-**Poslední aktualizace:** 2026-12-04
+**Poslední aktualizace:** 2026-12-07
 
 ## Kde jsme
 
 - Hra je nasazená na https://destdispezza.github.io/Moavka-Survival-/ z větve `main`.
 - **Akt 1** je hratelný celý: úvod (logo, prolog, hrdina, autobus), hospoda eRko, osm misí od štamgastů, parťáci, těžší start.
-- Po všech osmi misích se ukáže „Akt 1 pokračuje…“: **konec Aktu 1 a přechod do Aktu 2 čeká na zadání příběhu.**
+- Po misích v eRku dá Prchard **finále Zavřou eRko** (ADR-048); po něm končí Akt 1 a začíná **Akt 2: Válka hospod** (eRko proti Hospůdce u Hráze). **Mise Aktu 2 čekají na zadání.**
+- Komplikované mise (ADR-048): Najdi Lakatoše (Hasiči), Obchod do eRka (Vesta), Pivo od konkurence (Prchard), finále. Hospůdka u Hráze má interiér a Lojzu.
 - **Omladina** má čtyři vlastní mise (ADR-037): Nafta, Karel, Pohřeb v lese, Babeta; Karel je zbraň.
 - Hra jde hrát na počítači i na mobilu (na šířku).
 - **Mapa Morávky** je podle mapy.cz (ADR-046), bez kostela; nová místa Hospůdka u Hráze (čeká na mise), sběrný dvůr, Dům u Petra.
@@ -24,14 +25,15 @@
 | P1 | Akt 1: Příjezd | hotovo |
 | P2 | Mise v eRku, Hasiči, bez Biomatek | hotovo |
 | P3 | Štamgasti v praxi: parťáci, těžší start, další čtyři mise | hotovo |
-| P4 | Konec Aktu 1, přechod do Aktu 2 | **čeká na příběh od autora** |
-| P5+ | Další akty (Raškovice, Krásná, Lysá hora) | čeká |
+| P4 | Komplikované mise, Hospůdka u Hráze, konec Aktu 1 (ADR-048) | hotovo |
+| P5 | Akt 2: Válka hospod | **čeká na příběh od autora** |
+| P6+ | Další akty (Raškovice, Krásná, Lysá hora) | čeká |
 
 Podrobný plán příběhu: [hra/PRIBEH.md](hra/PRIBEH.md).
 
 ## Otevřené otázky pro autora
 
-- Jak skončí Akt 1 a o čem bude Akt 2?
+- Jaké mise bude mít Akt 2 (Válka hospod)?
 - Příjezdová cesta k parkovišti u eRka (zatím se vyjíždí přes trávu)?
 - Tutoriál pro ovládání prstem (teď se na mobilu tutoriál schovává)?
 

@@ -124,5 +124,21 @@ Všichni plnoletí (ADR-018), mluví Gen Z slangem.
 - **Ta z Chaty aj z Ostravy:** před Chatou, mluví ostravsky („šak“, „aj“). Chce vidět Dennyho s bagrem. Mise *Pohřeb v lese*.
 - **Mini Vesta:** kluk, Vestův syn (ADR-041). U hřiště s babetou, červená mikina po tátovi. Mise *Babeta*.
 
+### Hasič Pepa (ADR-048)
+- **Kdo:** Velitel Hasičů Morávka (vlastním jménem Josef). Stojí před zbrojnicí. Hasí, cvičí, pije, v tomhle pořadí. Většinou.
+- **Role:** Mise *Najdi Lakatoše*. Hrál kulečník s Metějkou.
+
+### Lakatoš (ADR-048)
+- **Kdo:** Hasič na „dlouhém volnu“, nechává hadice v eRku. Platil Pepovou kartou.
+- **Role:** Hledaný v misi *Najdi Lakatoše*; když ho hráč kryje, dluží mu a ve finále odtáhne traktor.
+
+### Lojza od Hráze (ADR-048)
+- **Kdo:** Hospodský Hospůdky u Hráze, konkurence eRka. Pivo za 40, „protože tu není kulečník“. Festival měl být u něj. Spí nad hospodou s brokovnicí.
+- **Role:** Mise *Najdi Lakatoše*, *Pivo od konkurence*, Kofola ve finále. Hlavní protivník Aktu 2 (Válka hospod).
+
+### Inženýr Kuchař (ADR-048)
+- **Kdo:** Kontrolor z krajské hygieny, Lojzův bratranec.
+- **Role:** Finále Aktu 1 *Zavřou eRko*.
+
 ### Zmínění, zatím bez role
-- **Lakatoš** (Hasiči ho pořád hledají, nechává hadice v eRku), **pan Franta** (rozhlas: odjel autem z hospody).
+- **Pan Franta** (rozhlas: odjel autem z hospody).

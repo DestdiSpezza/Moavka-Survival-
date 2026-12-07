@@ -7,6 +7,7 @@ import { UIScene } from './scenes/UIScene';
 import { DialogScene } from './scenes/DialogScene';
 import { HeroScene } from './scenes/HeroScene';
 import { PubScene } from './scenes/PubScene';
+import { HrazScene } from './scenes/HrazScene';
 import { TouchScene } from './scenes/TouchScene';
 import { SplashScene } from './scenes/SplashScene';
 import { PrologScene } from './scenes/PrologScene';
@@ -25,7 +26,7 @@ const game = new Phaser.Game({
   backgroundColor: '#111111',
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   physics: { default: 'arcade', arcade: { debug: false } },
-  scene: [BootScene, SplashScene, TitleScene, PrologScene, HeroScene, GameScene, UIScene, PubScene, DialogScene, PauseScene, SettingsScene, ControlsScene, TouchScene],
+  scene: [BootScene, SplashScene, TitleScene, PrologScene, HeroScene, GameScene, UIScene, PubScene, HrazScene, DialogScene, PauseScene, SettingsScene, ControlsScene, TouchScene],
   input: { activePointers: 4 },
 });
 

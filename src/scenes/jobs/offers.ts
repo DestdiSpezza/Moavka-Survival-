@@ -340,6 +340,121 @@ export function jobOfferDialog(story: Story, id: JobId, base: string): Dialog {
         },
       };
     }
+    case 'pepa-lakatos': {
+      const take = (text: string): DialogOption => ({ text, do: () => story.startJob('pepa-lakatos'), next: 'ok' });
+      return {
+        id: 'job-pepa',
+        start: 'p0',
+        nodes: {
+          p0: {
+            speaker: 'pepa',
+            text: 'Ty! Nejsi náhodou hasič? Ne? Škoda. Zmizel nám Lakatoš. Za tři dny je soutěž v požárním útoku a bez něj nemáme proudaře. Najdeš ho?',
+            enter: (c) => c.know('pepa'),
+            options: [take('Najdu.'), { text: 'Kde jste ho viděli naposled?', next: 'p1' }, chat],
+          },
+          p1: {
+            speaker: 'pepa',
+            text: 'V pondělí v eRku. Pak zmizela i Avie. Avie se vrátila. Lakatoš ne. Zeptej se Prcharda, Renaty, ta vidí všechno, a mrkni do Avie.',
+            options: [take('Jdu na to.'), { text: 'Co z toho budu mít?', next: 'p2' }, end('Teď ne.')],
+          },
+          p2: {
+            speaker: 'pepa',
+            text: 'Vděk hasičů. A prachy z pokladny na bál. Teda z mý peněženky. Peněženku mám. Kartu někde ne.',
+            options: [take('Beru.'), end('Teď ne.'), chat],
+          },
+          ok: {
+            speaker: 'pepa',
+            text: 'Díky. A kdyby byl u Hráze, tak tam nechoď. Teda choď. Ale řekni, žes nebyl{|a} z eRka.',
+            options: [end('Jasně.'), end('Nejsem z eRka.'), end('U Hráze? Proč u Hráze?')],
+          },
+        },
+      };
+    }
+    case 'vesta-obchod': {
+      const take = (text: string): DialogOption => ({ text, do: () => story.startJob('vesta-obchod'), next: 'ok' });
+      return {
+        id: 'job-vesta-obchod',
+        start: 'v0',
+        nodes: {
+          v0: {
+            speaker: 'vesta',
+            text: 'Hele. Lidi chtěj nakupovat. Ale obchod je u mě doma a já jsem tady. Já odsud neodejdu. Tak ať obchod přijde za mnou. Do eRka.',
+            enter: (c) => c.know('vesta'),
+            options: [take('Přestěhuju ti ho.'), { text: 'Proč nejdeš domů?', next: 'v1' }, chat],
+          },
+          v1: {
+            speaker: 'vesta',
+            text: 'Domů? Tam nikdo není. Tady jsou všichni. A všichni vidí, že tu jsem. Sedm stovek. A vezmi si pomocníka, regál neuneseš. Zjebal, Denny sochař, nebo můj kluk.',
+            options: [take('Beru.'), { text: 'Tvůj kluk pomůže?', next: 'v2' }, end('Teď ne.')],
+          },
+          v2: {
+            speaker: 'vesta',
+            text: 'Mini Vesta? U hřiště. Pomůže, když mu to řekneš ty. Když mu to řeknu já, tak ne. Puberta. Ve dvaceti.',
+            options: [take('Tak jo.'), end('Teď ne.'), chat],
+          },
+          ok: {
+            speaker: 'vesta',
+            text: 'Regál, pokladna, krabice. Dodávkou. Opatrně. Budu volat. Často.',
+            options: [end('To se bojím.'), end('Jasně.'), end('Nevolej.')],
+          },
+        },
+      };
+    }
+    case 'prchard-pivo': {
+      const take = (text: string): DialogOption => ({ text, do: () => story.startJob('prchard-pivo'), next: 'ok' });
+      return {
+        id: 'job-prchard-pivo',
+        start: 'r0',
+        nodes: {
+          r0: {
+            speaker: 'prchard',
+            text: 'Pivovar nepřivezl. Festival bez piva je pohřeb. Lojza u Hráze má sudů plnej sklep. Nezajímá mě jak. Šest stovek.',
+            enter: (c) => c.know('prchard'),
+            options: [take('Seženu sudy.'), { text: 'Jak se dostanu do sklepa?', next: 'r1' }, chat],
+          },
+          r1: {
+            speaker: 'prchard',
+            text: 'Zajdi tam na pivo a koukej. V noci Lojza spí. Ve dne hlídá, leda by ho něco zaměstnalo. Kibi zaměstná každou hospodu. Teda jeho ženský.',
+            options: [take('Beru.'), { text: 'A co kdybych je koupil{|a}?', next: 'r2' }, end('Teď ne.')],
+          },
+          r2: {
+            speaker: 'prchard',
+            text: 'Koupit? Od Lojzy? To mu radši dám rovnou eRko. Ale dělej, jak chceš. Já si to zapamatuju.',
+            options: [take('Seženu je.'), end('Teď ne.'), chat],
+          },
+          ok: {
+            speaker: 'prchard',
+            text: 'Aspoň tři sudy. Dodávkou. A jestli tě chytí, nikdy jsi tu nebyl{|a}.',
+            options: [end('Nikdy.'), end('Tři sudy.'), end('Kdo je Prchard?')],
+          },
+        },
+      };
+    }
+    case 'prchard-kontrola': {
+      const take = (text: string): DialogOption => ({ text, do: () => story.startJob('prchard-kontrola'), next: 'ok' });
+      return {
+        id: 'job-prchard-kontrola',
+        start: 'k0',
+        nodes: {
+          k0: {
+            speaker: 'prchard',
+            text: 'Volala krajská hygiena. Mimořádná kontrola. Za chvíli. Když eRko zavřou, je konec festivalu. A konec štamgastů. Kam by šli? K Lojzovi?',
+            enter: (c) => c.know('prchard'),
+            options: [take('Připravíme se.'), { text: 'Co budou kontrolovat?', next: 'k1' }, chat],
+          },
+          k1: {
+            speaker: 'prchard',
+            text: 'Všechno. Traktor u vchodu. Opilou obsluhu. Omyxe. Moje auto, který je… hledaný. A zavolaj fízly. Máme pár minut.',
+            options: [take('Jdu na to.'), end('To nezvládneme.'), chat],
+          },
+          ok: {
+            speaker: 'prchard',
+            text: 'Stačí tři věci z pěti a zbytek ukecáme. Hotovo? Řekni mi a pustím ho dovnitř. Teda ven. Teda před dveře.',
+            options: [end('Jasně.'), end('Tři z pěti.'), end('Ukecáme.')],
+          },
+        },
+      };
+    }
   }
 }
 
@@ -358,6 +473,10 @@ export function jobActiveDialog(story: Story, id: JobId, base: string): Dialog {
     'awe-karel': 'Karel? Máš Karla? Neříkej, že ho má někdo z eRka. To bych nedal.',
     'natala-pohreb': 'No? Kde je ten nebožtík? Denny už startuje bagr. Teda ještě ne, ale bude.',
     'minivesta-babeta': 'Karburátor? Babeta už má mech. Fr.',
+    'pepa-lakatos': 'Lakatoš? Máš ho? Soutěž je za tři dny. Bez proudaře stříkáme na sebe.',
+    'vesta-obchod': 'Kde je můj obchod? Lidi stojí frontu. Teda nestojí, ale budou.',
+    'prchard-pivo': 'Sudy. Kde jsou sudy. Plotková pije už jen pěnu.',
+    'prchard-kontrola': 'Kontrola je za chvíli. Hotovo? Řekni a pustím ho.',
   };
   const giveUp: Record<JobId, string> = {
     'omyx-caj': 'Čaj si NECH, na památku. Prachy ti nevrátím, jsem dealer, ne banka.',
@@ -372,6 +491,10 @@ export function jobActiveDialog(story: Story, id: JobId, base: string): Dialog {
     'awe-karel': 'Ok. Karel je venku sám. Ve tmě. To je trauma, bro.',
     'natala-pohreb': 'Pche. Tak nic. Denny bude smutnej, bagr taky.',
     'minivesta-babeta': 'Tak jdu pěšky. Jak boomer.',
+    'pepa-lakatos': 'Tak nic. Na proudnici půjde Metějka. Shoříme všichni.',
+    'vesta-obchod': 'Tak nic. Obchod zůstane doma. Sám. Jako já. Řeknu to všem.',
+    'prchard-pivo': 'Tak nic. Budu točit Kofolu. Ze sudu od Kofoly.',
+    'prchard-kontrola': 'Vzdát? Kontrolu? Tak zavřeme. Dělám si srandu. Zkusíme to znovu.',
   };
   const speaker = jobOf(id)!.giver;
   return {

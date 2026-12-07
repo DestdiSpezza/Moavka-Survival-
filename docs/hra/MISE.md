@@ -25,8 +25,24 @@ Po „Do hospody“ běží volná hra a mise od štamgastů. Hráč má najedno
 | Jeřáb pro Vestu | Vesta | Ukrást autojeřáb v Raškovicích, dovézt k Vestovu domu bez hvězd; Vesta volá, co děláš špatně. Otevře Raškovice. | 700 Kč | 026 |
 | Schovej Kibiho | Kibi | Tři ženské jdou k eRku; odvést je lží, panákem nebo autem. | 300 Kč | 026 |
 | Flašky pro Omladinu | Plotková | 6 flašek na 4 místa za 110 s; Plotková cestou pije a krátí čas. | 400 Kč | 026 |
+| Obchod do eRka | Vesta (po jeřábu) | Pomocník (Zjebal, Denny sochař, Mini Vesta), dodávkou od Vestova baráku k eRku, zboží aspoň 60 %; Prchard u vchodu, chybějící pětistovka. | 700 Kč | 048 |
+| Pivo od konkurence | Prchard | Sudy ze sklepa Hospůdky u Hráze (v noci potichu, s Kibim, nebo koupit), dovézt aspoň 3; Omyxův heřmánek v sudu. | 600 Kč | 048 |
 
-Po všech osmi: „Akt 1 pokračuje…“ (konec aktu čeká na zadání).
+Po všech deseti: Prchard nabídne finále.
+
+| Mise | Kdo dává | Úkol | Odměna | ADR |
+|---|---|---|---|---|
+| Zavřou eRko (finále Aktu 1) | Prchard | Příprava 3 z 5 (traktor, Kofola, Omyxova taška, Prchardovo auto, Metějka), kontrola v pěti otázkách; kontrolor je Lojzův bratranec: uplatit, vyhnat (honička), nechat psát. | 1000 Kč, konec Aktu 1 | 048 |
+
+## Akt 2: Válka hospod
+
+eRko proti Hospůdce u Hráze. Mise čekají na zadání autora.
+
+## Vedlejší mise: Hasiči (ADR-048)
+
+| Mise | Kdo dává | Úkol | Odměna |
+|---|---|---|---|
+| Najdi Lakatoše | Hasič Pepa (zbrojnice) | Tři stopy → Hospůdka u Hráze → Lojza (zaplatit, ukecat, silou) → Lakatoš se přizná s kartou (prásknout, krýt, Metějkovi). | 500 / 300 / 200 + 300 Kč |
 
 ## Mise od Omladiny (ADR-037)
 

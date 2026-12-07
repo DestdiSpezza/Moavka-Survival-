@@ -3,7 +3,8 @@
  * postavička a kde jsou podle hodin.
  */
 
-export type NpcId = 'kobyla' | 'prchard' | 'plotkova' | 'vesta' | 'omyx' | 'metejka' | 'zjebal' | 'dennyVysoky' | 'dennySochar' | 'kibi' | 'ajina' | 'prcka' | 'awe' | 'natala' | 'miniVesta';
+export type NpcId = 'kobyla' | 'prchard' | 'plotkova' | 'vesta' | 'omyx' | 'metejka' | 'zjebal' | 'dennyVysoky' | 'dennySochar' | 'kibi' | 'ajina' | 'prcka' | 'awe' | 'natala' | 'miniVesta'
+  | 'pepa' | 'lakatos' | 'lojza' | 'kontrolor';
 
 export interface NpcDef {
   id: NpcId;
@@ -31,6 +32,13 @@ export const NPCS: Record<NpcId, NpcDef> = {
   awe: { id: 'awe', name: 'Awe', css: '#f0a0f0', sprite: 'npc-awe' },
   natala: { id: 'natala', name: 'Ta z Chaty aj z Ostravy', css: '#a0d0ff', sprite: 'npc-natala' },
   miniVesta: { id: 'miniVesta', name: 'Mini Vesta', css: '#ff9a7a', sprite: 'npc-miniVesta' },
+  // Hasiči (velitel Pepa u zbrojnice, Lakatoš, kterého pořád hledají).
+  pepa: { id: 'pepa', name: 'Hasič Pepa', css: '#e0583f', sprite: 'npc-pepa' },
+  lakatos: { id: 'lakatos', name: 'Lakatoš', css: '#f08a5a', sprite: 'npc-lakatos' },
+  // Hospůdka u Hráze: konkurence eRka.
+  lojza: { id: 'lojza', name: 'Lojza od Hráze', css: '#8ad0c0', sprite: 'npc-lojza' },
+  // Finále Aktu 1: kontrola z krajské hygieny.
+  kontrolor: { id: 'kontrolor', name: 'Inženýr Kuchař', css: '#c0c8d8', sprite: 'npc-kontrolor' },
 };
 
 /** Štamgasti (Prchard je za barem, Plotková obsluhuje). */
@@ -38,6 +46,9 @@ export const STAMGASTI: NpcId[] = ['vesta', 'omyx', 'metejka', 'zjebal', 'dennyV
 
 /** Omladina, která dává mise (venku, nikdy v eRku). */
 export const OMLADINA: NpcId[] = ['prcka', 'awe', 'natala', 'miniVesta'];
+
+/** Postavy, které do eRka nechodí (venku, v Hospůdce u Hráze, na kontrole). */
+export const OUTSIDERS: NpcId[] = ['kobyla', 'ajina', ...OMLADINA, 'pepa', 'lakatos', 'lojza', 'kontrolor'];
 
 /** Vysoký Denny sedí v eRku od 13:00 do 17:00, jinak stojí před garáží. */
 export const DENNY_PUB = { from: 13 * 60, to: 17 * 60 };
@@ -53,7 +64,7 @@ function within(minute: number, span: { from: number; to: number }): boolean {
  * s Prchardem) tam sedí všichni; potom podle hodin.
  */
 export function inPub(id: NpcId, minute: number, festival: boolean): boolean {
-  if (id === 'kobyla' || id === 'ajina' || OMLADINA.includes(id)) return false;
+  if (OUTSIDERS.includes(id)) return false;
   if (festival) return true;
   if (id === 'dennyVysoky') return within(minute, DENNY_PUB);
   if (id === 'omyx') return within(minute, OMYX_PUB);

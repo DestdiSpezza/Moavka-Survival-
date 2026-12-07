@@ -35,6 +35,10 @@ const SPOTS: Record<NpcId, { x: number; y: number; face: number }> = {
   awe: { x: 0, y: 0, face: 0 },
   natala: { x: 0, y: 0, face: 0 },
   miniVesta: { x: 0, y: 0, face: 0 },
+  pepa: { x: 0, y: 0, face: 0 },
+  lakatos: { x: 0, y: 0, face: 0 },
+  lojza: { x: 0, y: 0, face: 0 },
+  kontrolor: { x: 0, y: 0, face: 0 },
 };
 
 type Box = [number, number, number, number];

@@ -7,6 +7,10 @@ import { BabetaJob, NaftaJob } from './FetchJob';
 import { KarelJob } from './KarelJob';
 import { DennyJob } from './DennyJob';
 import { KibiJob } from './KibiJob';
+import { KontrolaJob } from './KontrolaJob';
+import { LakatosJob } from './LakatosJob';
+import { ObchodJob } from './ObchodJob';
+import { PivoJob } from './PivoJob';
 import { PoolJob } from './PoolJob';
 import { VestaJob } from './VestaJob';
 import type { Job } from './Job';
@@ -40,5 +44,13 @@ export function createJob(id: JobId, game: GameScene, story: Story): Job {
       return new BurialJob(game, story);
     case 'minivesta-babeta':
       return new BabetaJob(game, story);
+    case 'pepa-lakatos':
+      return new LakatosJob(game, story);
+    case 'vesta-obchod':
+      return new ObchodJob(game, story);
+    case 'prchard-pivo':
+      return new PivoJob(game, story);
+    case 'prchard-kontrola':
+      return new KontrolaJob(game, story);
   }
 }

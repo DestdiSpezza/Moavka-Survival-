@@ -5,7 +5,7 @@ import { Step, type StepResult } from '../missions/steps';
 import { actOf, missionOf, nextMission } from '../story/acts';
 import type { Dialog, DialogCtx } from '../story/dialog';
 import { DIALOGS, RANDOM_STAMGAST, randomStamgast } from '../story/dialogs';
-import { allJobsDone, doneFlag, jobBy, jobOf, jobStatus, type JobId } from '../story/jobs';
+import { allJobsDone, doneFlag, jobBy, jobOf, jobStatus, lojzaAsleep, type JobId } from '../story/jobs';
 import { inPub, type NpcId } from '../story/npcs';
 import { Trailer } from '../entities/Trailer';
 import type { Point } from '../systems/combat';
@@ -49,6 +49,8 @@ class PubStep extends Step {
 export class Story {
   readonly state: StoryState;
   readonly pubDoor: Point;
+  /** Dveře Hospůdky u Hráze (null mimo Morávku). */
+  readonly hrazDoor: Point | null;
   /** Úvodní scéna: hráč postavu neovládá. */
   cutscene = false;
   dialogOpen = false;
@@ -72,12 +74,15 @@ export class Story {
     if (!this.state.counts.karelSeed) this.state.counts.karelSeed = 1 + Math.floor(Math.random() * 2 ** 31);
     const pub = game.world.buildings.find((b) => b.name === 'Hospoda')!;
     this.pubDoor = { x: (pub.x + pub.w / 2) * TILE, y: (pub.y + pub.h) * TILE + 7 };
+    const hraz = game.world.buildings.find((b) => b.name === 'Hospůdka u Hráze');
+    this.hrazDoor = hraz ? { x: (hraz.x + hraz.w / 2) * TILE, y: (hraz.y + hraz.h) * TILE + 7 } : null;
     this.marker = game.add.circle(0, 0, 10, 0xffd23f, 0.25).setStrokeStyle(2, 0xffd23f).setDepth(6).setVisible(false);
     game.tweens.add({ targets: this.marker, scale: 1.5, duration: 600, yoyo: true, repeat: -1 });
     this.miniMarker = game.add.circle(0, 0, 50, 0xffd23f).setDepth(21).setVisible(false);
     game.cameras.main.ignore(this.miniMarker);
     game.cameras.getCamera('minimap')?.ignore(this.marker);
     this.attachTrailer();
+    if (this.has('vesta:obchodVeRku')) this.moveShop();
     this.startMission();
     this.resumeJob();
   }
@@ -177,7 +182,7 @@ export class Story {
       this.setDynamic(baseId, () => base);
     }
     this.hardStart();
-    const def = jobBy(npc);
+    const def = jobBy(npc, this.state.job, this.state.flags);
     const status = def ? jobStatus(def.id, this.state.job, this.state.flags) : 'done';
     // Těžší start (ADR-006): kdo se s nikým nebavil, musí štamgastům nejdřív koupit pivo.
     if (this.has('refusedTalk') && (this.state.rel[npc] ?? 0) < 0 && (STAMGASTI as string[]).includes(npc)) {
@@ -299,6 +304,11 @@ export class Story {
     this.game.saveGame(false);
   }
 
+  /** Vestův obchod je od mise Obchod do eRka u dveří eRka. */
+  moveShop(): void {
+    this.game.economy.moveShopTo({ x: this.pubDoor.x - 30, y: this.pubDoor.y + 6 });
+  }
+
   /** Traktor před eRkem dostane vlečku. */
   private attachTrailer(): void {
     const g = this.game;
@@ -366,15 +376,26 @@ export class Story {
       const pay = def.reward.money ? ` +${def.reward.money} Kč.` : '';
       this.announce(`MISE SPLNĚNA: ${def.title.toUpperCase()}`, `${job.doneText}${pay}`.trim());
       Sound.jingle(true);
-      if (allJobsDone(this.state.flags) && !this.has('a1-jobsDone')) {
+      if (def.finale) this.endAct();
+      else if (allJobsDone(this.state.flags) && !this.has('a1-jobsDone')) {
         this.flag('a1-jobsDone');
-        this.announce(`AKT ${this.state.act} POKRAČUJE…`, 'Všichni štamgasti jsou spokojení. Teda na jejich poměry.');
+        this.announce(`AKT ${this.state.act} POKRAČUJE…`, 'Všichni štamgasti jsou spokojení. Teda na jejich poměry. Prchard tě shání, prej je zle.');
       }
     } else {
       this.announce('MISE NEVYŠLA', reason || job.failReason);
       Sound.jingle(false);
     }
     this.game.saveGame(false);
+  }
+
+  /** Finále aktu (ADR-048): Akt 1 končí, začíná Akt 2: Válka hospod. */
+  private endAct(): void {
+    const from = actOf(this.state.act);
+    this.state.act = from.num + 1;
+    this.state.mission = '';
+    const to = actOf(this.state.act);
+    this.announce(`KONEC AKTU ${from.num}: ${from.title.toUpperCase()}`, 'eRko zůstalo otevřený. Lojza od Hráze zuří.');
+    this.announce(`AKT ${to.num}: ${to.title.toUpperCase()}`, 'Lojza vyhlásil válku: Hospůdka u Hráze proti eRku. Pokračování příště.');
   }
 
   /** Hráč to vzdal v rozhovoru s tím, kdo misi dal. */
@@ -437,6 +458,39 @@ export class Story {
   nearPubDoor(): boolean {
     const g = this.game;
     return !this.inputBlocked && !g.driving && !g.player.dead && Phaser.Math.Distance.Between(g.player.x, g.player.y, this.pubDoor.x, this.pubDoor.y) < 20;
+  }
+
+  /** Je hráč u dveří Hospůdky u Hráze (pěšky)? */
+  nearHrazDoor(): boolean {
+    const g = this.game;
+    const d = this.hrazDoor;
+    return !!d && !this.inputBlocked && !g.driving && !g.player.dead && Phaser.Math.Distance.Between(g.player.x, g.player.y, d.x, d.y) < 20;
+  }
+
+  /** Do Hospůdky: v noci (23–5) je zavřeno, zadem pustí jen mise Pivo od konkurence. */
+  enterHraz(): void {
+    const g = this.game;
+    if (lojzaAsleep(this.minute) && !this.job?.cellarOpen() && this.state.job !== 'prchard-pivo') {
+      g.toast('Zavřeno. Lojza spí. Nad hospodou. S brokovnicí.');
+      return;
+    }
+    this.flag('enteredHraz');
+    (g.player.body as Phaser.Physics.Arcade.Body).setVelocity(0, 0);
+    g.scene.launch('Hraz', { story: this });
+    g.scene.bringToTop('Hraz');
+    g.scene.sleep('UI');
+    g.scene.pause();
+  }
+
+  exitHraz(): void {
+    const g = this.game;
+    g.scene.stop('Hraz');
+    g.scene.wake('UI');
+    g.scene.resume('Game');
+    const d = this.hrazDoor!;
+    (g.player.body as Phaser.Physics.Arcade.Body).reset(d.x, d.y + 10);
+    g.pals.spawnAt(d.x + 14, d.y + 14);
+    this.job?.hrazExit();
   }
 
   enterPub(): void {

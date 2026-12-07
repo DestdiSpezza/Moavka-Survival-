@@ -23,6 +23,8 @@ export const ACTS: ActDef[] = [
       { id: 'a1-hospoda', title: 'Do hospody' },
     ],
   },
+  // Akt 2 (zadání ze 7. 12. 2026): eRko proti Hospůdce u Hráze. Mise přijdou v další fázi.
+  { num: 2, title: 'Válka hospod', missions: [] },
 ];
 
 export function actOf(num: number): ActDef {

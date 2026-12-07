@@ -37,6 +37,32 @@ export abstract class Job {
     return null;
   }
 
+  /** Mise si u Vysokého Dennyho řeší garáž sama (Prchardovo auto na lak). */
+  blocksGarage(): boolean {
+    return false;
+  }
+
+  // ---------- Hospůdka u Hráze (ADR-048) ----------
+
+  /** Které postavy mise posadí do Hospůdky (Lakatoš). */
+  hrazNpcs(): NpcId[] {
+    return [];
+  }
+  /** Je sklep otevřený (mise Pivo od konkurence)? */
+  cellarOpen(): boolean {
+    return false;
+  }
+  /** Hráč vešel do Hospůdky (v noci zadem). */
+  hrazEnter(_night: boolean): void {}
+  /** Snímek uvnitř Hospůdky: text vpravo nahoře (hluk, čas) a jestli hráče vyhodí ven. */
+  hrazTick(_dt: number, _speed: number, _inCellar: boolean): { status: string; kick: boolean } {
+    return { status: '', kick: false };
+  }
+  /** E u sudů ve sklepě. */
+  takeBarrel(): void {}
+  /** Hráč vyšel z Hospůdky ven. */
+  hrazExit(): void {}
+
   /** Krátká animace: hráč stojí, kroky jdou po sobě (čekání v ms, co se stane), pak `then`. */
   protected cutscene(steps: Array<[number, () => void]>, then: () => void): void {
     this.story.cutscene = true;

@@ -562,6 +562,14 @@ const NPC_LOOKS: Record<string, HumanLook> = {
   awe: { jacket: 0xe060d0, pants: 0x2a1a3a, hair: 'mohawk', hairColor: 0x40e0e0, skin: SKIN[2], tool: 'none' },
   natala: { jacket: 0x3a4a6a, pants: 0x1a1a1a, hair: 'long', hairColor: 0x1a1a1a, skin: SKIN[2], tool: 'none', pattern: 'patches' },
   miniVesta: { jacket: 0xc8302a, pants: 0x2a2a3a, hair: 'short', hairColor: 0x2a1a10, skin: SKIN[0], tool: 'none', pattern: 'stripes' },
+  // Hasič Pepa: zásahovka, helma s červeným pruhem, knír a sebevědomí.
+  pepa: { jacket: 0x2a3552, pants: 0x2a3552, hair: 'helmet', hairColor: 0xd8b030, skin: SKIN[1], tool: 'none', pattern: 'reflex' },
+  // Lakatoš: hasič v civilu, rozepnutá zásahovka přes tílko, bez helmy (tu zase někde nechal).
+  lakatos: { jacket: 0x3a4a6a, pants: 0x6a5a3a, hair: 'short', hairColor: 0x8a5a2a, skin: SKIN[3], tool: 'bottle', pattern: 'patches' },
+  // Lojza od Hráze: hospodský konkurence, zelená zástěra, šedý ježek.
+  lojza: { jacket: 0x2a7a5a, pants: 0x2a2a2a, hair: 'gray', hairColor: 0xa8a8a8, skin: SKIN[2], tool: 'none', pattern: 'belly' },
+  // Inženýr Kuchař z krajské hygieny: šedé sako, kravata, kufřík.
+  kontrolor: { jacket: 0x6a6e78, pants: 0x3a3e48, hair: 'short', hairColor: 0x3a2a1a, skin: SKIN[0], tool: 'none', pattern: 'stripes' },
   // Kibiho ženské (mise Schovej Kibiho): vlastní barvy, ať je nikdo nesplete s Plotkovou, Renatou nebo Ajinou.
   'kibi-zuzka': { jacket: 0x2a9a8a, pants: 0x1a2a3a, hair: 'long', hairColor: 0x1a1a1a, skin: SKIN[0], tool: 'none' },
   'kibi-monika': { jacket: 0xe8c838, pants: 0x3a3a5a, hair: 'ponytail', hairColor: 0xb03a1a, skin: SKIN[2], tool: 'none' },

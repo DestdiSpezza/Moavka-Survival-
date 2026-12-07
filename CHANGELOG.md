@@ -2,6 +2,16 @@
 
 Co přibylo, po fázích a dnech. Nejnovější nahoře. Podrobnosti v commitech a v [docs/adr/](docs/adr/README.md).
 
+## 2026-12-07
+
+### Komplikované mise a konec Aktu 1 (ADR-048)
+- **Najdi Lakatoše** (Hasič Pepa u zbrojnice): stopy po vesnici, Lakatoš zadlužený v Hospůdce u Hráze (zaplatit, ukecat, nebo silou), cestou přiznání s Pepovou kartou (prásknout, krýt, prodat Metějkovi).
+- **Obchod do eRka** (Vesta): pomocník mění průběh, zboží v procentech, Prchard u vchodu, Vesta poprvé venku, chybějící pětistovka s Mini Vestou. Pod pultem se pak nakupuje u eRka.
+- **Pivo od konkurence** (Prchard): sudy ze sklepa Hospůdky v noci potichu, s Kibim, nebo koupené; sudy v zatáčkách vypadávají; Omyxův heřmánek v sudu.
+- **Zavřou eRko** (finále): příprava 3 z 5 úkolů, kontrola v pěti otázkách, kontrolor je Lojzův bratranec. Po výhře končí Akt 1 a začíná **Akt 2: Válka hospod**.
+- Interiér **Hospůdky u Hráze**: Lojza, hosté, sklep se sudy, v noci zavřeno.
+- Nové postavy: Hasič Pepa, Lakatoš, Lojza od Hráze, inženýr Kuchař.
+
 ## 2026-12-05
 
 ### Oprava: Zjebal domů na nové mapě, stabilní playtest mise-p2
