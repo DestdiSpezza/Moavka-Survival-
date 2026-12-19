@@ -52,3 +52,4 @@ Architecture Decision Records: proč je hra takhle, jak je. Každé rozhodnutí 
 | [ADR-045](0045-fyzika-aut-kapsle-a-smyk.md) | Fyzika aut: kapsle místo kruhu a skutečný smyk | přijato |
 | [ADR-047](0047-animace-utoku.md) | Animace úderu a střelby | přijato |
 | [ADR-048](0048-komplikovane-mise-a-konec-aktu-1.md) | Komplikované mise, Hospůdka u Hráze a konec Aktu 1 | přijato |
+| [ADR-049](0049-hra-jako-aplikace-na-plochu.md) | Hra jako aplikace na plochu (PWA) | přijato |

@@ -8,6 +8,8 @@ Dokumentace: [docs/README.md](docs/README.md) (stav projektu, příběh, postavy
 
 Hraj v prohlížeči: https://destdispezza.github.io/Moavka-Survival-/
 
+V mobilu ji dej na plochu: v hlavním menu „Nainstalovat na plochu“ (Android), na iPhonu v Safari Sdílet → Přidat na plochu.
+
 ## Ovládání
 
 | | |

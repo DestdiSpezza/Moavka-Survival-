@@ -6,6 +6,7 @@ import { T } from '../texts/cs';
 import { AREAS } from '../world/areas';
 import { pixelFont } from './BootScene';
 import { createMenu, type MenuItem } from './menu';
+import { installState, onInstallChange, promptInstall } from '../pwa/install';
 
 /** Hlavní menu: nová hra, pokračovat, nastavení, ovládání. */
 export class TitleScene extends Phaser.Scene {
@@ -43,10 +44,36 @@ export class TitleScene extends Phaser.Scene {
       { label: () => 'Nastavení', action: () => this.overlay('Settings') },
       { label: () => 'Ovládání', action: () => this.overlay('Controls') },
     );
+    // Hra jako aplikace na plochu: Android/Chrome systémové okno, iPhone rada.
+    const install = installState();
+    if (install === 'prompt') items.push({ label: () => 'Nainstalovat na plochu', action: () => void promptInstall() });
+    if (install === 'ios') items.push({ label: () => 'Přidat na plochu', action: () => this.iosHint() });
+    const off = onInstallChange(() => {
+      if (this.sys.isActive() && installState() !== install) this.scene.restart();
+    });
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, off);
     // Tmavý panel pod menu, ať se nepere s cedulí na malbě.
     this.add.rectangle(width / 2, 250 - 24, Math.min(width - 40, 640), items.length * 40 + 8, 0x0a0a10, 0.72).setOrigin(0.5, 0).setStrokeStyle(2, 0xffd23f, 0.35);
     createMenu(this, width / 2, 250, items, 40);
     this.add.text(width / 2, height - 28, touch.enabled ? 'Ťukni na položku · Morávka, Beskydy, 2026' : 'W/S vybrat · Enter potvrdit · Morávka, Beskydy, 2026', pixelFont(14, '#c8c0a8')).setOrigin(0.5).setStroke('#000', 4);
+  }
+
+  /** iPhone instalaci nenabídne sám, tak poradíme, kde ťuknout. */
+  private iosHint(): void {
+    const { width, height } = this.scale;
+    const box = this.add.container(0, 0).setDepth(50);
+    const shade = this.add.rectangle(0, 0, width, height, 0x0a0a10, 0.85).setOrigin(0).setInteractive();
+    const panel = this.add.rectangle(width / 2, height / 2, Math.min(width - 40, 620), 230, 0x16121c, 1).setStrokeStyle(2, 0xffd23f, 0.8);
+    const head = this.add.text(width / 2, height / 2 - 82, 'Morávka na plochu', pixelFont(30, '#ffd23f')).setOrigin(0.5).setStroke('#2a1d12', 6);
+    const body = this.add
+      .text(width / 2, height / 2 - 6, 'V Safari ťukni dole na Sdílet (čtvereček se šipkou nahoru)\na vyber „Přidat na plochu“.\nPak jede přes celou obrazovku a i bez signálu.\nFízlové tě tam nenajdou. Renata jo.', pixelFont(18))
+      .setOrigin(0.5)
+      .setAlign('center')
+      .setLineSpacing(6)
+      .setStroke('#000', 4);
+    const close = this.add.text(width / 2, height / 2 + 86, 'Ťukni kamkoli', pixelFont(14, '#c8c0a8')).setOrigin(0.5);
+    box.add([shade, panel, head, body, close]);
+    shade.once('pointerdown', () => box.destroy());
   }
 
   private overlay(key: string): void {

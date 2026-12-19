@@ -2,6 +2,13 @@
 
 Co přibylo, po fázích a dnech. Nejnovější nahoře. Podrobnosti v commitech a v [docs/adr/](docs/adr/README.md).
 
+## 2026-12-19
+
+### Aplikace na plochu (ADR-049)
+- Hra jde nainstalovat do mobilu jako aplikace s vlastní pixel-art ikonou.
+- Na Androidu je v hlavním menu „Nainstalovat na plochu“, na iPhonu „Přidat na plochu“ s radou, kde ťuknout.
+- Po prvním spuštění jede i bez signálu; nové verze se stáhnou samy.
+
 ## 2026-12-07
 
 ### Komplikované mise a konec Aktu 1 (ADR-048)

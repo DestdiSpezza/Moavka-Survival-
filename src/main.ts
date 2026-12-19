@@ -13,9 +13,11 @@ import { SplashScene } from './scenes/SplashScene';
 import { PrologScene } from './scenes/PrologScene';
 import { detectTouch, keepFullscreen, touch } from './input/touch';
 import { ControlsScene, PauseScene, SettingsScene } from './scenes/OverlayScenes';
+import { setupPwa } from './pwa/install';
 
 touch.enabled = detectTouch();
 keepFullscreen();
+setupPwa();
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
